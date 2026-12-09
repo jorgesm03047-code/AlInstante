@@ -123,8 +123,8 @@ function DemoChargeDialog({
               <img
                 src={`/api/tarjeta?m=${encodeURIComponent(charge.merchantName)}&a=${encodeURIComponent(money(charge.cents))}&c=${encodeURIComponent(charge.concept)}${charge.state === "paid" ? "&paid=1" : ""}`}
                 alt={`Tarjeta demo ${charge.concept} por ${money(charge.cents)} MXN`}
-                width="600"
-                height="315"
+                width="360"
+                height="360"
                 loading="lazy"
               />
             </div>

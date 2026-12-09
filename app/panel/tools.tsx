@@ -142,7 +142,7 @@ export function ChargeDialog({ token, concept, amount, url, whatsapp, initialSta
     {payment !== "cancelled" && <>
       <div className="dialog-card-preview">
         <span className="dialog-card-label">Tarjeta para WhatsApp</span>
-        <img src={`/api/pago/${token}/tarjeta`} alt={`Tarjeta de cobro ${concept} por ${amount} MXN`} width="600" height="315" loading="lazy" />
+        <img src={`/api/pago/${token}/tarjeta`} alt={`Tarjeta de cobro ${concept} por ${amount} MXN`} width="360" height="360" loading="lazy" />
       </div>
       <label className="dialog-url">Enlace del cobro<input readOnly value={url} onFocus={event => event.target.select()} /></label>
       <a className="dialog-open-link" href={url} target="_blank" rel="noreferrer">Abrir página de pago ↗</a>

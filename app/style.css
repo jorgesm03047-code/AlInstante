@@ -1388,10 +1388,13 @@ summary { cursor: pointer; color: var(--blue-hover); font-weight: 650; padding-b
 
 .dialog-card-preview img {
   width: 100%;
+  max-width: 260px;
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
   height: auto;
-  border-radius: 12px;
+  border-radius: 14px;
   border: 1px solid #dce6f4;
-  box-shadow: 0 10px 26px #102a4a18;
+  box-shadow: 0 10px 26px #102a4a14;
   display: block;
 }
 

@@ -1,0 +1,82 @@
+import { charge, db, env, status } from "../../../../lib/server";
+import { isToken } from "../../../../lib/payment";
+
+type Context = { params: Promise<{token: string}> };
+
+export async function GET(_req: Request, context: Context) {
+  const { token } = await context.params;
+  const c = isToken(token) && await charge(token);
+  if (!c) return Response.json({}, { status: 404 });
+  return Response.json({ state: await status(c.id, c.paid_at), reference: c.reference },
+    { headers: {"Cache-Control":"no-store"} });
+}
+
+export async function POST(_req: Request, context: Context) {
+  const { token } = await context.params;
+  const c = isToken(token) && await charge(token);
+  if (!c) return Response.json({}, { status: 404 });
+  const receiver = Array.isArray(c.merchants) ? c.merchants[0] : c.merchants;
+  if (!receiver?.pey_account_id) return Response.json({state:"unconfigured"});
+  const key = env("PEY_API_KEY");
+  const client = db();
+  // Check for a late confirmation before releasing an expired attempt.
+  const { data: prior, error: lookupError } = await client.from("attempts")
+    .select("id,pey_id,bank_account_id,expires_at").eq("charge_id",c.id).eq("state","waiting").maybeSingle();
+  if (lookupError) return Response.json({}, {status:503});
+  let checked: string | null = null;
+  if (prior && Date.parse(prior.expires_at) + 120_000 <= Date.now()) {
+    try {
+      if (!prior.pey_id) throw new Error("Sin identificador de Pey");
+      const response = await fetch(`https://api.pey.mx/transaction/${encodeURIComponent(prior.pey_id)}`, {
+        headers: {Authorization: `Bearer ${key}`}, signal: AbortSignal.timeout(10_000)
+      });
+      if (!response.ok) throw new Error("No se pudo verificar el intento anterior");
+      const transaction = await response.json();
+      if (transaction.id !== prior.pey_id || transaction.payableType !== "API_CODI_PN" ||
+          transaction.currency !== "MXN" || Math.round(transaction.amount * 100) !== c.cents)
+        throw new Error("Transacción inesperada");
+      if (transaction.status === "PAID") {
+        const {data, error} = await client.rpc("confirm_payment", {
+          p_event: `lookup:${prior.pey_id}`, p_attempt:prior.id, p_transaction:prior.pey_id,
+          p_account:prior.bank_account_id,p_cents:c.cents,
+          p_reference:transaction.metadata?.trackingKey || prior.pey_id,
+          p_paid_at:new Date(transaction.datePaid * 1000).toISOString()
+        });
+        if (error || !data) throw new Error("No se pudo reconciliar el pago");
+        return GET(_req,context);
+      }
+      if (transaction.status !== "PENDING") throw new Error("Estado no reconocido");
+      checked = prior.id;
+    } catch {
+      return Response.json({state:"expired",uncertain:true}, {status:503});
+    }
+  }
+  const { data: a, error } = await client.rpc("claim_payment", {p_token: token,p_checked:checked});
+  if (error) return Response.json({}, {status: 503});
+  if (!a?.id) return GET(_req, context);
+  try {
+    const response = await fetch("https://api.pey.mx/codi/pn", {
+      method: "POST",
+      headers: {Authorization: `Bearer ${key}`, "Content-Type":"application/json"},
+      body: JSON.stringify({ amount: c.cents / 100, phoneNumber: c.phone, concept: c.concept,
+        expiration: 360, bankAccountId: a.bank_account_id, metadata: { attemptId: a.id } }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if ([400,401,403,429].includes(response.status)) {
+      const { error: saveError } = await client.from("attempts").update({state:"failed"}).eq("id",a.id).eq("state","sending");
+      if (saveError) throw saveError;
+      return Response.json({state:"failed"});
+    }
+    if (!response.ok) throw new Error("Resultado incierto");
+    const payload = await response.json();
+    if (typeof payload.transactionId !== "string" || !payload.transactionId) throw new Error("Sin referencia");
+    const { error: saveError } = await client.from("attempts").update({
+      state: "waiting", pey_id: payload.transactionId, expires_at: new Date(Date.now() + 360_000).toISOString()
+    }).eq("id", a.id).eq("state","sending");
+    if (saveError) throw saveError;
+  } catch {
+    // Retain the claim when we cannot prove that Pey rejected the request.
+    return Response.json({state:"waiting", uncertain:true});
+  }
+  return GET(_req, context);
+}

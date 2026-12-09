@@ -1,0 +1,29 @@
+@import "tailwindcss";
+:root{color:#102a4a;background:#fff;font-family:Arial,sans-serif;--accent:#1954cd;--border:#dce4ef}
+*{box-sizing:border-box}
+body{margin:0}
+.shell{max-width:1120px;margin:auto;padding:20px 24px;display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--border);align-items:center}
+.brand{font-size:24px;font-weight:800;letter-spacing:-.06em;color:#102a4a;text-decoration:none}.brand span{color:var(--accent)}
+.center{max-width:520px;margin:clamp(32px,10vh,96px) auto;padding:0 16px}
+.dashboard{max-width:1120px;margin:32px auto;padding:0 24px}
+.title{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+.columns{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:24px;align-items:start}
+.sheet{border:1px solid var(--border);border-radius:16px;padding:clamp(18px,4vw,28px)}
+h1,h2{margin:0;font-weight:750;letter-spacing:-.035em}h1{font-size:30px}h2{font-size:20px}p{margin:8px 0;color:#405671;line-height:1.55}
+form{display:grid;gap:14px;margin-top:16px}label{display:grid;gap:6px;font-weight:600}
+input,button{min-height:44px;border-radius:8px;padding:9px 12px;font:inherit}
+input{border:1px solid #9aacc2;width:100%}button{border:0;background:var(--accent);color:white;font-weight:700;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.secondary{background:white;color:#102a4a;border:1px solid var(--border)}
+:focus-visible{outline:3px solid #396edd;outline-offset:3px}
+.row{display:grid;grid-template-columns:1fr auto;gap:12px;padding:15px 0;border-top:1px solid var(--border);margin-top:8px}
+.row strong,.row span{display:block}.row>div:nth-child(2){text-align:right}
+.row span{font-size:.875rem;color:#405671;overflow-wrap:anywhere}.row .paid{color:#174fb4}.fresh{border-top-color:var(--accent)}
+.share{grid-column:1/-1;display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center}
+.share a,.center a:not(.brand){color:#1548a8;text-decoration:underline}
+.amount{font-size:clamp(38px,9vw,58px);font-weight:800;letter-spacing:-.05em;margin:14px 0;font-variant-numeric:tabular-nums}
+.amount small{font-size:14px;letter-spacing:0}.checkout button{width:100%;margin-top:12px}
+details{margin-top:20px}summary{cursor:pointer;color:#1548a8}
+.confirmation{padding:14px;background:#edf4ff;border-radius:8px;overflow-wrap:anywhere}
+@media(max-width:700px){.columns{grid-template-columns:1fr}.dashboard{padding:0 16px}.shell{padding-inline:16px}}
+
+.brand{display:inline-flex;align-items:center;gap:0}.brand img{margin-right:8px;object-fit:contain}

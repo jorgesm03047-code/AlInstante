@@ -118,6 +118,16 @@ function DemoChargeDialog({
 
         {charge.state !== "cancelled" && (
           <>
+            <div className="dialog-card-preview">
+              <span className="dialog-card-label">Tarjeta para WhatsApp</span>
+              <img
+                src={`/api/tarjeta?m=${encodeURIComponent(charge.merchantName)}&a=${encodeURIComponent(money(charge.cents))}&c=${encodeURIComponent(charge.concept)}${charge.state === "paid" ? "&paid=1" : ""}`}
+                alt={`Tarjeta demo ${charge.concept} por ${money(charge.cents)} MXN`}
+                width="600"
+                height="315"
+                loading="lazy"
+              />
+            </div>
             <label className="dialog-url">
               Enlace del cobro simulado
               <input readOnly value={url} onFocus={(event) => event.target.select()} />
@@ -125,7 +135,12 @@ function DemoChargeDialog({
             <a className="dialog-open-link" href={url} target="_blank" rel="noreferrer">
               Abrir página de pago demo ↗
             </a>
-            <Share url={url} whatsapp={whatsapp} />
+            <Share
+              url={url}
+              whatsapp={whatsapp}
+              cardUrl={`/api/tarjeta?m=${encodeURIComponent(charge.merchantName)}&a=${encodeURIComponent(money(charge.cents))}&c=${encodeURIComponent(charge.concept)}${charge.state === "paid" ? "&paid=1" : ""}`}
+              concept={charge.concept}
+            />
           </>
         )}
 
@@ -399,7 +414,14 @@ export default function DemoPanel() {
                         onTransition={handleTransition}
                         onCloseFresh={() => setFreshToken(null)}
                       />
-                      {c.state !== "paid" && c.state !== "cancelled" && <Share url={url} whatsapp={whatsapp} />}
+                      {c.state !== "paid" && c.state !== "cancelled" && (
+                        <Share
+                          url={url}
+                          whatsapp={whatsapp}
+                          cardUrl={`/api/tarjeta?m=${encodeURIComponent(c.merchantName)}&a=${encodeURIComponent(money(c.cents))}&c=${encodeURIComponent(c.concept)}`}
+                          concept={c.concept}
+                        />
+                      )}
                     </article>
                   ),
                 };

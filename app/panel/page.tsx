@@ -186,7 +186,9 @@ export default async function Panel({ searchParams }: { searchParams: Promise<{ 
                       initialState={c.state === "pending" && !ready ? "unconfigured" : c.state}
                       cancelAction={cancelCharge}
                     />
-                    {c.state !== "paid" && c.state !== "cancelled" && <Share url={url} whatsapp={whatsapp} />}
+                    {c.state !== "paid" && c.state !== "cancelled" && (
+                      <Share url={url} whatsapp={whatsapp} cardUrl={`/api/pago/${c.token}/tarjeta`} concept={c.concept} />
+                    )}
                   </article>
                 ),
               };

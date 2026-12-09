@@ -11,13 +11,66 @@ export function Refresh() {
   },[router]);
   return null;
 }
-export function Share({url,whatsapp}:{url:string;whatsapp:string}) {
-  const [notice,setNotice]=useState("");
-  return <div className="share"><a href={whatsapp} className="button whatsapp-button" target="_blank" rel="noreferrer"><img src="/whatsapp.svg" width="21" height="21" alt="" />Enviar por WhatsApp</a>
-    <button className="copy-link" type="button" onClick={async()=>{
-      try { await navigator.clipboard.writeText(url); setNotice("Enlace copiado"); }
-      catch { setNotice(url); }
-    }}>Copiar enlace</button><span aria-live="polite">{notice}</span></div>;
+export function Share({ url, whatsapp, cardUrl, concept }: { url: string; whatsapp: string; cardUrl?: string; concept?: string }) {
+  const [notice, setNotice] = useState("");
+
+  async function shareCard() {
+    if (!cardUrl) return;
+    try {
+      const response = await fetch(cardUrl);
+      if (!response.ok) throw new Error();
+      const blob = await response.blob();
+      const filename = `cobro-alinstante.png`;
+      const file = new File([blob], filename, { type: "image/png" });
+      if (typeof navigator !== "undefined" && navigator.canShare?.({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: concept ? `Cobro ALInstante · ${concept}` : "Cobro ALInstante",
+          text: `Paga con CoDi: ${url}`,
+        });
+        setNotice("Tarjeta compartida");
+        return;
+      }
+      const objectUrl = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = objectUrl;
+      anchor.download = filename;
+      anchor.click();
+      URL.revokeObjectURL(objectUrl);
+      setNotice("Imagen descargada");
+    } catch {
+      setNotice("No se pudo generar la imagen");
+    }
+  }
+
+  return (
+    <div className="share">
+      <a href={whatsapp} className="button whatsapp-button" target="_blank" rel="noreferrer">
+        <img src="/whatsapp.svg" width="21" height="21" alt="" />
+        Enviar por WhatsApp
+      </a>
+      <button
+        className="copy-link"
+        type="button"
+        onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(url);
+            setNotice("Enlace copiado");
+          } catch {
+            setNotice(url);
+          }
+        }}
+      >
+        Copiar enlace
+      </button>
+      {cardUrl && (
+        <button className="copy-link" type="button" onClick={shareCard}>
+          Compartir imagen
+        </button>
+      )}
+      <span aria-live="polite">{notice}</span>
+    </div>
+  );
 }
 
 
@@ -87,9 +140,13 @@ export function ChargeDialog({ token, concept, amount, url, whatsapp, initialSta
     {uncertain && payment === "waiting" && <p className="notice danger" role="status">Resultado incierto con Pey. Confirma el estado en Pey antes de liberar o crear otro cobro.</p>}
     {offline && <p className="form-hint" role="status">Sin conexión. Conservamos el último estado conocido.</p>}
     {payment !== "cancelled" && <>
+      <div className="dialog-card-preview">
+        <span className="dialog-card-label">Tarjeta para WhatsApp</span>
+        <img src={`/api/pago/${token}/tarjeta`} alt={`Tarjeta de cobro ${concept} por ${amount} MXN`} width="600" height="315" loading="lazy" />
+      </div>
       <label className="dialog-url">Enlace del cobro<input readOnly value={url} onFocus={event => event.target.select()} /></label>
       <a className="dialog-open-link" href={url} target="_blank" rel="noreferrer">Abrir página de pago ↗</a>
-      <Share url={url} whatsapp={whatsapp} />
+      <Share url={url} whatsapp={whatsapp} cardUrl={`/api/pago/${token}/tarjeta`} concept={concept} />
     </>}
     {canCancel && <div className="dialog-cancel">
       {!confirmCancel ? <button className="cancel-link" type="button" onClick={() => setConfirmCancel(true)}>Cancelar cobro</button> : <form action={cancelAction} className="cancel-confirm">

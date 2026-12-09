@@ -1379,3 +1379,24 @@ summary { cursor: pointer; color: var(--blue-hover); font-weight: 650; padding-b
     grid-template-columns: 1fr;
   }
 }
+
+.dialog-card-preview {
+  margin-block: 14px;
+  display: grid;
+  gap: 6px;
+}
+
+.dialog-card-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #4f627a;
+}
+
+.dialog-card-preview img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid #dce6f4;
+  box-shadow: 0 10px 26px #102a4a18;
+  display: block;
+}

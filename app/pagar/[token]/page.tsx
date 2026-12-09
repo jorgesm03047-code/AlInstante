@@ -1,24 +1,77 @@
-import {notFound} from "next/navigation";
-import {attemptSnapshot,charge,merchantName,receiverReady} from "../../../lib/server";
-import {isToken,money} from "../../../lib/payment";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { attemptSnapshot, charge, env, merchantName, receiverReady } from "../../../lib/server";
+import { isToken, money } from "../../../lib/payment";
 import Checkout from "./checkout";
+
 export const dynamic = "force-dynamic";
-export default async function Pay({params}:{params:Promise<{token:string}>}) {
-  const {token}=await params;
+
+type Props = { params: Promise<{ token: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { token } = await params;
+  if (!isToken(token) || !process.env.SUPABASE_URL) {
+    return { title: "Cobro CoDi" };
+  }
+  const c = await charge(token).catch(() => null);
+  if (!c) return { title: "Cobro CoDi" };
+
+  const merchant = merchantName(c.merchants);
+  const formattedAmount = money(c.cents);
+  const title = `${formattedAmount} MXN · ${c.concept}`;
+  const description = `Cobro CoDi de ${merchant} por ${formattedAmount} MXN (${c.concept}). Abre el enlace para pagar.`;
+  const origin = process.env.APP_ORIGIN ? env("APP_ORIGIN") : "https://alinstante.jorgesm03047.workers.dev";
+  const pageUrl = new URL(`/pagar/${token}`, origin).href;
+  const imageUrl = new URL(`/api/pago/${token}/tarjeta`, origin).href;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      url: pageUrl,
+      siteName: "ALInstante",
+      images: [
+        {
+          url: imageUrl,
+          width: 1200,
+          height: 630,
+          type: "image/png",
+          alt: `${merchant} · ${formattedAmount} MXN · ${c.concept}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [imageUrl],
+    },
+  };
+}
+
+export default async function Pay({ params }: Props) {
+  const { token } = await params;
   if (!isToken(token) || !process.env.SUPABASE_URL) notFound();
-  const c=await charge(token);
+  const c = await charge(token);
   if (!c) notFound();
   const snapshot = await attemptSnapshot(c.id, c.paid_at, c.cancelled_at);
   const state = snapshot.state === "pending" && !receiverReady(c.merchants) ? "unconfigured" : snapshot.state;
-  return <main className="center payment">
-    <section className="sheet checkout">
-      <div className="payment-summary">
-        <div className="payment-method">Solicitud CoDi</div>
-        <p className="merchant-name">{merchantName(c.merchants)}</p>
-        <h1>{c.concept}</h1>
-        <div className="amount">{money(c.cents)} <small>MXN</small></div>
-      </div>
-      <Checkout token={token} initial={{state,reference:c.reference,uncertain:snapshot.uncertain}} />
-    </section>
-  </main>;
+  return (
+    <main className="center payment">
+      <section className="sheet checkout">
+        <div className="payment-summary">
+          <div className="payment-method">Solicitud CoDi</div>
+          <p className="merchant-name">{merchantName(c.merchants)}</p>
+          <h1>{c.concept}</h1>
+          <div className="amount">
+            {money(c.cents)} <small>MXN</small>
+          </div>
+        </div>
+        <Checkout token={token} initial={{ state, reference: c.reference, uncertain: snapshot.uncertain }} />
+      </section>
+    </main>
+  );
 }

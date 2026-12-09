@@ -1,64 +1,54 @@
-# ALInstante
+# AlInstante
 
-Envía un cobro por WhatsApp con tarjeta visual automática. Tu cliente solicita el pago CoDi® desde el enlace, lo autoriza en su banco y ambos ven la confirmación firmada de Pey al instante.
+**Cobra por WhatsApp con CoDi® y recibe confirmación firmada al instante.**
 
-- **Sitio en vivo:** https://alinstante.jorgesm03047.workers.dev
-- **Modo demostración (sin registro ni llamadas a Pey):** https://alinstante.jorgesm03047.workers.dev/demo
+**AlInstante** es una aplicación web desarrollada para **Hackatón México** pensada para restaurantes, tiendas, negocios locales y prestadores de servicios que venden por chat y necesitan una forma rápida, clara y verificable de cobrar sin depender de capturas de pantalla ni comisiones elevadas.
 
-## Características principales
+- **Aplicación en vivo:** https://alinstante.jorgesm03047.workers.dev
+- **Modo demostración (sin registro):** https://alinstante.jorgesm03047.workers.dev/demo
 
-- **Panel de comercio (`/panel`):** creación de enlaces de cobro, tarjetas KPI (*Cobrado*, *Por cobrar*, *Por autorizar*, *Incidencias y cancelados*), búsqueda, ordenamiento, filtros por categoría y diálogo de detalle con ticket animado.
-- **Tarjetas PNG dinámicas para WhatsApp:** cada cobro genera una tarjeta cuadrada (`900×900`) con logo, marca, monto y concepto para vista previa automática (`og:image`) y compartir imagen directa.
-- **Cancelación real y protección contra duplicados:** los cobros sin solicitud bancaria en curso pueden cancelarse desde el backend (`003_cancel_charge.sql`); los intentos inciertos se bloquean y reconcilian con Pey antes de liberar reintentos.
-- **Modo demostración aislado (`/demo`):** permite probar todo el recorrido (crear cobro, abrir enlace de pago, simular autorización bancaria y ver el ticket) usando `localStorage` local sin tocar Supabase ni Pey.
-- **Seguridad y cumplimiento en México:** cabeceras HTTP estrictas (CSP, HSTS, `X-Frame-Options: DENY`, `nosniff`, `no-store` en rutas sensibles), RLS en Postgres, validación de firma con Standard Webhooks, y páginas legales de [Términos y Condiciones](https://alinstante.jorgesm03047.workers.dev/terminos) y [Aviso de Privacidad](https://alinstante.jorgesm03047.workers.dev/privacidad) con aceptación obligatoria.
+---
 
-## Stack
+## El problema
 
-- **Frontend y API:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS y `next/og`.
-- **Datos y Auth:** Supabase Auth y Postgres con Row Level Security (RLS).
-- **Pagos:** API CoDi® de Pey y verificación criptográfica con Standard Webhooks.
-- **Despliegue y CI:** OpenNext + Cloudflare Workers y GitHub Actions (`.github/workflows/ci.yml`).
+Miles de comercios en México atienden pedidos y reservaciones por WhatsApp, pero al momento de cobrar siguen enviando números de cuenta manualmente y pidiendo capturas de pantalla para comprobar si el dinero llegó. Ese proceso es lento, propenso a errores y dificulta llevar control de qué pedidos ya se pagaron.
 
-## Configuración local
+## La solución
 
-1. Usa **Node.js 24** y ejecuta `npm ci`.
-2. Crea un proyecto en Supabase y aplica en orden las migraciones:
-   - `supabase/migrations/001_init.sql`
-   - `supabase/migrations/002_register_merchant.sql`
-   - `supabase/migrations/003_cancel_charge.sql`
-3. Vincula tu cuenta bancaria receptora CoDi® activa en Pey y asocia su `bankAccountId` al comercio en Supabase:
+Con **AlInstante**, el comercio genera un enlace de cobro en segundos y lo comparte directo por WhatsApp con una tarjeta visual automática (logo, monto en MXN y concepto). El cliente abre el enlace desde su celular —sin registrarse—, solicita el pago CoDi® y lo autoriza en la app de su banco. Cuando **Pey** confirma la transacción mediante webhook firmado, el ticket y el historial se actualizan en tiempo real para ambas partes.
 
-   ```sql
-   update public.merchants
-   set pey_account_id = 'ID_DE_CUENTA_PEY'
-   where name = 'Mesa Norte';
-   ```
+---
 
-4. Copia `.env.example` a `.env.local`, completa tus variables y ejecuta:
+## Cómo funciona
 
-   ```bash
-   npm run dev
-   ```
+1. **Crea el cobro:** ingresa el importe en pesos mexicanos (MXN), el concepto y el celular de 10 dígitos asociado a CoDi®.
+2. **Comparte por WhatsApp:** envía el enlace con tarjeta visual PNG generada automáticamente (`900×900`) para vista previa inmediata en el chat.
+3. **Autoriza en el banco:** el cliente abre el enlace sin crear cuenta, solicita el cobro CoDi® y confirma desde su app bancaria.
+4. **Confirmación al instante:** ambos ven el comprobante animado con referencia bancaria y el cobro pasa automáticamente a **Pagado** en el historial.
 
-5. Para verificar tipos, pruebas automatizadas y el bundle de Cloudflare Workers:
+---
 
-   ```bash
-   npm run typecheck
-   npm test
-   npm run build:worker
-   ```
+## Funcionalidades destacadas
 
-## Despliegue en Cloudflare Workers
+- **Panel de comercio (`/panel`):** métricas KPI en tiempo real (*Cobrado*, *Por cobrar*, *Por autorizar*, *Incidencias y cancelados*), búsqueda instantánea, ordenamiento, filtros por categoría y detalle con ticket animado.
+- **Tarjeta visual para WhatsApp:** generación dinámica de imagen PNG por cobro con logo de AlInstante, comercio, monto y concepto, lista para vista previa automática (`og:image`) y compartir imagen directa.
+- **Cancelación real y prevención de duplicados:** cancelación segura para cobros sin solicitud bancaria activa, bloqueo de intentos inciertos y reconciliación automática ante retrasos de red.
+- **Modo demostración aislado (`/demo`):** experiencia interactiva completa sin registro, con datos locales en el navegador y pagos simulados que nunca llaman a Pey ni mueven dinero real.
+- **Seguridad y cumplimiento en México:** cifrado HTTPS/TLS con HSTS, CSP, `X-Frame-Options: DENY`, aislamiento con Row Level Security (RLS), validación criptográfica con Standard Webhooks, y [Términos y Condiciones](https://alinstante.jorgesm03047.workers.dev/terminos) junto al [Aviso de Privacidad](https://alinstante.jorgesm03047.workers.dev/privacidad) alineados con LFPC, NMX-COE-001-SCFI-2018, NOM-151-SCFI-2016, Banxico CoDi® y la LFPDPPP vigente.
 
-1. Conecta el repositorio en **Cloudflare Workers & Pages** (rama `main`) con:
-   - **Build command:** `npm run build:worker`
-   - **Deploy command:** `npm run deploy`
-2. Configura las variables y secretos del entorno (`APP_ORIGIN`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `PEY_API_KEY`, `PEY_WEBHOOK_SECRET`).
-3. En el portal de Pey, apunta el webhook de tu API key a `https://TU_DOMINIO/api/pey` y guarda el secreto firmado en `PEY_WEBHOOK_SECRET`.
+---
 
-## Licencias y créditos
+## Arquitectura y tecnología
 
-Componentes de terceros: Next.js, React, Tailwind CSS, Supabase, Standard Webhooks, OpenNext y Wrangler. Se integran los servicios de Pey, WhatsApp y Cloudflare. Las licencias de tipografías y adaptaciones de UI se encuentran en `licenses/`.
+- **Interfaz y servidor:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS y `next/og`.
+- **Base de datos y autenticación:** Supabase Auth y PostgreSQL con Row Level Security (RLS).
+- **Pagos CoDi®:** Integración con la API de Pey y verificación criptográfica mediante Standard Webhooks.
+- **Infraestructura y automatización:** Cloudflare Workers (OpenNext) y CI en GitHub Actions.
 
-Las marcas mostradas en la portada se obtuvieron de los [recursos oficiales de Pey](https://docs.pey.mx/brand-assets/) y el [sitio oficial de CoDi®](https://www.codi.org.mx/) únicamente con fines informativos.
+---
+
+## Créditos y licencias
+
+Construido con Next.js, React, Tailwind CSS, Supabase, Standard Webhooks, OpenNext y Wrangler, integrando los servicios de Pey, WhatsApp y Cloudflare. Las licencias de tipografías y componentes de terceros se encuentran en `licenses/`.
+
+Las marcas **Pey**, **CoDi®**, **SPEI®** y **Banco de México** pertenecen a sus respectivos titulares y se muestran únicamente con fines informativos sobre la tecnología utilizada.

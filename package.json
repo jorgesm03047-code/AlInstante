@@ -1,7 +1,7 @@
 {
   "name": "alinstante",
   "version": "1.0.0",
-  "description": "",
+  "description": "AlInstante — Cobra por WhatsApp con CoDi® y recibe confirmación firmada al instante.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -13,16 +13,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jorgesm03047-code/Hack.git"
+    "url": "git+https://github.com/jorgesm03047-code/AlInstante.git"
   },
-  "keywords": [],
+  "keywords": ["codi", "whatsapp", "pey", "pagos", "mexico", "nextjs", "cloudflare-workers"],
   "author": "",
   "license": "ISC",
   "type": "module",
   "bugs": {
-    "url": "https://github.com/jorgesm03047-code/Hack/issues"
+    "url": "https://github.com/jorgesm03047-code/AlInstante/issues"
   },
-  "homepage": "https://github.com/jorgesm03047-code/Hack#readme",
+  "homepage": "https://alinstante.jorgesm03047.workers.dev",
   "dependencies": {
     "@opennextjs/cloudflare": "^1.20.20",
     "@supabase/ssr": "^0.12.7",

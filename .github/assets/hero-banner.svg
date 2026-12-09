@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="AlInstante — Cobros CoDi por WhatsApp">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1e36"/>
+      <stop offset="55%" stop-color="#11315a"/>
+      <stop offset="100%" stop-color="#1954cd"/>
+    </linearGradient>
+    <linearGradient id="shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#7db2ff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#25d366"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+    <style>
+      .pulse-ring {
+        transform-origin: 1030px 140px;
+        animation: pulse 3.2s ease-out infinite;
+      }
+      .pulse-ring-2 {
+        transform-origin: 1030px 140px;
+        animation: pulse 3.2s ease-out 1.6s infinite;
+      }
+      .float-card {
+        animation: float 4.6s ease-in-out infinite;
+      }
+      .sweep {
+        animation: sweep 5.5s linear infinite;
+      }
+      @keyframes pulse {
+        0% { transform: scale(0.75); opacity: 0.65; }
+        100% { transform: scale(1.45); opacity: 0; }
+      }
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-6px); }
+      }
+      @keyframes sweep {
+        0% { transform: translateX(-420px); }
+        100% { transform: translateX(1300px); }
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="280" rx="24" fill="url(#bg)"/>
+  <rect class="sweep" x="0" y="0" width="320" height="280" fill="url(#shimmer)" opacity="0.25"/>
+
+  <!-- Subtle grid dots -->
+  <g fill="#ffffff" opacity="0.06">
+    <circle cx="90" cy="48" r="2"/><circle cx="130" cy="48" r="2"/><circle cx="170" cy="48" r="2"/>
+    <circle cx="90" cy="88" r="2"/><circle cx="130" cy="88" r="2"/><circle cx="170" cy="88" r="2"/>
+    <circle cx="840" cy="220" r="2"/><circle cx="880" cy="220" r="2"/><circle cx="920" cy="220" r="2"/>
+  </g>
+
+  <!-- Left copy -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <rect x="64" y="46" width="224" height="30" rx="15" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.2"/>
+    <circle cx="84" cy="61" r="5" fill="#25d366"/>
+    <text x="98" y="66" fill="#dbe9ff" font-size="13" font-weight="700" letter-spacing="0.4">HACKATÓN MÉXICO · CoDi®</text>
+
+    <text x="64" y="138" fill="#ffffff" font-size="56" font-weight="800" letter-spacing="-1.5">AL<tspan fill="#7db2ff">Instante</tspan></text>
+    <text x="64" y="178" fill="#d7e6fb" font-size="20" font-weight="500">Cobra por WhatsApp con CoDi® y confirma el pago al instante.</text>
+
+    <rect x="64" y="206" width="160" height="4" rx="2" fill="url(#accent)"/>
+    <text x="64" y="238" fill="#9fbbe2" font-size="14" font-weight="600">Sin capturas de pantalla · Tarjeta visual automática · Confirmación firmada con Pey</text>
+  </g>
+
+  <!-- Right animated payment confirmation card -->
+  <circle class="pulse-ring" cx="1030" cy="140" r="95" fill="none" stroke="#60a5fa" stroke-width="2"/>
+  <circle class="pulse-ring-2" cx="1030" cy="140" r="95" fill="none" stroke="#25d366" stroke-width="2"/>
+
+  <g class="float-card" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <rect x="880" y="54" width="256" height="172" rx="18" fill="#ffffff" fill-opacity="0.98"/>
+    <rect x="880" y="54" width="256" height="8" rx="4" fill="#1954cd"/>
+    <text x="904" y="92" fill="#536882" font-size="13" font-weight="700">Mesa Norte</text>
+    <rect x="1036" y="76" width="80" height="24" rx="12" fill="#e1f3e7"/>
+    <text x="1076" y="92" text-anchor="middle" fill="#17613e" font-size="12" font-weight="700">Pagado ✓</text>
+
+    <text x="904" y="142" fill="#102a4a" font-size="38" font-weight="800" letter-spacing="-1.2">$420.00</text>
+    <text x="1060" y="142" fill="#1954cd" font-size="15" font-weight="700">MXN</text>
+
+    <rect x="904" y="162" width="170" height="28" rx="14" fill="#f1f6fd"/>
+    <text x="920" y="180" fill="#163761" font-size="13" font-weight="600">Cuenta Mesa 4</text>
+
+    <text x="904" y="210" fill="#6d8199" font-size="11" font-weight="600">Confirmación CoDi® firmada</text>
+  </g>
+</svg>

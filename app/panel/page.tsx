@@ -153,7 +153,7 @@ export default async function Panel({ searchParams }: { searchParams: Promise<{ 
             items={rows.map((c) => {
               const url = new URL(`/pagar/${c.token}`, env("APP_ORIGIN")).href;
               const whatsapp = `https://wa.me/52${c.phone}?text=${encodeURIComponent(
-                `Tu cobro de ${name} por ${money(c.cents)} MXN (${c.concept}). Paga con CoDi: ${url}`
+                `Tu cobro de ${name} por ${money(c.cents)} MXN (${c.concept}). Paga con CoDi:\n${url}`
               )}`;
               return {
                 id: c.id,

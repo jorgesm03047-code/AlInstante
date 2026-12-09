@@ -383,10 +383,11 @@ export default function DemoPanel() {
           ) : (
             <PaymentHistory
               items={charges.map((c) => {
-                const path = `/demo/pagar/${c.token}`;
+                const previewQuery = `?m=${encodeURIComponent(c.merchantName)}&a=${encodeURIComponent(money(c.cents))}&c=${encodeURIComponent(c.concept)}`;
+                const path = `/demo/pagar/${c.token}${previewQuery}`;
                 const url = origin ? `${origin}${path}` : path;
                 const whatsapp = `https://wa.me/52${c.phone}?text=${encodeURIComponent(
-                  `[DEMO] Cobro simulado de ${c.merchantName} por ${money(c.cents)} MXN (${c.concept}): ${url}`
+                  `Tu cobro de ${c.merchantName} por ${money(c.cents)} MXN (${c.concept}). Paga con CoDi:\n${url}`
                 )}`;
                 return {
                   id: c.id,

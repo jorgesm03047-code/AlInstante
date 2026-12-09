@@ -109,6 +109,10 @@
   Estudiante de Ingeniería en Ciencias de la Computación  
   Facultad de Ciencias de la Computación · Benemérita Universidad Autónoma de Puebla (BUAP)
 
+- **[JazminP399](https://github.com/JazminP399)** — Colaboradora del proyecto  
+  Estudiante de Ingeniería en Tecnologías de la Información  
+  Benemérita Universidad Autónoma de Puebla (BUAP)
+
 <div align="center">
   <sub>Diciembre 2026</sub>
 </div>

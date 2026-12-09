@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Brand } from "./brand";
+import { CookieBanner } from "./ui/cookie-banner";
 import { PageTransition } from "./ui/page-transition";
 import { SiteNav } from "./ui/site-nav";
 import "./style.css";
@@ -21,6 +22,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </header>
         <PageTransition>{children}</PageTransition>
+        <CookieBanner />
       </body>
     </html>
   );

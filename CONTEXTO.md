@@ -28,8 +28,9 @@ Consultar AGENTS.md y las guías locales de la versión instalada de Next.js ant
 - /login permite iniciar sesión.
 - /registro crea la cuenta y después registra el comercio.
 - /auth/confirmar intercambia el código de confirmación por una sesión.
-- /panel permite crear cobros y consultar su historial.
+- /panel permite crear cobros, cancelar cobros sin solicitud en curso y consultar su historial.
 - /pagar/[token] muestra el importe y permite solicitar el pago.
+- /demo y /demo/pagar/[token] ofrecen un modo demostración sin registro, aislado por navegador (`localStorage`), con pagos simulados que nunca llaman a Pey ni a Supabase.
 - Hay vistas propias de error y enlaces inexistentes.
 
 Mantener la portada breve y los detalles en sus subpáginas.
@@ -54,7 +55,7 @@ Al crear un cobro se redirige a /panel?nuevo=TOKEN y se abre un diálogo con enl
 
 El diálogo consulta el estado periódicamente. El logo se arma y gira en bucle junto a “Enlace de pago listo”. Al confirmarse el pago aparece un ticket con efecto de impresión. El comprador también ve un ticket al confirmarse su pago.
 
-El historial filtra Todos, Pendientes, Pagados y Con incidencias, con cantidades por grupo. Los filtros abarcan los últimos 30 cobros cargados. Pendiente usa naranja, pagado verde y errores rojo. El texto “Cancelado” y su estilo están preparados, pero no existe una operación de cancelación conectada al backend.
+El historial filtra Todos, Pendientes, Pagados y Con incidencias, con cantidades por grupo. Los filtros abarcan los últimos 30 cobros cargados. Pendiente usa naranja, pagado verde y errores/cancelado rojo. La cancelación real está conectada al backend mediante `003_cancel_charge.sql` (`cancel_charge`), disponible desde “Ver detalle” solo para cobros que no están pagados ni con una solicitud CoDi en curso (`sending`/`waiting`).
 
 ## Datos y seguridad
 
@@ -64,7 +65,9 @@ El historial filtra Todos, Pendientes, Pagados y Con incidencias, con cantidades
 - La confirmación del pago depende del webhook firmado o de la reconciliación con Pey.
 - Los intentos inciertos se conservan para evitar solicitudes duplicadas.
 - La migración 002_register_merchant.sql registra comercio y miembro en una transacción, con serialización por usuario.
+- La migración 003_cancel_charge.sql agrega `charges.cancelled_at`, bloquea `claim_payment` en cobros cancelados y expone `cancel_charge` solo para `service_role`.
 - El registro por correo y las URLs de confirmación deben estar habilitados en Supabase.
+- CI configurado en `.github/workflows/ci.yml` (`typecheck`, `test`, `build:worker`) y guía reproducible en `DEPLOY.md`.
 
 ## Configuración local y red
 
@@ -78,18 +81,14 @@ ALINSTANTE_DEV_HOST permite el hostname/IP de desarrollo mediante allowedDevOrig
 
 La opción de copiar al portapapeles puede no funcionar por HTTP en otro dispositivo. En ese caso la interfaz muestra el enlace para copiarlo manualmente.
 
-## Pendientes de integración
+## Pendientes de integración (cuentas externas y pruebas reales)
 
-- Confirmar que se aplicó 002_register_merchant.sql en el Supabase remoto. El archivo está preparado, pero su aplicación remota no está verificada.
+- Aplicar y confirmar en el Supabase remoto las migraciones `001_init.sql`, `002_register_merchant.sql` y `003_cancel_charge.sql`, y revisar RLS, registro, confirmación de correo y sesión (ver `DEPLOY.md`).
 - Vincular el identificador de cuenta receptora activa de Pey al comercio.
-- Configurar PEY_WEBHOOK_SECRET y el endpoint público de webhook.
-- Desplegar en Cloudflare con APP_ORIGIN y secretos del entorno correctos.
-- Probar el recorrido real entre dos teléfonos, con autorización bancaria y confirmación firmada.
-- Comprobar el ticket animado con un pago real.
-- Implementar cancelación real si se incorpora esa función al producto.
+- Configurar `PEY_WEBHOOK_SECRET` y el endpoint público `/api/pey` en Pey.
+- Conectar el repo de GitHub al Worker en Cloudflare, configurar variables/secretos por entorno, dominio y `APP_ORIGIN`.
+- Probar la integración real con Pey (solicitud CoDi, webhook firmado, idempotencia, expiración y reconciliación) y validar el recorrido completo entre dos teléfonos (diálogo, ticket animado e historial con pago real).
 
 ## Validación de esta sesión
 
-Se ejecutó repetidamente npm run typecheck y git diff --check durante los cambios. También se revisaron páginas públicas en Chrome sin interfaz, a 320, 390, 768 y 1440 píxeles, y se comprobó el acceso por IP local. Se verificaron interacciones de la demo y movimiento reducido en versiones intermedias.
-
-Los últimos cambios del panel y del ticket tienen revisión de TypeScript. No se ha verificado el flujo bancario real ni el despliegue de esta revisión en Cloudflare. Las comprobaciones visuales anteriores no equivalen a una prueba completa de cada modificación posterior.
+Se ejecutaron `npm run typecheck`, `npm test` (6 pruebas en Node/PGlite cubriendo `001`, `002`, `003`, cancelación, idempotencia, Standard Webhooks y modo demo), `npm run build:worker` (Next.js 16 + OpenNext para Cloudflare Workers) y `git diff --check`. Todas pasaron sin errores. Queda pendiente la validación con cuentas reales de Supabase, Pey y Cloudflare en dos teléfonos.

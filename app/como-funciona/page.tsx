@@ -42,6 +42,7 @@ export default function HowItWorks() {
 
     <div className="wrap inner-actions">
       <Link className="button" href="/registro">Crear cuenta</Link>
+      <Link className="button secondary" href="/demo">Probar demo sin registro</Link>
       <Link className="button secondary" href="/ayuda">Consultar requisitos</Link>
     </div>
     <SiteFooter />

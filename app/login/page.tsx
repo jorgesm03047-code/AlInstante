@@ -20,6 +20,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
         <Submit pending="Entrando…">Entrar</Submit>
       </form> : <p className="notice">El acceso al panel está temporalmente fuera de servicio.</p>}
       <p className="auth-foot">¿Primera vez aquí? <Link href="/registro">Registra tu comercio</Link></p>
+      <p className="auth-foot">¿Solo quieres probar? <Link href="/demo">Entra al modo demo sin registro</Link></p>
     </section>
       <aside className="auth-note"><strong>Tus cobros, en un solo lugar.</strong><p>Envía enlaces por WhatsApp y consulta cuáles ya se pagaron.</p></aside>
     </div>

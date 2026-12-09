@@ -1,7 +1,8 @@
 "use server";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { auth, db, env, merchant } from "../lib/server";
-import {parseCents} from "../lib/payment";
+import { isToken, parseCents } from "../lib/payment";
 
 export async function login(form: FormData) {
   const client = await auth();
@@ -50,4 +51,17 @@ export async function createCharge(form: FormData) {
     .select("token").single();
   if (error) redirect("/panel?error=guardar");
   redirect(`/panel?nuevo=${data.token}`);
+}
+
+export async function cancelCharge(form: FormData) {
+  const m = await merchant();
+  if (!m) redirect("/");
+  const token = String(form.get("token") ?? "").trim();
+  if (!isToken(token)) redirect("/panel?error=cancelar");
+  const { data, error } = await db().rpc("cancel_charge", { p_merchant_id: m.merchant_id, p_token: token });
+  if (error) redirect("/panel?error=cancelar");
+  if (data === "in_progress") redirect("/panel?error=en_curso");
+  if (data !== "cancelled") redirect("/panel?error=cancelar");
+  revalidatePath("/panel");
+  redirect("/panel");
 }

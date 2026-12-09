@@ -40,22 +40,36 @@ export async function merchant() {
 
 export async function charge(token: string) {
   const { data, error } = await db().from("charges")
-    .select("id,token,cents,concept,phone,paid_at,reference,merchants(name, pey_account_id)")
+    .select("id,token,cents,concept,phone,paid_at,cancelled_at,reference,merchants(name, pey_account_id)")
     .eq("token", token).maybeSingle();
   if (error) throw error;
   return data;
 }
 
-export async function status(id: string, paidAt: string | null) {
+export async function status(id: string, paidAt: string | null, cancelledAt: string | null = null) {
   if (paidAt) return "paid";
   const { data, error } = await db().from("attempts").select("state,expires_at").eq("charge_id", id);
   if (error) throw error;
   if (data.some((a) => a.state === "paid")) return "paid";
+  if (cancelledAt) return "cancelled";
   if (data.some((a) => a.state === "sending")) return "waiting";
   if (data.some((a) => a.state === "waiting" && Date.parse(a.expires_at) + 120_000 > Date.now()))
     return "waiting";
   if (data.some((a) => a.state === "expired" || a.state === "waiting")) return "expired";
   return data.some((a) => a.state === "failed") ? "failed" : "pending";
+}
+
+export async function attemptSnapshot(id: string, paidAt: string | null, cancelledAt: string | null = null) {
+  if (paidAt) return { state: "paid", uncertain: false };
+  const { data, error } = await db().from("attempts").select("state,expires_at").eq("charge_id", id);
+  if (error) throw error;
+  if (data.some((a) => a.state === "paid")) return { state: "paid", uncertain: false };
+  if (cancelledAt) return { state: "cancelled", uncertain: false };
+  if (data.some((a) => a.state === "sending")) return { state: "waiting", uncertain: true };
+  if (data.some((a) => a.state === "waiting" && Date.parse(a.expires_at) + 120_000 > Date.now()))
+    return { state: "waiting", uncertain: false };
+  if (data.some((a) => a.state === "expired" || a.state === "waiting")) return { state: "expired", uncertain: false };
+  return { state: data.some((a) => a.state === "failed") ? "failed" : "pending", uncertain: false };
 }
 
 export function merchantName(value: unknown) {

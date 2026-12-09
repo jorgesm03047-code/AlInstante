@@ -33,7 +33,7 @@ export default async function Register({ searchParams }: { searchParams: Promise
             <p id="password-hint" className="form-hint">Usa al menos 8 caracteres.</p>
             <Submit pending="Creando cuenta…">Crear cuenta</Submit>
           </form>}
-        {!user && <p className="auth-foot">¿Ya tienes cuenta? <Link href="/login?next=registro">Inicia sesión</Link></p>}
+        {!user && <p className="auth-foot">¿Ya tienes cuenta? <Link href="/login?next=registro">Inicia sesión</Link> · <Link href="/demo">Probar demo sin registro</Link></p>}
       </>}
     </section>
       <aside className="auth-note"><strong>Tu primer cobro empieza aquí.</strong><p>Registra tu comercio y vincula una cuenta de Pey para recibir pagos CoDi.</p></aside>

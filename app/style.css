@@ -881,6 +881,24 @@ summary { cursor: pointer; color: var(--blue-hover); font-weight: 650; padding-b
 .dashboard .payment-history .state { display: inline-block; padding: 3px 7px; border-radius: 5px; font-size: .72rem; }
 .dashboard .payment-history .state.paid { color: #17613e; background: #e1f3e7; }
 .dashboard .payment-history .state.expired,
-.dashboard .payment-history .state.failed { color: #a32329; background: #ffebed; }
+.dashboard .payment-history .state.failed,
+.dashboard .payment-history .state.cancelled { color: #a32329; background: #ffebed; }
+.dialog-cancel { margin-top: 14px; padding-top: 12px; border-top: 1px solid #edf1f6; }
+.cancel-link { min-height: 40px; padding: 6px 2px; background: transparent; border: 0; color: #a32329; font: inherit; font-size: .83rem; font-weight: 600; cursor: pointer; text-underline-offset: 4px; }
+.cancel-link:hover { text-decoration: underline; }
+.cancel-confirm p { font-size: .83rem; color: #50627a; margin-bottom: 10px; }
+.cancel-confirm > div { display: flex; align-items: center; gap: 12px; }
+.cancel-submit { min-height: 40px; padding: 8px 14px; border: 0; border-radius: 8px; background: #a32329; color: #fff; font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; }
+.cancel-submit:hover { background: #861b20; }
+.demo-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; margin-bottom: 20px; border-radius: 12px; border: 1px solid #d5e2f5; background: #eef4fc; color: #163761; font-size: .86rem; }
+.demo-banner strong { display: block; font-size: .92rem; }
+.demo-banner p { margin-top: 2px; color: #39557a; }
+.demo-simulator { margin-top: 16px; padding: 13px; border-radius: 10px; border: 1px dashed #bdd0ea; background: #f5f8fd; }
+.demo-simulator-title { font-size: .78rem; font-weight: 700; color: #2b4c77; margin-bottom: 9px; }
+.demo-simulator-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.demo-action { min-height: 38px; padding: 7px 11px; border: 1px solid #c9d8ec; border-radius: 8px; background: #fff; color: #163761; font: inherit; font-size: .8rem; font-weight: 650; cursor: pointer; }
+.demo-action:hover { background: #eaf1fb; }
+.demo-action.primary { border-color: #17613e; background: #17613e; color: #fff; }
+.demo-action.primary:hover { background: #114b30; }
 .dashboard .payment-history .share { padding-top: 10px; border-top: 1px solid #edf1f6; }
 .dashboard .payment-history .detail-button { min-height: 36px; padding-block: 3px; font-weight: 650; }

@@ -1,21 +1,40 @@
-import { charge, db, env, receiverReady, status } from "../../../../lib/server";
+import { attemptSnapshot, charge, db, env, receiverReady } from "../../../../lib/server";
 import { isToken } from "../../../../lib/payment";
 
 type Context = { params: Promise<{token: string}> };
 
 export async function GET(_req: Request, context: Context) {
   const { token } = await context.params;
-  const c = isToken(token) && await charge(token);
-  if (!c) return Response.json({}, { status: 404 });
-  const state = await status(c.id, c.paid_at);
-  return Response.json({ state: state === "pending" && !receiverReady(c.merchants) ? "unconfigured" : state, reference: c.reference },
-    { headers: {"Cache-Control":"no-store"} });
+  if (!isToken(token)) return Response.json({}, { status: 404 });
+  try {
+    const c = await charge(token);
+    if (!c) return Response.json({}, { status: 404 });
+    const snapshot = await attemptSnapshot(c.id, c.paid_at, c.cancelled_at);
+    return Response.json(
+      {
+        state: snapshot.state === "pending" && !receiverReady(c.merchants) ? "unconfigured" : snapshot.state,
+        reference: c.reference,
+        ...(snapshot.uncertain ? { uncertain: true } : {}),
+      },
+      { headers: { "Cache-Control": "no-store" } }
+    );
+  } catch {
+    return Response.json({}, { status: 503 });
+  }
 }
 
 export async function POST(_req: Request, context: Context) {
   const { token } = await context.params;
-  const c = isToken(token) && await charge(token);
+  if (!isToken(token)) return Response.json({}, { status: 404 });
+  let c;
+  try {
+    c = await charge(token);
+  } catch {
+    return Response.json({}, { status: 503 });
+  }
   if (!c) return Response.json({}, { status: 404 });
+  if (c.paid_at) return Response.json({ state: "paid", reference: c.reference }, { headers: { "Cache-Control": "no-store" } });
+  if (c.cancelled_at) return Response.json({ state: "cancelled", reference: null }, { headers: { "Cache-Control": "no-store" } });
   const receiver = Array.isArray(c.merchants) ? c.merchants[0] : c.merchants;
   if (!receiver?.pey_account_id) return Response.json({state:"unconfigured"});
   const key = env("PEY_API_KEY");
@@ -37,6 +56,8 @@ export async function POST(_req: Request, context: Context) {
           transaction.currency !== "MXN" || Math.round(transaction.amount * 100) !== c.cents)
         throw new Error("Transacción inesperada");
       if (transaction.status === "PAID") {
+        if (typeof transaction.datePaid !== "number" || !Number.isFinite(transaction.datePaid) || transaction.datePaid <= 0)
+          throw new Error("Fecha de pago inválida");
         const {data, error} = await client.rpc("confirm_payment", {
           p_event: `lookup:${prior.pey_id}`, p_attempt:prior.id, p_transaction:prior.pey_id,
           p_account:prior.bank_account_id,p_cents:c.cents,

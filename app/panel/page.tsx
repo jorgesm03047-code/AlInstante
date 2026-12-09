@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Submit } from "../submit";
 import { redirect } from "next/navigation";
-import { createCharge, logout } from "../actions";
+import { cancelCharge, createCharge, logout } from "../actions";
 import { db, env, merchant, merchantName, receiverReady, status } from "../../lib/server";
 import { money } from "../../lib/payment";
 import { Share, Refresh, ChargeDialog, PaymentHistory } from "./tools";
@@ -13,12 +13,18 @@ export default async function Panel({searchParams}: {searchParams:Promise<{nuevo
   const m = await merchant();
   if (!m) redirect("/login?next=registro");
   const {nuevo,error} = await searchParams;
-  const {data,error: readError} = await db().from("charges").select("id,token,phone,cents,concept,paid_at")
+  const {data,error: readError} = await db().from("charges").select("id,token,phone,cents,concept,paid_at,cancelled_at")
     .eq("merchant_id",m.merchant_id).order("created_at",{ascending:false}).limit(30);
   if (readError) throw readError;
-  const rows = await Promise.all(data.map(async (c)=>({...c,state:await status(c.id,c.paid_at)})));
+  const rows = await Promise.all(data.map(async (c)=>({...c,state:await status(c.id,c.paid_at,c.cancelled_at)})));
   const name = merchantName(m.merchants);
-  const labels: Record<string,string> = {paid:"Pagado",waiting:"Por autorizar",pending:"Pendiente",expired:"Vencido",failed:"Error"};
+  const labels: Record<string,string> = {paid:"Pagado",waiting:"Por autorizar",pending:"Pendiente",expired:"Vencido",failed:"Error",cancelled:"Cancelado"};
+  const errorMessages: Record<string, string> = {
+    datos: "Revisa el celular, el concepto y el importe.",
+    guardar: "No se guardó el cobro. Intenta de nuevo.",
+    en_curso: "No se puede cancelar un cobro con una solicitud CoDi en curso.",
+    cancelar: "No se pudo cancelar el cobro. Intenta de nuevo.",
+  };
   return <main className="dashboard wrap">
     <Refresh />
     <div className="title">
@@ -30,7 +36,7 @@ export default async function Panel({searchParams}: {searchParams:Promise<{nuevo
       <section className="sheet charge-form">
         <h2>Nuevo cobro</h2>
         <p>Prepara el enlace para enviarlo por WhatsApp.</p>
-        {error && <p className="notice danger" role="alert">{error === "datos" ? "Revisa el celular, el concepto y el importe." : "No se guardó el cobro. Intenta de nuevo."}</p>}
+        {error && <p className="notice danger" role="alert">{errorMessages[error] ?? "Ocurrió un error. Intenta de nuevo."}</p>}
         <form action={createCharge}>
           <label>Importe en pesos
             <span className="money-field"><span aria-hidden="true">$</span><input name="amount" inputMode="decimal" placeholder="0.00" required /> <span aria-hidden="true">MXN</span></span>
@@ -51,8 +57,9 @@ export default async function Panel({searchParams}: {searchParams:Promise<{nuevo
             <div className="row-value"><strong>{money(c.cents)}</strong><span className={`state ${c.state}`}>{labels[c.state]}</span></div>
             <ChargeDialog autoOpen={nuevo === c.token} key={c.token} token={c.token} concept={c.concept} amount={money(c.cents)} url={url}
               whatsapp={`https://wa.me/52${c.phone}?text=${encodeURIComponent(`Tu cobro de ${name} por ${money(c.cents)} MXN (${c.concept}). Paga con CoDi: ${url}`)}`}
-              initialState={c.state === "pending" && !receiverReady(m.merchants) ? "unconfigured" : c.state} />
-            {c.state !== "paid" && <Share url={url} whatsapp={`https://wa.me/52${c.phone}?text=${encodeURIComponent(`Tu cobro de ${name} por ${money(c.cents)} MXN (${c.concept}). Paga con CoDi: ${url}`)}`} />}
+              initialState={c.state === "pending" && !receiverReady(m.merchants) ? "unconfigured" : c.state}
+              cancelAction={cancelCharge} />
+            {c.state !== "paid" && c.state !== "cancelled" && <Share url={url} whatsapp={`https://wa.me/52${c.phone}?text=${encodeURIComponent(`Tu cobro de ${name} por ${money(c.cents)} MXN (${c.concept}). Paga con CoDi: ${url}`)}`} />}
           </article> };
         })} />
       </section>

@@ -5,7 +5,8 @@ Envía un cobro por WhatsApp. El cliente solicita el pago CoDi desde el enlace, 
 ## Configuración local
 
 1. Usa Node.js 24. Ejecuta `npm ci`.
-2. Crea un proyecto en Supabase y ejecuta `supabase/migrations/001_init.sql` en el editor SQL. Aplica también `supabase/migrations/002_register_merchant.sql` para activar el alta de comercios. En Authentication habilita el registro por correo y agrega `APP_ORIGIN/auth/confirmar` a las URLs permitidas para la confirmación. Para una demo con acceso cerrado, deshabilita el registro abierto y crea las cuentas en Authentication.
+2. Crea un proyecto en Supabase y ejecuta en orden `supabase/migrations/001_init.sql`, `supabase/migrations/002_register_merchant.sql` y `supabase/migrations/003_cancel_charge.sql` en el editor SQL. En Authentication habilita el registro por correo y agrega `APP_ORIGIN/auth/confirmar` a las URLs permitidas para la confirmación. Para una demo con acceso cerrado, deshabilita el registro abierto y crea las cuentas en Authentication.
+   - También puedes probar el flujo sin registro ni llamadas a Pey en `/demo`.
 3. En Pey vincula la cuenta receptora y obtén su identificador de cuenta activa CoDi. Si el usuario ya registró su comercio en la app, actualiza únicamente su `pey_account_id` en Supabase. Para una cuenta creada manualmente y todavía sin comercio, usa su UUID de Supabase y el ID de cuenta de Pey en este SQL:
 
    ```sql
@@ -23,7 +24,7 @@ Envía un cobro por WhatsApp. El cliente solicita el pago CoDi desde el enlace, 
 
 ## Cloudflare desde GitHub
 
-En Cloudflare Workers Builds, crea o conecta el Worker `alinstante` al repo `jorgesm03047-code/Hack` con rama de producción `main`. Usa `npm run build:worker` como Build command y `npm run deploy` como Deploy command. Configura las variables y secretos en el entorno del Worker, con `APP_ORIGIN` igual a su origen HTTPS público.
+En Cloudflare Workers Builds, crea o conecta el Worker `alinstante` al repo `jorgesm03047-code/Hack` con rama de producción `main`. Usa `npm run build:worker` como Build command y `npm run deploy` como Deploy command. Configura las variables y secretos en el entorno del Worker, con `APP_ORIGIN` igual a su origen HTTPS público. Consulta el procedimiento completo de migraciones, secretos y validación en `DEPLOY.md`.
 
 En el portal de Pey, configura el webhook de la API key en `https://TU_DOMINIO/api/pey`. Guarda el secreto firmado como `PEY_WEBHOOK_SECRET`. La página pública no obtiene el celular ni la clave de Pey.
 

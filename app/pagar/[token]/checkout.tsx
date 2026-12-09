@@ -8,7 +8,7 @@ export default function Checkout({token,initial}:{token:string;initial:State}) {
   const [error,setError]=useState(false);
   const url=`/api/pago/${token}`;
   useEffect(()=>{
-    if(payment.state==="paid" || busy) return;
+    if(payment.state==="paid" || payment.state==="cancelled" || busy) return;
     const observer = new AbortController();
     const timer = setInterval(async () => {
       try {
@@ -26,19 +26,32 @@ export default function Checkout({token,initial}:{token:string;initial:State}) {
   async function pay(){
     if(busy) return;
     setBusy(true); setError(false);
-    try {const r=await fetch(url,{method:"POST"}); if(!r.ok) throw new Error(); setPayment(await r.json());}
+    try {
+      const r=await fetch(url,{method:"POST"});
+      const data = await r.json().catch(() => null);
+      if(!r.ok) {
+        if (data?.state) setPayment(data);
+        throw new Error();
+      }
+      setPayment(data);
+    }
     catch{setError(true);}
     finally{setBusy(false);}
   }
   if(payment.state==="paid") return <PaymentReceipt reference={payment.reference} />;
   return <>
-    <div role="status" className={payment.state === "pending" ? "" : "notice"}>{payment.state==="waiting" && <p>Revisa la notificación de tu banco. Esta página se actualizará al confirmarse el pago.</p>}
-    {payment.state==="expired" && <p>La solicitud venció. Puedes volver a intentarlo.</p>}
-    {payment.state==="unconfigured" && <p>Este comercio todavía está configurando el pago con CoDi. Pídele que te indique cómo pagar.</p>}
-    {payment.state==="failed" && <p>No pudimos enviar la solicitud. Revisa que tu número esté asociado a CoDi o pide ayuda al comercio.</p>}</div>
+    <div role="status" className={payment.state === "pending" ? "" : "notice"}>
+      {payment.state==="waiting" && !payment.uncertain && <p>Revisa la notificación de tu banco. Esta página se actualizará al confirmarse el pago.</p>}
+      {payment.state==="waiting" && payment.uncertain && <p>El envío quedó pendiente de confirmación. Revisa tu app bancaria antes de volver a intentar; para evitar cobros duplicados, este intento permanece bloqueado hasta confirmar su estado.</p>}
+      {payment.state==="expired" && !payment.uncertain && <p>La solicitud venció. Puedes volver a intentarlo.</p>}
+      {payment.state==="expired" && payment.uncertain && <p>No pudimos verificar con tu banco el intento anterior. Revisa tu app bancaria y vuelve a intentarlo en unos momentos.</p>}
+      {payment.state==="cancelled" && <p>Este cobro fue cancelado por el comercio. Si todavía necesitas pagar, pídele un nuevo enlace.</p>}
+      {payment.state==="unconfigured" && <p>Este comercio todavía está configurando el pago con CoDi. Pídele que te indique cómo pagar.</p>}
+      {payment.state==="failed" && <p>No pudimos enviar la solicitud. Revisa que tu número esté asociado a CoDi o pide ayuda al comercio.</p>}
+    </div>
     {payment.state==="pending" && <p>Enviaremos una solicitud CoDi al celular registrado por el comercio. Autorízala en la app de tu banco.</p>}
-    {payment.state!=="waiting" && payment.state!=="unconfigured" && <button className="button" onClick={pay} disabled={busy}>{busy ? "Enviando solicitud…" : "Solicitar pago CoDi"}</button>}
+    {payment.state!=="waiting" && payment.state!=="unconfigured" && payment.state!=="cancelled" && <button className="button" onClick={pay} disabled={busy}>{busy ? "Enviando solicitud…" : "Solicitar pago CoDi"}</button>}
     {error && <p className="notice danger" role="alert">No pudimos confirmar el envío. Revisa tu app bancaria antes de intentarlo de nuevo.</p>}
-    <details><summary>No encuentro la solicitud</summary><p>Abre la app de tu banco y revisa si tienes una solicitud CoDi pendiente. Si no aparece, confirma con el comercio que usó el celular asociado a tu cuenta CoDi.</p></details>
+    {payment.state!=="cancelled" && <details><summary>No encuentro la solicitud</summary><p>Abre la app de tu banco y revisa si tienes una solicitud CoDi pendiente. Si no aparece, confirma con el comercio que usó el celular asociado a tu cuenta CoDi.</p></details>}
   </>;
 }

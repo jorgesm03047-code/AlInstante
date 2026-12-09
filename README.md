@@ -11,7 +11,6 @@
   <a href="https://alinstante.jorgesm03047.workers.dev/demo">
     <img src="https://img.shields.io/badge/Probar_Demo-Sin_registro-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Probar Demo sin registro" />
   </a>
-  <img src="https://img.shields.io/badge/Hackatón_México-2026-102a4a?style=for-the-badge" alt="Hackatón México" />
 </p>
 
 <p>

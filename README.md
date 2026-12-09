@@ -1,40 +1,33 @@
 <div align="center">
 
-<img src=".github/assets/hero-banner.svg" alt="AlInstante — Cobra por WhatsApp con CoDi y confirma el pago al instante" width="100%" />
+<img src=".github/assets/hero-banner.svg" alt="ALInstante — Cobra por WhatsApp con CoDi y confirma el pago al instante" width="100%" />
 
+<br/>
 <br/>
 
 <p>
   <a href="https://alinstante.jorgesm03047.workers.dev">
     <img src="https://img.shields.io/badge/Sitio_en_vivo-alinstante.workers.dev-1954cd?style=for-the-badge&logo=cloudflareworkers&logoColor=white" alt="Sitio en vivo" />
   </a>
+  &nbsp;&nbsp;
   <a href="https://alinstante.jorgesm03047.workers.dev/demo">
     <img src="https://img.shields.io/badge/Probar_Demo-Sin_registro-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Probar Demo sin registro" />
   </a>
 </p>
 
-<p>
-  <img src="https://img.shields.io/badge/Next.js_16-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 16" />
-  <img src="https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
-  <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase" />
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-  <img src="https://img.shields.io/badge/Cloudflare_Workers-F38020?style=flat-square&logo=cloudflareworkers&logoColor=white" alt="Cloudflare Workers" />
-  <img src="https://img.shields.io/badge/CoDi®_%2B_Pey-1954cd?style=flat-square" alt="CoDi + Pey" />
-</p>
+</div>
 
-<p>
+<p align="justify">
   <strong>AlInstante</strong> permite a restaurantes, tiendas y negocios locales en México enviar cobros por WhatsApp con tarjeta visual automática, cobrar con <strong>CoDi®</strong> y recibir confirmación firmada en tiempo real — sin capturas de pantalla ni registros para el cliente.
 </p>
-
-</div>
 
 ---
 
 ## El problema que resolvemos
 
-Miles de comercios en México cierran ventas y reservaciones por **WhatsApp**, pero al momento de cobrar siguen compartiendo CLABEs por texto y pidiendo **capturas de pantalla** para verificar si el pago llegó. Esto genera fricción, errores manuales, riesgo de comprobantes falsos y cero visibilidad de qué pedidos siguen pendientes.
+<p align="justify">
+  Miles de comercios en México cierran ventas y reservaciones por <strong>WhatsApp</strong>, pero al momento de cobrar siguen compartiendo CLABEs por texto y pidiendo <strong>capturas de pantalla</strong> para verificar si el pago llegó. Esto genera fricción, errores manuales, riesgo de comprobantes falsos y cero visibilidad de qué pedidos siguen pendientes.
+</p>
 
 ## Qué hace AlInstante
 
@@ -60,16 +53,34 @@ Miles de comercios en México cierran ventas y reservaciones por **WhatsApp**, p
 
 ## Stack tecnológico
 
-<div align="center">
+### Frontend y Edge Runtime
+<p>
+  <img src="https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16" />&nbsp;&nbsp;
+  <img src="https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 19" />&nbsp;&nbsp;
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />&nbsp;&nbsp;
+  <img src="https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
+</p>
 
-| Capa | Tecnologías |
-| :--- | :--- |
-| **Frontend & Edge Runtime** | ![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=flat-square&logo=nextdotjs&logoColor=white) ![React](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) |
-| **Base de datos & Auth** | ![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL_RLS-4169E1?style=flat-square&logo=postgresql&logoColor=white) |
-| **Pagos & Mensajería** | ![Pey](https://img.shields.io/badge/Pey_API-1954cd?style=flat-square) ![CoDi](https://img.shields.io/badge/CoDi®_Banxico-102a4a?style=flat-square) ![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=flat-square&logo=whatsapp&logoColor=white) ![Standard Webhooks](https://img.shields.io/badge/Standard_Webhooks-1e293b?style=flat-square) |
-| **Infraestructura & CI** | ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-F38020?style=flat-square&logo=cloudflareworkers&logoColor=white) ![OpenNext](https://img.shields.io/badge/OpenNext-0f172a?style=flat-square) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white) |
+### Base de datos y Autenticación
+<p>
+  <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" />&nbsp;&nbsp;
+  <img src="https://img.shields.io/badge/PostgreSQL_RLS-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL RLS" />
+</p>
 
-</div>
+### Pagos y Mensajería
+<p>
+  <img src="https://img.shields.io/badge/Pey_API-1954cd?style=for-the-badge" alt="Pey API" />&nbsp;&nbsp;
+  <img src="https://img.shields.io/badge/CoDi®_Banxico-102a4a?style=for-the-badge" alt="CoDi Banxico" />&nbsp;&nbsp;
+  <img src="https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp" />&nbsp;&nbsp;
+  <img src="https://img.shields.io/badge/Standard_Webhooks-1e293b?style=for-the-badge" alt="Standard Webhooks" />
+</p>
+
+### Infraestructura y CI
+<p>
+  <img src="https://img.shields.io/badge/Cloudflare_Workers-F38020?style=for-the-badge&logo=cloudflareworkers&logoColor=white" alt="Cloudflare Workers" />&nbsp;&nbsp;
+  <img src="https://img.shields.io/badge/OpenNext-0f172a?style=for-the-badge" alt="OpenNext" />&nbsp;&nbsp;
+  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" />
+</p>
 
 ---
 
@@ -86,7 +97,9 @@ Miles de comercios en México cierran ventas y reservaciones por **WhatsApp**, p
 
 ## Créditos y licencias
 
-Las licencias de tipografías y componentes de terceros se encuentran en [`licenses/`](licenses/). Las marcas **Pey**, **CoDi®**, **SPEI®**, **Banco de México** y **WhatsApp** pertenecen a sus respectivos titulares y se muestran únicamente con fines informativos sobre interoperabilidad tecnológica.
+<p align="justify">
+  Las licencias de tipografías y componentes de terceros se encuentran en <a href="licenses/"><code>licenses/</code></a>. Las marcas <strong>Pey</strong>, <strong>CoDi®</strong>, <strong>SPEI®</strong>, <strong>Banco de México</strong> y <strong>WhatsApp</strong> pertenecen a sus respectivos titulares y se muestran únicamente con fines informativos sobre interoperabilidad tecnológica.
+</p>
 
 ---
 

@@ -1,4 +1,4 @@
-import { charge, db, env, status } from "../../../../lib/server";
+import { charge, db, env, receiverReady, status } from "../../../../lib/server";
 import { isToken } from "../../../../lib/payment";
 
 type Context = { params: Promise<{token: string}> };
@@ -7,7 +7,8 @@ export async function GET(_req: Request, context: Context) {
   const { token } = await context.params;
   const c = isToken(token) && await charge(token);
   if (!c) return Response.json({}, { status: 404 });
-  return Response.json({ state: await status(c.id, c.paid_at), reference: c.reference },
+  const state = await status(c.id, c.paid_at);
+  return Response.json({ state: state === "pending" && !receiverReady(c.merchants) ? "unconfigured" : state, reference: c.reference },
     { headers: {"Cache-Control":"no-store"} });
 }
 

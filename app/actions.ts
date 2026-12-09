@@ -1,6 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
-import { auth, db, merchant } from "../lib/server";
+import { auth, db, env, merchant } from "../lib/server";
 import {parseCents} from "../lib/payment";
 
 export async function login(form: FormData) {
@@ -8,8 +8,33 @@ export async function login(form: FormData) {
   const { error } = await client.auth.signInWithPassword({
     email: String(form.get("email") ?? "").trim(), password: String(form.get("password") ?? "")
   });
-  redirect(error ? "/?error=1" : "/panel");
+  const onboarding = form.get("next") === "registro";
+  if (error) redirect(onboarding ? "/login?error=1&next=registro" : "/login?error=1");
+  redirect(onboarding || !await merchant() ? "/registro" : "/panel");
 }
+export async function register(form: FormData) {
+  const email = String(form.get("email") ?? "").trim();
+  const password = String(form.get("password") ?? "");
+  if (!email || password.length < 8 || password.length > 72) redirect("/registro?estado=error");
+
+  const { data, error } = await (await auth()).auth.signUp({
+    email, password,
+    options: { emailRedirectTo: new URL("/auth/confirmar", env("APP_ORIGIN")).href },
+  });
+  if (error) redirect("/registro?estado=error");
+  redirect(data.session ? "/registro" : "/registro?estado=correo");
+}
+
+export async function registerMerchant(form: FormData) {
+  const { data: { user } } = await (await auth()).auth.getUser();
+  if (!user) redirect("/login?next=registro");
+  const name = String(form.get("name") ?? "").trim();
+  if (!name || name.length > 80) redirect("/registro?estado=error");
+
+  const { error } = await db().rpc("register_merchant", { p_user_id: user.id, p_name: name });
+  redirect(error ? "/registro?estado=error" : "/panel");
+}
+
 export async function logout() {
   await (await auth()).auth.signOut();
   redirect("/");

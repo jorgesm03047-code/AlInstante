@@ -32,7 +32,7 @@ export async function merchant() {
   const client = await auth();
   const { data: { user } } = await client.auth.getUser();
   if (!user) return null;
-  const { data, error } = await db().from("members").select("merchant_id, merchants(name)")
+  const { data, error } = await db().from("members").select("merchant_id, merchants(name, pey_account_id)")
     .eq("user_id", user.id).maybeSingle();
   if (error) throw error;
   return data;
@@ -61,4 +61,10 @@ export async function status(id: string, paidAt: string | null) {
 export function merchantName(value: unknown) {
   const row = Array.isArray(value) ? value[0] : value;
   return typeof row?.name === "string" ? row.name : "Comercio";
+}
+
+
+export function receiverReady(value: unknown) {
+  const row = Array.isArray(value) ? value[0] : value;
+  return typeof row?.pey_account_id === "string" && row.pey_account_id.length > 0;
 }

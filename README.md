@@ -5,8 +5,8 @@ Envía un cobro por WhatsApp. El cliente solicita el pago CoDi desde el enlace, 
 ## Configuración local
 
 1. Usa Node.js 24. Ejecuta `npm ci`.
-2. Crea un proyecto en Supabase y ejecuta `supabase/migrations/001_init.sql` en el editor SQL. En Authentication crea la cuenta del comercio. Deshabilita el registro abierto si el proyecto se dedica a este MVP.
-3. En Pey vincula la cuenta receptora y obtén su identificador de cuenta activa CoDi. Usa el UUID del usuario de Supabase y el ID de cuenta de Pey al ejecutar el siguiente SQL con tus valores.
+2. Crea un proyecto en Supabase y ejecuta `supabase/migrations/001_init.sql` en el editor SQL. Aplica también `supabase/migrations/002_register_merchant.sql` para activar el alta de comercios. En Authentication habilita el registro por correo y agrega `APP_ORIGIN/auth/confirmar` a las URLs permitidas para la confirmación. Para una demo con acceso cerrado, deshabilita el registro abierto y crea las cuentas en Authentication.
+3. En Pey vincula la cuenta receptora y obtén su identificador de cuenta activa CoDi. Si el usuario ya registró su comercio en la app, actualiza únicamente su `pey_account_id` en Supabase. Para una cuenta creada manualmente y todavía sin comercio, usa su UUID de Supabase y el ID de cuenta de Pey en este SQL:
 
    ```sql
    with merchant as (
@@ -46,3 +46,5 @@ ALInstante permite a un comercio crear un cobro, compartir su enlace por WhatsAp
 - **2:10–2:45** Mostrar la confirmación en ambas pantallas y recargar el enlace.
 
 Componentes de terceros: Next.js, React, Tailwind CSS, Supabase, Standard Webhooks, OpenNext y Wrangler. Se usan los servicios de Pey, WhatsApp y Cloudflare. El emblema de ALInstante se generó con ImageGen.
+
+Las marcas mostradas en la portada se obtuvieron de los [recursos oficiales de Pey](https://docs.pey.mx/brand-assets/) y el [sitio oficial de CoDi](https://www.codi.org.mx/). La franja identifica el papel de cada tecnología.

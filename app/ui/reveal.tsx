@@ -1,0 +1,63 @@
+"use client";
+
+import { useEffect, useRef, type ReactNode } from "react";
+
+const frames = {
+  text: [{ opacity: 1 }, { opacity: 1 }],
+  ticket: [{ clipPath: "inset(0 35% 0 0 round 8px)" }, { clipPath: "inset(0 0 0 0 round 8px)" }],
+  settle: [{ opacity: 0.55, transform: "scale(.965)" }, { opacity: 1, transform: "scale(1)" }],
+  rise: [{ opacity: 0.64, transform: "translateY(14px)" }, { opacity: 1, transform: "translateY(0)" }],
+};
+
+export function Reveal({ children, className, variant = "ticket", delay = 0 }: { children: ReactNode; className?: string; variant?: keyof typeof frames; delay?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const element = ref.current;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!element || !("IntersectionObserver" in window)) return;
+    let animations: Animation[] = [];
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+
+      if (!preference.matches) {
+        if (variant === "text") {
+          const targets = Array.from(element.querySelectorAll<HTMLElement>("h1, h2, p, .actions"));
+          animations = targets.map((target, index) => target.animate(
+            target.matches("h1, h2")
+              ? [
+                  { opacity: 0, transform: "translateY(34px)", clipPath: "inset(0 0 100% 0)" },
+                  { opacity: 1, transform: "translateY(0)", clipPath: "inset(0 0 0 0)" },
+                ]
+              : [
+                  { opacity: 0, transform: "translateY(18px)" },
+                  { opacity: 1, transform: "translateY(0)" },
+                ],
+            {
+              delay: delay + Math.min(index * 95, 190),
+              duration: target.matches("h1, h2") ? 850 : 650,
+              easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+              fill: "backwards",
+            }
+          ));
+        } else {
+          animations = [element.animate(
+            frames[variant],
+            { delay, duration: 560, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+          )];
+        }
+      }
+    }, { threshold: 0.12 });
+    observer.observe(element);
+    const stop = () => animations.forEach(animation => animation.cancel());
+    preference.addEventListener("change", stop);
+    return () => {
+      observer.disconnect();
+      preference.removeEventListener("change", stop);
+      stop();
+    };
+  }, [variant, delay]);
+
+  return <div ref={ref} className={className}>{children}</div>;
+}

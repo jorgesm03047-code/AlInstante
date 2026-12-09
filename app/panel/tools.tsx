@@ -139,7 +139,7 @@ export function ChargeDialog({ token, concept, amount, url, whatsapp, initialSta
     <p className={`dialog-status ${payment}`} role="status">{paymentLabels[payment] || "Consultando estado"}</p>
     {uncertain && payment === "waiting" && <p className="notice danger" role="status">Resultado incierto con Pey. Confirma el estado en Pey antes de liberar o crear otro cobro.</p>}
     {offline && <p className="form-hint" role="status">Sin conexión. Conservamos el último estado conocido.</p>}
-    {payment !== "cancelled" && <>
+    {!["cancelled", "expired", "paid"].includes(payment) && <>
       <div className="dialog-card-preview">
         <span className="dialog-card-label">Tarjeta para WhatsApp</span>
         <img src={`/api/pago/${token}/tarjeta`} alt={`Tarjeta de cobro ${concept} por ${amount} MXN`} width="360" height="360" loading="lazy" />
@@ -158,7 +158,7 @@ export function ChargeDialog({ token, concept, amount, url, whatsapp, initialSta
         </div>
       </form>}
     </div>}
-    <p className="dialog-hint">{payment === "cancelled" ? "Este cobro fue cancelado y ya no acepta solicitudes." : "Esta ventana se actualiza cuando se confirma el pago."}</p>
+    <p className="dialog-hint">{payment === "cancelled" ? "Este cobro fue cancelado y ya no acepta solicitudes." : payment === "expired" ? "Esta solicitud venció y ya no se puede compartir." : "Esta ventana se actualiza cuando se confirma el pago."}</p>
   </dialog></>;
 }
 

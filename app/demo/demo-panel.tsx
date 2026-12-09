@@ -116,7 +116,7 @@ function DemoChargeDialog({
           {dialogLabels[charge.state]}
         </p>
 
-        {charge.state !== "cancelled" && (
+        {!["cancelled", "expired", "paid"].includes(charge.state) && (
           <>
             <div className="dialog-card-preview">
               <span className="dialog-card-label">Tarjeta para WhatsApp</span>
@@ -198,7 +198,9 @@ function DemoChargeDialog({
         <p className="dialog-hint">
           {charge.state === "cancelled"
             ? "Este cobro fue cancelado y ya no acepta solicitudes."
-            : "Los cambios hechos en la página de pago demo se reflejan aquí automáticamente."}
+            : charge.state === "expired"
+              ? "Esta solicitud venció y ya no se puede compartir."
+              : "Los cambios hechos en la página de pago demo se reflejan aquí automáticamente."}
         </p>
       </dialog>
     </>
@@ -415,7 +417,7 @@ export default function DemoPanel() {
                         onTransition={handleTransition}
                         onCloseFresh={() => setFreshToken(null)}
                       />
-                      {c.state !== "paid" && c.state !== "cancelled" && (
+                      {!["paid", "cancelled", "expired"].includes(c.state) && (
                         <Share
                           url={url}
                           whatsapp={whatsapp}

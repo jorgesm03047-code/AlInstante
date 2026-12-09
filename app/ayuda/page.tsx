@@ -22,7 +22,8 @@ export default function Help() {
     </section>
 
     <div className="wrap inner-actions">
-      <Link className="button" href="/como-funciona#demo">Probar la demo</Link>
+      <Link className="button" href="/demo">Probar modo demo</Link>
+      <Link className="button secondary" href="/como-funciona#demo">Ver recorrido</Link>
     </div>
     <SiteFooter />
   </main>;

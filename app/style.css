@@ -460,9 +460,6 @@ summary { cursor: pointer; color: var(--blue-hover); font-weight: 650; padding-b
   .home-photo[data-in-view="false"] .home-receipt-mark::before,
   .home-receipt:focus-within .home-receipt-mark::before { animation-play-state: paused; }
 }
-@media (hover: hover) {
-  .home-receipt:hover .home-receipt-mark::before { animation-play-state: paused; }
-}
 @media (prefers-reduced-motion: reduce) {
   .home-motion-control { display: none; }
   .landing-home .home-secondary span { transition: none; }
@@ -1448,7 +1445,16 @@ summary { cursor: pointer; color: var(--blue-hover); font-weight: 650; padding-b
 }
 
 .legal-body p,
-.legal-body li {
+.legal-body li,
+.legal-body .notice,
+.faq-list details p,
+.case-item p,
+.checkout > p,
+.checkout .notice p,
+.checkout details p,
+.auth-note > p,
+.auth-lead,
+.legal-consent span {
   text-align: justify;
   hyphens: auto;
 }
@@ -1611,4 +1617,20 @@ summary { cursor: pointer; color: var(--blue-hover); font-weight: 650; padding-b
 .legal-footnote a {
   color: #1954cd;
   font-weight: 650;
+}
+
+@media (max-width: 640px) {
+  .header-nav {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 2px 14px;
+    font-size: 0.82rem;
+  }
+  .header-nav a {
+    padding-block: 6px;
+  }
+}
+
+.site-footer {
+  padding-bottom: 96px;
 }

@@ -46,43 +46,6 @@ Miles de comercios en México cierran ventas y reservaciones por **WhatsApp**, p
 
 ---
 
-## Vista previa de la tarjeta generada para WhatsApp
-
-Cada cobro genera dinámicamente su propia imagen PNG optimizada para WhatsApp (`og:image` + compartir imagen):
-
-<div align="center">
-  <img src="https://alinstante.jorgesm03047.workers.dev/api/tarjeta?m=Mesa%20Norte&a=%24420.00&c=Cuenta%20Mesa%204" alt="Tarjeta de cobro generada dinámicamente por AlInstante" width="300" />
-</div>
-
----
-
-## Flujo de un cobro en tiempo real
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Comercio
-    participant App as AlInstante (Cloudflare Workers)
-    participant DB as Supabase (Postgres + RLS)
-    actor Cliente
-    participant Pey as Pey / CoDi® (Banxico)
-
-    Comercio->>App: Crea cobro (monto, concepto, celular)
-    App->>DB: Guarda cobro y genera token único
-    Comercio->>Cliente: Envía enlace + tarjeta PNG por WhatsApp
-    Cliente->>App: Abre /pagar/[token] (sin registrarse)
-    Cliente->>App: Solicita pago CoDi®
-    App->>Pey: POST /codi/pn (solicitud al celular)
-    Pey-->>Cliente: Notificación CoDi® en app bancaria
-    Cliente->>Pey: Autoriza transferencia en su banco
-    Pey->>App: Webhook firmado (Standard Webhooks)
-    App->>DB: Confirma pago de forma idempotente
-    App-->>Comercio: Ticket animado + historial actualizado a Pagado
-    App-->>Cliente: Comprobante confirmado con referencia bancaria
-```
-
----
-
 ## Funcionalidades clave
 
 | Área | Qué incluye |
@@ -125,3 +88,15 @@ sequenceDiagram
 ## Créditos y licencias
 
 Las licencias de tipografías y componentes de terceros se encuentran en [`licenses/`](licenses/). Las marcas **Pey**, **CoDi®**, **SPEI®**, **Banco de México** y **WhatsApp** pertenecen a sus respectivos titulares y se muestran únicamente con fines informativos sobre interoperabilidad tecnológica.
+
+---
+
+## Colaboradores
+
+- **Jorge David Santos Márquez**  
+  Estudiante de Ingeniería en Ciencias de la Computación  
+  Facultad de Ciencias de la Computación · Benemérita Universidad Autónoma de Puebla (BUAP)
+
+<div align="center">
+  <sub>Diciembre 2026</sub>
+</div>

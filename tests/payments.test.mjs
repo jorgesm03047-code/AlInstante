@@ -83,12 +83,12 @@ test("register_merchant es idempotente y bloquea nombres inválidos o roles no a
     await sql.query("insert into auth.users(id) values ($1)", [userId]);
 
     const [first, second] = await Promise.all([
-      sql.query("select register_merchant($1, '  Café Brava  ') as id", [userId]),
+      sql.query("select register_merchant($1, '  Mesa Norte  ') as id", [userId]),
       sql.query("select register_merchant($1, 'Otro Nombre') as id", [userId]),
     ]);
     assert.equal(first.rows[0].id, second.rows[0].id);
     assert.equal((await sql.query("select count(*)::int as n from merchants")).rows[0].n, 1);
-    assert.equal((await sql.query("select name from merchants")).rows[0].name, "Café Brava");
+    assert.equal((await sql.query("select name from merchants")).rows[0].name, "Mesa Norte");
 
     await assert.rejects(sql.query("select register_merchant($1, '   ')", [userId]), /Invalid merchant name/);
 

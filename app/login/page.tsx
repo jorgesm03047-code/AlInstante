@@ -69,10 +69,10 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
           <p>Envía enlaces por WhatsApp, filtra tus pagos y recibe confirmación firmada al instante.</p>
           <div className="auth-preview-card" aria-hidden="true">
             <div className="auth-preview-top">
-              <span>Café Brava</span>
+              <span>Mesa Norte</span>
               <span className="auth-preview-pill">Pagado</span>
             </div>
-            <div className="auth-preview-amount">$185.00 <small>MXN</small></div>
+            <div className="auth-preview-amount">$420.00 <small>MXN</small></div>
             <div className="auth-preview-meta">Confirmación CoDi verificada</div>
           </div>
           <ul className="auth-trust-list">

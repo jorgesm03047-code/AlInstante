@@ -158,9 +158,6 @@ body:has(.landing) .site-header { background: #fdfbf6; border-color: #e9e4dc; fo
 .technology-toggle { position: absolute; inset: 0; width: 100%; border-radius: 13px; cursor: pointer; }
 .technology[data-paused="true"] .technology-track,
 .technology[data-in-view="false"] .technology-track { animation-play-state: paused; }
-@media (hover: hover) {
-  .technology:hover .technology-track { animation-play-state: paused; }
-}
 @media (prefers-reduced-motion: no-preference) {
   .technology-track { animation: logo-loop 19s linear infinite; }
   .technology-marks { width: max(100cqw, 465px); }

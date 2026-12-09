@@ -54,9 +54,15 @@ export function renderChargeCard({ merchantName, amount, concept, paid = false }
           }}
         >
           {/* Logo + ALInstante */}
-          <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
-            <img src={BRAND_ICON_DATA_URI} width="76" height="71" alt="" />
-            <div style={{ display: "flex", fontSize: "54px", fontWeight: 800, letterSpacing: "-1.5px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
+            <img
+              src={BRAND_ICON_DATA_URI}
+              width={82}
+              height={74}
+              style={{ width: "82px", height: "74px", objectFit: "contain" }}
+              alt=""
+            />
+            <div style={{ display: "flex", fontSize: "56px", fontWeight: 800, letterSpacing: "-1.5px" }}>
               <span style={{ color: "#102a4a" }}>AL</span>
               <span style={{ color: "#1954cd" }}>Instante</span>
             </div>

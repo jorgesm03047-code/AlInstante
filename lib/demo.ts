@@ -12,8 +12,8 @@ export type DemoCharge = {
   reference: string | null;
 };
 
-export const DEMO_STORAGE_KEY = "alinstante_demo_charges_v1";
-export const DEMO_MERCHANT_NAME = "Fonda Lupita (Demo)";
+export const DEMO_STORAGE_KEY = "alinstante_demo_charges_v2";
+export const DEMO_MERCHANT_NAME = "Café Brava (Demo)";
 
 export function createSeedDemoCharges(): DemoCharge[] {
   const now = Date.now();
@@ -24,7 +24,7 @@ export function createSeedDemoCharges(): DemoCharge[] {
       merchantName: DEMO_MERCHANT_NAME,
       phone: "5512345678",
       cents: 18500,
-      concept: "Desayuno para dos",
+      concept: "Café y pan de masa madre",
       createdAt: new Date(now - 25 * 60_000).toISOString(),
       state: "paid",
       reference: "DEMO-CODI-842190",
@@ -35,7 +35,7 @@ export function createSeedDemoCharges(): DemoCharge[] {
       merchantName: DEMO_MERCHANT_NAME,
       phone: "5587654321",
       cents: 9500,
-      concept: "Pedido de pan y café",
+      concept: "Dos lattes y croissant",
       createdAt: new Date(now - 8 * 60_000).toISOString(),
       state: "pending",
       reference: null,
@@ -46,7 +46,7 @@ export function createSeedDemoCharges(): DemoCharge[] {
       merchantName: DEMO_MERCHANT_NAME,
       phone: "5544332211",
       cents: 32000,
-      concept: "Comida corrida oficina",
+      concept: "Bolsa de café en grano 500g",
       createdAt: new Date(now - 90 * 60_000).toISOString(),
       state: "expired",
       reference: null,

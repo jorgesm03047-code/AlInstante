@@ -12,7 +12,7 @@ Envía un cobro por WhatsApp. El cliente solicita el pago CoDi desde el enlace, 
    ```sql
    with merchant as (
      insert into public.merchants (name, pey_account_id)
-     values ('Fonda Lupita', 'ID_DE_CUENTA_PEY')
+     values ('Café Brava', 'ID_DE_CUENTA_PEY')
      returning id
    )
    insert into public.members (user_id, merchant_id)

@@ -69,7 +69,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
           <p>Envía enlaces por WhatsApp, filtra tus pagos y recibe confirmación firmada al instante.</p>
           <div className="auth-preview-card" aria-hidden="true">
             <div className="auth-preview-top">
-              <span>Fonda Lupita</span>
+              <span>Café Brava</span>
               <span className="auth-preview-pill">Pagado</span>
             </div>
             <div className="auth-preview-amount">$185.00 <small>MXN</small></div>

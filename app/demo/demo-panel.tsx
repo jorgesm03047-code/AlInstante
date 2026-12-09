@@ -259,6 +259,13 @@ export default function DemoPanel() {
     setError(null);
   }
 
+  const paidRows = charges.filter((c) => c.state === "paid");
+  const openRows = charges.filter((c) => c.state === "pending" || c.state === "waiting");
+  const waitingCount = charges.filter((c) => c.state === "waiting").length;
+  const issuesCount = charges.filter((c) => ["expired", "failed", "cancelled"].includes(c.state)).length;
+  const paidCents = paidRows.reduce((total, c) => total + c.cents, 0);
+  const openCents = openRows.reduce((total, c) => total + c.cents, 0);
+
   return (
     <main className="dashboard wrap">
       <div className="demo-banner" role="status">
@@ -273,13 +280,43 @@ export default function DemoPanel() {
 
       <div className="title">
         <div>
-          <p className="workspace-name">{DEMO_MERCHANT_NAME}</p>
+          <div className="workspace-meta">
+            <p className="workspace-name">{DEMO_MERCHANT_NAME}</p>
+            <span className="workspace-pill active">Simulador activo</span>
+          </div>
           <h1>Mis cobros</h1>
         </div>
         <Link className="session-link" href="/registro">
           Crear cuenta real →
         </Link>
       </div>
+
+      <section className="kpi-grid" aria-label="Resumen de cobros de demostración">
+        <article className="kpi-card paid">
+          <span className="kpi-label">Cobrado</span>
+          <strong className="kpi-value">{money(paidCents)}</strong>
+          <span className="kpi-sub">
+            {paidRows.length} {paidRows.length === 1 ? "pago simulado" : "pagos simulados"}
+          </span>
+        </article>
+        <article className="kpi-card pending">
+          <span className="kpi-label">Por cobrar</span>
+          <strong className="kpi-value">{money(openCents)}</strong>
+          <span className="kpi-sub">
+            {openRows.length} {openRows.length === 1 ? "enlace activo" : "enlaces activos"}
+          </span>
+        </article>
+        <article className="kpi-card waiting">
+          <span className="kpi-label">Por autorizar</span>
+          <strong className="kpi-value">{waitingCount}</strong>
+          <span className="kpi-sub">Esperando banco simulado</span>
+        </article>
+        <article className="kpi-card issues">
+          <span className="kpi-label">Incidencias y cancelados</span>
+          <strong className="kpi-value">{issuesCount}</strong>
+          <span className="kpi-sub">Vencidos, error o cancelados</span>
+        </article>
+      </section>
 
       <div className="columns">
         <section className="sheet charge-form">
@@ -339,10 +376,14 @@ export default function DemoPanel() {
                 return {
                   id: c.id,
                   state: c.state,
+                  concept: c.concept,
+                  phone: c.phone,
+                  cents: c.cents,
+                  createdAt: c.createdAt,
                   content: (
                     <article key={c.id} className={freshToken === c.token ? "row fresh" : "row"}>
                       <div>
-                        {freshToken === c.token && <span className="row-phone">Enlace creado</span>}
+                        {freshToken === c.token && <span className="row-badge">Enlace creado</span>}
                         <strong>{c.concept}</strong>
                         <span className="row-phone">Celular •••• {c.phone.slice(-4)}</span>
                       </div>
@@ -367,21 +408,6 @@ export default function DemoPanel() {
           )}
         </section>
       </div>
-
-      <dl className="charge-totals" aria-label="Resumen de los cobros de demostración">
-        <div>
-          <dt>Cobros recientes</dt>
-          <dd>{charges.length}</dd>
-        </div>
-        <div>
-          <dt>Pagados</dt>
-          <dd>{charges.filter((c) => c.state === "paid").length}</dd>
-        </div>
-        <div>
-          <dt>Importe pagado</dt>
-          <dd>{money(charges.reduce((total, c) => (c.state === "paid" ? total + c.cents : total), 0))}</dd>
-        </div>
-      </dl>
 
       <Link className="back dashboard-back" href="/">
         Inicio de ALInstante

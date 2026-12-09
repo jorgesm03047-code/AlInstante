@@ -217,3 +217,25 @@ test("modo demo aislado: creación, transiciones y protección contra cambios in
   const afterPaid = transitionDemoCharge(list, created.token, "cancelled");
   assert.equal(afterPaid.updated?.state, "paid");
 });
+
+test("cabeceras de seguridad HTTP y no-store en rutas sensibles", async () => {
+  const { default: config } = await import("../next.config.ts");
+  assert.equal(config.poweredByHeader, false);
+  const rules = await config.headers();
+  const globalRule = rules.find((r) => r.source === "/:path*");
+  assert.ok(globalRule);
+  const keys = new Set(globalRule.headers.map((h) => h.key));
+  for (const required of [
+    "Content-Security-Policy",
+    "X-Content-Type-Options",
+    "X-Frame-Options",
+    "Referrer-Policy",
+    "Permissions-Policy",
+    "Strict-Transport-Security",
+  ]) {
+    assert.ok(keys.has(required), `Falta cabecera ${required}`);
+  }
+  const panelRule = rules.find((r) => r.source === "/panel");
+  assert.equal(panelRule?.headers?.[0]?.key, "Cache-Control");
+  assert.match(panelRule?.headers?.[0]?.value ?? "", /no-store/);
+});

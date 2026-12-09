@@ -106,24 +106,147 @@ export function ChargeDialog({ token, concept, amount, url, whatsapp, initialSta
 }
 
 
-type HistoryGroup = "all" | "pending" | "paid" | "issues";
+type HistoryGroup = "all" | "pending" | "waiting" | "paid" | "cancelled" | "issues";
+type SortOrder = "recent" | "amount_desc" | "amount_asc";
 
-export function PaymentHistory({ items }: { items: { id: string; state: string; content: ReactNode }[] }) {
+export type HistoryItem = {
+  id: string;
+  state: string;
+  concept: string;
+  phone: string;
+  cents: number;
+  createdAt?: string;
+  content: ReactNode;
+};
+
+function categorizeState(state: string): Exclude<HistoryGroup, "all"> {
+  if (state === "paid") return "paid";
+  if (state === "waiting") return "waiting";
+  if (state === "cancelled") return "cancelled";
+  if (state === "expired" || state === "failed") return "issues";
+  return "pending";
+}
+
+export function PaymentHistory({ items }: { items: HistoryItem[] }) {
   const [filter, setFilter] = useState<HistoryGroup>("all");
-  const groups = items.map(item => item.state === "paid" ? "paid" : ["failed", "expired", "cancelled"].includes(item.state) ? "issues" : "pending");
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState<SortOrder>("recent");
+
+  const normalizedQuery = query.trim().toLowerCase();
   const options: { id: HistoryGroup; label: string }[] = [
     { id: "all", label: "Todos" },
     { id: "pending", label: "Pendientes" },
+    { id: "waiting", label: "Por autorizar" },
     { id: "paid", label: "Pagados" },
-    { id: "issues", label: "Con incidencias" },
+    { id: "cancelled", label: "Cancelados" },
+    { id: "issues", label: "Vencidos / Error" },
   ];
-  const count = (group: HistoryGroup) => group === "all" ? items.length : groups.filter(value => value === group).length;
-  return <div className="payment-history">
-    <div className="payment-filters" role="group" aria-label="Filtrar cobros por estado">
-      {options.map(option => <button key={option.id} type="button" aria-pressed={filter === option.id} onClick={() => setFilter(option.id)}>{option.label}<span>{count(option.id)}</span></button>)}
+
+  const categorized = items.map((item) => ({
+    item,
+    group: categorizeState(item.state),
+  }));
+
+  const count = (group: HistoryGroup) =>
+    group === "all" ? items.length : categorized.filter((entry) => entry.group === group).length;
+
+  const filtered = categorized
+    .filter(({ item, group }) => {
+      if (filter !== "all" && group !== filter) return false;
+      if (!normalizedQuery) return true;
+      return (
+        item.concept.toLowerCase().includes(normalizedQuery) ||
+        item.phone.includes(normalizedQuery)
+      );
+    })
+    .sort((a, b) => {
+      if (sort === "amount_desc") return b.item.cents - a.item.cents;
+      if (sort === "amount_asc") return a.item.cents - b.item.cents;
+      return 0;
+    });
+
+  const hasActiveFilter = filter !== "all" || normalizedQuery.length > 0 || sort !== "recent";
+
+  return (
+    <div className="payment-history">
+      <div className="history-toolbar">
+        <label className="history-search">
+          <span className="sr-only">Buscar cobros por concepto o celular</span>
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Buscar concepto o últimos 4 dígitos…"
+          />
+        </label>
+        <label className="history-sort">
+          <span className="sr-only">Ordenar cobros</span>
+          <select value={sort} onChange={(event) => setSort(event.target.value as SortOrder)}>
+            <option value="recent">Más recientes</option>
+            <option value="amount_desc">Mayor importe</option>
+            <option value="amount_asc">Menor importe</option>
+          </select>
+        </label>
+      </div>
+
+      <div className="payment-filters" role="group" aria-label="Filtrar cobros por categoría">
+        {options.map((option) => (
+          <button
+            key={option.id}
+            type="button"
+            className={`filter-pill ${option.id}`}
+            aria-pressed={filter === option.id}
+            onClick={() => setFilter(option.id)}
+          >
+            {option.label}
+            <span>{count(option.id)}</span>
+          </button>
+        ))}
+      </div>
+
+      <div className="history-meta">
+        <p className="history-count" role="status">
+          {filtered.length} {filtered.length === 1 ? "cobro" : "cobros"} · últimos {items.length}
+        </p>
+        {hasActiveFilter && (
+          <button
+            type="button"
+            className="copy-link clear-filters"
+            onClick={() => {
+              setFilter("all");
+              setQuery("");
+              setSort("recent");
+            }}
+          >
+            Limpiar filtros
+          </button>
+        )}
+      </div>
+
+      <div className="history-list">
+        {filtered.map(({ item }) => (
+          <div key={item.id} className="history-entry">
+            {item.content}
+          </div>
+        ))}
+      </div>
+
+      {filtered.length === 0 && (
+        <div className="empty">
+          <strong>
+            {items.length === 0
+              ? "Aún no hay cobros"
+              : normalizedQuery
+                ? "Sin coincidencias para tu búsqueda"
+                : "No hay cobros en esta categoría"}
+          </strong>
+          <p>
+            {items.length === 0
+              ? "Crea el primero para compartirlo por WhatsApp."
+              : "Prueba con otra categoría o limpia los filtros."}
+          </p>
+        </div>
+      )}
     </div>
-    <p className="history-count" role="status">{count(filter)} {count(filter) === 1 ? "cobro" : "cobros"} · últimos {items.length}</p>
-    {items.map((item, index) => <div key={item.id} hidden={filter !== "all" && groups[index] !== filter}>{item.content}</div>)}
-    {count(filter) === 0 && <div className="empty"><strong>{items.length === 0 ? "Aún no hay cobros" : "No hay cobros en este grupo"}</strong><p>{items.length === 0 ? "Crea el primero para compartirlo por WhatsApp." : "Elige otro filtro para consultar los demás."}</p></div>}
-  </div>;
+  );
 }

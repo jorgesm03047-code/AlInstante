@@ -27,9 +27,11 @@ export default async function Register({ searchParams }: { searchParams: Promise
               ? "Agrega el nombre que verá tu cliente al abrir el enlace."
               : "Crea tu cuenta y entra directo a tu panel de cobros, sin códigos ni esperas."}
           </p>
-          {estado === "error" && (
+          {(estado === "error" || estado === "terminos") && (
             <p role="alert" className="notice danger">
-              No pudimos terminar el registro. Revisa tus datos o verifica si ese correo ya existe.
+              {estado === "terminos"
+                ? "Debes aceptar los Términos y Condiciones y el Aviso de Privacidad para continuar."
+                : "No pudimos terminar el registro. Revisa tus datos o verifica si ese correo ya existe."}
             </p>
           )}
           {!configured ? (
@@ -82,6 +84,20 @@ export default async function Register({ searchParams }: { searchParams: Promise
               <p id="password-hint" className="form-hint">
                 Usa al menos 8 caracteres.
               </p>
+              <label className="legal-consent">
+                <input type="checkbox" name="terms" required />
+                <span>
+                  He leído y acepto los{" "}
+                  <Link href="/terminos" target="_blank" rel="noreferrer">
+                    Términos y Condiciones
+                  </Link>{" "}
+                  y el{" "}
+                  <Link href="/privacidad" target="_blank" rel="noreferrer">
+                    Aviso de Privacidad
+                  </Link>{" "}
+                  (v1.0).
+                </span>
+              </label>
               <Submit pending="Creando cuenta…">Crear cuenta y entrar</Submit>
             </form>
           )}

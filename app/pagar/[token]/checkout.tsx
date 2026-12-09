@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { PaymentReceipt } from "../../payment-receipt";
 import {useEffect,useState} from "react";
 type State = {state:string;reference?:string|null;uncertain?:boolean};
@@ -6,6 +7,7 @@ export default function Checkout({token,initial}:{token:string;initial:State}) {
   const [payment,setPayment]=useState(initial);
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState(false);
+  const [accepted,setAccepted]=useState(false);
   const url=`/api/pago/${token}`;
   useEffect(()=>{
     if(payment.state==="paid" || payment.state==="cancelled" || busy) return;
@@ -24,7 +26,7 @@ export default function Checkout({token,initial}:{token:string;initial:State}) {
     };
   },[url,payment.state,busy]);
   async function pay(){
-    if(busy) return;
+    if(busy || !accepted) return;
     setBusy(true); setError(false);
     try {
       const r=await fetch(url,{method:"POST"});
@@ -50,7 +52,16 @@ export default function Checkout({token,initial}:{token:string;initial:State}) {
       {payment.state==="failed" && <p>No pudimos enviar la solicitud. Revisa que tu número esté asociado a CoDi o pide ayuda al comercio.</p>}
     </div>
     {payment.state==="pending" && <p>Enviaremos una solicitud CoDi al celular registrado por el comercio. Autorízala en la app de tu banco.</p>}
-    {payment.state!=="waiting" && payment.state!=="unconfigured" && payment.state!=="cancelled" && <button className="button" onClick={pay} disabled={busy}>{busy ? "Enviando solicitud…" : "Solicitar pago CoDi"}</button>}
+    {payment.state!=="waiting" && payment.state!=="unconfigured" && payment.state!=="cancelled" && <>
+      <label className="legal-consent">
+        <input type="checkbox" checked={accepted} onChange={event => setAccepted(event.target.checked)} />
+        <span>
+          Acepto los <Link href="/terminos" target="_blank" rel="noreferrer">Términos y Condiciones</Link> y el{" "}
+          <Link href="/privacidad" target="_blank" rel="noreferrer">Aviso de Privacidad</Link> para solicitar este pago CoDi.
+        </span>
+      </label>
+      <button className="button" onClick={pay} disabled={busy || !accepted}>{busy ? "Enviando solicitud…" : "Solicitar pago CoDi"}</button>
+    </>}
     {error && <p className="notice danger" role="alert">No pudimos confirmar el envío. Revisa tu app bancaria antes de intentarlo de nuevo.</p>}
     {payment.state!=="cancelled" && <details><summary>No encuentro la solicitud</summary><p>Abre la app de tu banco y revisa si tienes una solicitud CoDi pendiente. Si no aparece, confirma con el comercio que usó el celular asociado a tu cuenta CoDi.</p></details>}
   </>;

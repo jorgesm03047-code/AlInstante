@@ -123,3 +123,4 @@ export function renderChargeCard({ merchantName, amount, concept, paid = false, 
     }
   );
 }
+

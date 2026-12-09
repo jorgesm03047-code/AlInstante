@@ -56,6 +56,10 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
               <span>¿Solo quieres probar sin registrarte?</span>
               <Link href="/demo">Abrir modo demo →</Link>
             </div>
+            <p className="legal-footnote">
+              Al usar ALInstante aceptas nuestros <Link href="/terminos">Términos y Condiciones</Link> y el{" "}
+              <Link href="/privacidad">Aviso de Privacidad</Link>.
+            </p>
           </div>
         </section>
 

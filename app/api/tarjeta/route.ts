@@ -17,3 +17,4 @@ export async function GET(request: Request) {
   image.headers.set("Cache-Control", "public, max-age=300");
   return image;
 }
+

@@ -27,6 +27,7 @@ export async function login(form: FormData) {
 }
 
 export async function register(form: FormData) {
+  if (form.get("terms") !== "on") redirect("/registro?estado=terminos");
   const email = String(form.get("email") ?? "").trim().toLowerCase();
   const password = String(form.get("password") ?? "");
   const name = String(form.get("name") ?? "").trim();

@@ -109,7 +109,7 @@
   Estudiante de Ingeniería en Ciencias de la Computación  
   Facultad de Ciencias de la Computación · Benemérita Universidad Autónoma de Puebla (BUAP)
 
-- **[JazminP399](https://github.com/JazminP399)** — Colaboradora del proyecto  
+- **[Blanca Jazmin Del Carmen Pérez](https://github.com/JazminP399)**  
   Estudiante de Ingeniería en Tecnologías de la Información  
   Benemérita Universidad Autónoma de Puebla (BUAP)
 

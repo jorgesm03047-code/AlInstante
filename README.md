@@ -5,7 +5,7 @@ Envía un cobro por WhatsApp. El cliente solicita el pago CoDi desde el enlace, 
 ## Configuración local
 
 1. Usa Node.js 24. Ejecuta `npm ci`.
-2. Crea un proyecto en Supabase y ejecuta en orden `supabase/migrations/001_init.sql`, `supabase/migrations/002_register_merchant.sql` y `supabase/migrations/003_cancel_charge.sql` en el editor SQL. En Authentication habilita el registro por correo y agrega `APP_ORIGIN/auth/confirmar` a las URLs permitidas para la confirmación. Para una demo con acceso cerrado, deshabilita el registro abierto y crea las cuentas en Authentication.
+2. Crea un proyecto en Supabase y ejecuta en orden `supabase/migrations/001_init.sql`, `supabase/migrations/002_register_merchant.sql` y `supabase/migrations/003_cancel_charge.sql` en el editor SQL. El alta en `/registro` crea la cuenta y el comercio directamente sin códigos de confirmación por correo.
    - También puedes probar el flujo sin registro ni llamadas a Pey en `/demo`.
 3. En Pey vincula la cuenta receptora y obtén su identificador de cuenta activa CoDi. Si el usuario ya registró su comercio en la app, actualiza únicamente su `pey_account_id` en Supabase. Para una cuenta creada manualmente y todavía sin comercio, usa su UUID de Supabase y el ID de cuenta de Pey en este SQL:
 

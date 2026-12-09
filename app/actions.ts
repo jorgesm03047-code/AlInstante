@@ -1,7 +1,7 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { auth, db, env, merchant } from "../lib/server";
+import { auth, db, merchant } from "../lib/server";
 import { isToken, parseCents } from "../lib/payment";
 
 const isEmail = (value: string) => value.length > 3 && value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -29,22 +29,33 @@ export async function login(form: FormData) {
 export async function register(form: FormData) {
   const email = String(form.get("email") ?? "").trim().toLowerCase();
   const password = String(form.get("password") ?? "");
-  if (!isEmail(email) || password.length < 8 || password.length > 72) redirect("/registro?estado=error");
+  const name = String(form.get("name") ?? "").trim();
+  if (!isEmail(email) || password.length < 8 || password.length > 72 || !name || name.length > 80) {
+    redirect("/registro?estado=error");
+  }
 
-  let hasSession = false;
   try {
-    const { data, error } = await (await auth()).auth.signUp({
+    const admin = db();
+    const { data: created, error: createError } = await admin.auth.admin.createUser({
       email,
       password,
-      options: { emailRedirectTo: new URL("/auth/confirmar", env("APP_ORIGIN")).href },
+      email_confirm: true,
     });
-    if (error) redirect("/registro?estado=error");
-    hasSession = Boolean(data.session);
+    if (createError || !created.user) redirect("/registro?estado=error");
+
+    const { error: merchantError } = await admin.rpc("register_merchant", {
+      p_user_id: created.user.id,
+      p_name: name,
+    });
+    if (merchantError) redirect("/registro?estado=error");
+
+    const { error: signInError } = await (await auth()).auth.signInWithPassword({ email, password });
+    if (signInError) redirect("/login");
   } catch (err) {
     if (err instanceof Error && err.message === "NEXT_REDIRECT") throw err;
     redirect("/registro?estado=error");
   }
-  redirect(hasSession ? "/registro" : "/registro?estado=correo");
+  redirect("/panel");
 }
 
 export async function registerMerchant(form: FormData) {

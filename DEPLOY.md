@@ -41,11 +41,9 @@ Resultado esperado: las 5 tablas con `rowsecurity = true`, la columna `cancelled
 
 ### Revisar Authentication en Supabase
 
-- En **Authentication → Providers → Email**: habilitar registro por correo electrónico.
-- En **Authentication → URL Configuration**:
-  - **Site URL**: `https://TU_DOMINIO` (el mismo valor que `APP_ORIGIN`).
-  - **Redirect URLs**: agregar `https://TU_DOMINIO/auth/confirmar`.
-- Probar un registro real, confirmar el correo y verificar que `/auth/confirmar` crea la sesión y redirige al alta de comercio (`/registro` → `/panel`).
+- En **Authentication → Providers → Email**: mantener habilitado el proveedor de correo electrónico.
+- En **Authentication → URL Configuration**: configurar **Site URL** con `https://TU_DOMINIO` (el mismo valor que `APP_ORIGIN`).
+- El registro en `/registro` crea el usuario y el comercio en un solo paso sin códigos de confirmación por correo.
 
 ## 2. Pey (cuenta receptora y webhook firmado)
 
@@ -60,7 +58,7 @@ where name = 'Nombre de tu comercio';
 
 3. En la configuración de tu API key de Pey, registra el webhook apuntando a:
    - `https://TU_DOMINIO/api/pey`
-4. Copia el secreto de firma (formato `whsec_...`) para guardarlo como `PEY_WEBHOOK_SECRET`.
+4. Copia el secreto de firma de Pey para guardarlo como `PEY_WEBHOOK_SECRET`.
 5. Comprobación rápida tras desplegar: una petición `POST` sin firma a `https://TU_DOMINIO/api/pey` debe responder `401`.
 
 ## 3. Cloudflare Workers (GitHub, variables y dominio)

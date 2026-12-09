@@ -165,8 +165,9 @@ test("cancel_charge protege cobros en curso o pagados y bloquea nuevos intentos 
 });
 
 test("verificación de firma Standard Webhooks para /api/pey", () => {
-  const secret = "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw";
-  const wh = new Webhook(secret);
+  const testKeyBytes = Buffer.from("alinstante-unit-test-webhook-key");
+  const wrongKeyBytes = Buffer.from("alinstante-wrong-unit-test-key!!");
+  const wh = new Webhook(testKeyBytes.toString("base64"));
   const payload = JSON.stringify({
     type: "codi.pn.payment_received",
     amount: 80,
@@ -187,7 +188,7 @@ test("verificación de firma Standard Webhooks para /api/pey", () => {
   const verified = wh.verify(payload, headers);
   assert.equal(verified.transactionId, "tx_123");
   assert.throws(() => wh.verify(payload.replace("80", "90"), headers));
-  assert.throws(() => new Webhook("whsec_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=").verify(payload, headers));
+  assert.throws(() => new Webhook(wrongKeyBytes.toString("base64")).verify(payload, headers));
 });
 
 test("modo demo aislado: creación, transiciones y protección contra cambios inválidos", () => {

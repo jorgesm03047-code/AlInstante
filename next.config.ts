@@ -35,7 +35,6 @@ const config: NextConfig = {
       { source: "/panel", headers: noStoreHeader },
       { source: "/login", headers: noStoreHeader },
       { source: "/registro", headers: noStoreHeader },
-      { source: "/auth/:path*", headers: noStoreHeader },
       { source: "/api/:path*", headers: noStoreHeader },
     ];
   },

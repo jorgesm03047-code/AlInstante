@@ -26,8 +26,7 @@ Consultar AGENTS.md y las guías locales de la versión instalada de Next.js ant
 - /como-funciona contiene la demo del chat, el recorrido del pago y ejemplos de uso.
 - /ayuda contiene requisitos y preguntas frecuentes.
 - /login permite iniciar sesión.
-- /registro crea la cuenta y después registra el comercio.
-- /auth/confirmar intercambia el código de confirmación por una sesión.
+- /registro crea la cuenta y el comercio en un solo paso, sin códigos de confirmación por correo.
 - /panel permite crear cobros, cancelar cobros sin solicitud en curso y consultar su historial.
 - /pagar/[token] muestra el importe y permite solicitar el pago.
 - /demo y /demo/pagar/[token] ofrecen un modo demostración sin registro, aislado por navegador (`localStorage`), con pagos simulados que nunca llaman a Pey ni a Supabase.
@@ -66,14 +65,14 @@ El historial filtra Todos, Pendientes, Pagados y Con incidencias, con cantidades
 - Los intentos inciertos se conservan para evitar solicitudes duplicadas.
 - La migración 002_register_merchant.sql registra comercio y miembro en una transacción, con serialización por usuario.
 - La migración 003_cancel_charge.sql agrega `charges.cancelled_at`, bloquea `claim_payment` en cobros cancelados y expone `cancel_charge` solo para `service_role`.
-- El registro por correo y las URLs de confirmación deben estar habilitados en Supabase.
+- El alta de comercio en `/registro` crea la cuenta confirmada del lado servidor sin requerir códigos por correo.
 - CI configurado en `.github/workflows/ci.yml` (`typecheck`, `test`, `build:worker`) y guía reproducible en `DEPLOY.md`.
 
 ## Configuración local y red
 
 Ejecutar npm run dev -- --hostname 0.0.0.0 --port 3000.
 
-Para compartir en la misma Wi-Fi, usar la IP local del Mac. La IP observada en esta sesión fue 192.168.100.5. Puede cambiar. El Mac debe permanecer encendido y el servidor debe seguir ejecutándose.
+Para compartir en la misma Wi-Fi, usa la IP local de tu equipo en `APP_ORIGIN` mientras el servidor local esté corriendo.
 
 APP_ORIGIN determina los enlaces compartidos. En la demo local debe apuntar al origen accesible desde el celular, y en producción al dominio HTTPS del Worker.
 

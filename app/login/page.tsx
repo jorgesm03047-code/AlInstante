@@ -25,7 +25,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
           </p>
           {error && (
             <p className="notice danger" role="alert">
-              Revisa tu correo y contraseña. Si acabas de registrarte, confirma tu correo primero.
+              Revisa tu correo y contraseña e intenta de nuevo.
             </p>
           )}
           {process.env.SUPABASE_URL ? (

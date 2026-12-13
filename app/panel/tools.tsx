@@ -78,7 +78,7 @@ export function Share({ url, whatsapp, cardUrl, concept }: { url: string; whatsa
 const paymentLabels: Record<string, string> = {
   cancelled: "Cancelado",
   pending: "Pendiente de pago",
-  waiting: "Esperando autorización del cliente",
+  waiting: "Enviado · sin confirmación bancaria",
   paid: "Pago confirmado",
   expired: "Solicitud vencida",
   failed: "No se pudo enviar la solicitud",
@@ -145,7 +145,10 @@ export function ChargeDialog({ token, concept, amount, url, whatsapp, initialSta
     <strong className="dialog-amount">{amount} <small>MXN</small></strong>
     <p className={`dialog-status ${payment}`} role="status">{paymentLabels[payment] || "Consultando estado"}</p>
     {payment === "waiting" && expiresAt && !awaitingConfirmation && (
-      <p className="form-hint">Vence el <time dateTime={expiresAt}>{formatPaymentDate(expiresAt)}</time>.</p>
+      <p className="form-hint">
+        Vence el <time dateTime={expiresAt}>{formatPaymentDate(expiresAt)}</time>.
+        Si el cliente rechaza la solicitud en su banco, puede seguir pendiente hasta el vencimiento.
+      </p>
     )}
     {payment === "waiting" && awaitingConfirmation && (
       <p className="form-hint">La hora límite pasó. Estamos comprobando si el banco confirmó el pago.</p>

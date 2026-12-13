@@ -9,6 +9,8 @@ export default function Checkout({token,initial}:{token:string;initial:State}) {
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState(false);
   const [accepted,setAccepted]=useState(false);
+  const [checking, setChecking] = useState(false);
+  const [checkMessage, setCheckMessage] = useState("");
   const url=`/api/pago/${token}`;
   useEffect(()=>{
     if(payment.state==="paid" || payment.state==="cancelled" || busy) return;
@@ -55,13 +57,31 @@ export default function Checkout({token,initial}:{token:string;initial:State}) {
     catch{setError(true);}
     finally{setBusy(false);}
   }
+  async function checkStatus() {
+    if (checking || busy) return;
+    setChecking(true);
+    setCheckMessage("");
+    try {
+      const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(10_000) });
+      if (!response.ok) throw new Error("No se pudo consultar");
+      const next: State = await response.json();
+      setPayment(previous => previous.state === "paid" ? previous : next);
+      setCheckMessage(next.state === "waiting"
+        ? "El pago sigue sin confirmación. Si lo rechazaste en tu banco, el estado puede seguir pendiente hasta que venza."
+        : "Estado actualizado.");
+    } catch {
+      setCheckMessage("No se pudo consultar el estado. Intenta de nuevo.");
+    } finally {
+      setChecking(false);
+    }
+  }
   if(payment.state==="paid") return <PaymentReceipt reference={payment.reference} />;
   return <>
     <div role="status" className={payment.state === "pending" ? "" : "notice"}>
       {payment.state==="waiting" && !payment.uncertain && (
         payment.awaitingConfirmation
           ? <p>La hora límite pasó. Estamos comprobando si el banco confirmó el pago.</p>
-          : <p>Revisa la notificación de tu banco. {payment.expiresAt && <>Vence el <time dateTime={payment.expiresAt}>{formatPaymentDate(payment.expiresAt)}</time>.</>}</p>
+          : <p>La solicitud se envió. El pago se confirma cuando tu banco lo autoriza. {payment.expiresAt && <>Vence el <time dateTime={payment.expiresAt}>{formatPaymentDate(payment.expiresAt)}</time>.</>}</p>
       )}
       {payment.state==="waiting" && payment.uncertain && <p>El envío quedó pendiente de confirmación. Revisa tu app bancaria antes de volver a intentar; para evitar cobros duplicados, este intento permanece bloqueado hasta confirmar su estado.</p>}
       {payment.state==="expired" && !payment.uncertain && <p>La solicitud venció. Puedes volver a intentarlo.</p>}
@@ -83,6 +103,21 @@ export default function Checkout({token,initial}:{token:string;initial:State}) {
       <button className="button" onClick={pay} disabled={busy || !accepted}>{busy ? "Enviando solicitud…" : "Pagar con CoDi"}</button>
     </>}
     {error && <p className="notice danger" role="alert">No pudimos confirmar el envío. Revisa tu app bancaria antes de intentarlo de nuevo.</p>}
-    {payment.state!=="cancelled" && <details><summary>No encuentro la solicitud</summary><p>Abre la app de tu banco y revisa si tienes una solicitud CoDi pendiente. Si no aparece, confirma con el comercio que usó el celular asociado a tu cuenta CoDi.</p></details>}
+    {["waiting", "pending", "failed", "expired"].includes(payment.state) && (
+      <details>
+        <summary>No encuentro la solicitud o la rechacé</summary>
+        <ol>
+          <li>Abre tu app bancaria y busca en CoDi o en el historial de notificaciones del banco.</li>
+          <li>Identifica el cobro por el importe y el concepto que aparecen arriba. Si no lo encuentras, confirma con el comercio que usó el celular asociado a tu CoDi.</li>
+          {payment.state === "waiting" && <li>Si rechazaste la solicitud y aún aparece pendiente, espera a que venza para volver a intentar. Si tu banco ya la muestra pagada, consulta el estado aquí antes de intentar otro pago.</li>}
+        </ol>
+        {payment.state !== "pending" && (
+          <button className="copy-link" type="button" onClick={checkStatus} disabled={checking || busy}>
+            {checking ? "Consultando…" : "Consultar estado"}
+          </button>
+        )}
+        <p className="form-hint" role="status">{checkMessage}</p>
+      </details>
+    )}
   </>;
 }

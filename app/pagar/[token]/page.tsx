@@ -62,6 +62,12 @@ export default async function Pay({ params }: Props) {
   return (
     <main className="center payment">
       <section className="sheet checkout">
+        <div className="checkout-brand">
+          <img src="/icon.png" width="24" height="22" alt="" />
+          <span>
+            AL<strong>Instante</strong>
+          </span>
+        </div>
         <div className="payment-summary">
           <div className="payment-method">Solicitud CoDi</div>
           <p className="merchant-name">{merchantName(c.merchants)}</p>
@@ -71,6 +77,7 @@ export default async function Pay({ params }: Props) {
           </div>
         </div>
         <Checkout token={token} initial={{ state, reference: c.reference, uncertain: snapshot.uncertain }} />
+        <p className="checkout-trust">Transferencia directa cuenta a cuenta vía CoDi® · Conexión cifrada</p>
       </section>
     </main>
   );

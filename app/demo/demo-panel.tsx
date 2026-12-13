@@ -207,12 +207,26 @@ function DemoChargeDialog({
   );
 }
 
+const shortDate = (iso: string) =>
+  new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(
+    new Date(iso)
+  );
+
+const quickPresets = [
+  { label: "Cuenta Mesa 7 · $385", amount: "385.00", concept: "Cuenta Mesa 7", phone: "5512345678" },
+  { label: "Para llevar · $190", amount: "190.00", concept: "Pedido para llevar", phone: "5587654321" },
+  { label: "Café y postre · $145", amount: "145.00", concept: "Café y postre", phone: "5544332211" },
+];
+
 export default function DemoPanel() {
   const [charges, setCharges] = useState<DemoCharge[]>([]);
   const [hydrated, setHydrated] = useState(false);
   const [freshToken, setFreshToken] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [origin, setOrigin] = useState("");
+  const [amountInput, setAmountInput] = useState("");
+  const [conceptInput, setConceptInput] = useState("");
+  const [phoneInput, setPhoneInput] = useState("");
 
   useEffect(() => {
     setOrigin(window.location.origin);
@@ -239,13 +253,7 @@ export default function DemoPanel() {
 
   function handleCreate(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    const created = createDemoChargeInput(
-      String(data.get("amount") ?? ""),
-      String(data.get("concept") ?? ""),
-      String(data.get("phone") ?? "")
-    );
+    const created = createDemoChargeInput(amountInput, conceptInput, phoneInput);
     if (!created) {
       setError("Revisa el celular (10 dígitos), el concepto y el importe.");
       return;
@@ -255,7 +263,16 @@ export default function DemoPanel() {
     saveDemoCharges(next);
     setFreshToken(created.token);
     setError(null);
-    form.reset();
+    setAmountInput("");
+    setConceptInput("");
+    setPhoneInput("");
+  }
+
+  function applyPreset(preset: (typeof quickPresets)[number]) {
+    setAmountInput(preset.amount);
+    setConceptInput(preset.concept);
+    setPhoneInput(preset.phone);
+    setError(null);
   }
 
   function handleTransition(token: string, nextState: DemoState) {
@@ -286,13 +303,21 @@ export default function DemoPanel() {
   return (
     <main className="dashboard wrap">
       <div className="demo-banner" role="status">
-        <div>
-          <strong>Modo demostración sin registro</strong>
-          <p>Tus cobros se guardan solo en este navegador. Ninguna acción llama a Pey ni mueve dinero real.</p>
+        <div className="demo-banner-copy">
+          <span className="demo-live-dot" aria-hidden="true" />
+          <div>
+            <strong>Modo demostración sin registro</strong>
+            <p>Datos locales en tu navegador · Ninguna acción llama a Pey ni mueve dinero real.</p>
+          </div>
         </div>
-        <button type="button" className="copy-link" onClick={handleReset}>
-          Reiniciar demo
-        </button>
+        <div className="demo-banner-actions">
+          <button type="button" className="demo-reset-btn" onClick={handleReset}>
+            Reiniciar demo
+          </button>
+          <Link className="demo-signup-btn" href="/registro">
+            Crear cuenta real →
+          </Link>
+        </div>
       </div>
 
       <div className="title">
@@ -303,8 +328,8 @@ export default function DemoPanel() {
           </div>
           <h1>Mis cobros</h1>
         </div>
-        <Link className="session-link" href="/registro">
-          Crear cuenta real →
+        <Link className="session-link" href="/como-funciona">
+          Ver recorrido
         </Link>
       </div>
 
@@ -338,7 +363,14 @@ export default function DemoPanel() {
       <div className="columns">
         <section className="sheet charge-form">
           <h2>Nuevo cobro simulado</h2>
-          <p>Prepara un enlace de demostración para probar el flujo completo.</p>
+          <p>Llena los datos o elige un ejemplo rápido para generar la tarjeta y el enlace.</p>
+          <div className="demo-presets" role="group" aria-label="Ejemplos rápidos de cobro">
+            {quickPresets.map((preset) => (
+              <button key={preset.label} type="button" className="demo-preset-chip" onClick={() => applyPreset(preset)}>
+                {preset.label}
+              </button>
+            ))}
+          </div>
           {error && (
             <p className="notice danger" role="alert">
               {error}
@@ -349,13 +381,27 @@ export default function DemoPanel() {
               Importe en pesos
               <span className="money-field">
                 <span aria-hidden="true">$</span>
-                <input name="amount" inputMode="decimal" placeholder="125.00" required />{" "}
+                <input
+                  name="amount"
+                  inputMode="decimal"
+                  placeholder="125.00"
+                  value={amountInput}
+                  onChange={(event) => setAmountInput(event.target.value)}
+                  required
+                />{" "}
                 <span aria-hidden="true">MXN</span>
               </span>
             </label>
             <label>
               Concepto
-              <input name="concept" placeholder="Ej. Pedido de pan" maxLength={40} required />
+              <input
+                name="concept"
+                placeholder="Ej. Cuenta Mesa 7"
+                maxLength={40}
+                value={conceptInput}
+                onChange={(event) => setConceptInput(event.target.value)}
+                required
+              />
             </label>
             <label>
               Celular del cliente
@@ -365,6 +411,8 @@ export default function DemoPanel() {
                 name="phone"
                 placeholder="10 dígitos (ej. 5512345678)"
                 aria-describedby="demo-phone-hint"
+                value={phoneInput}
+                onChange={(event) => setPhoneInput(event.target.value)}
                 required
               />
             </label>
@@ -403,20 +451,33 @@ export default function DemoPanel() {
                       <div>
                         {freshToken === c.token && <span className="row-badge">Enlace creado</span>}
                         <strong>{c.concept}</strong>
-                        <span className="row-phone">Celular •••• {c.phone.slice(-4)}</span>
+                        <span className="row-phone">
+                          Celular •••• {c.phone.slice(-4)} · {shortDate(c.createdAt)}
+                        </span>
                       </div>
                       <div className="row-value">
                         <strong>{money(c.cents)}</strong>
                         <span className={`state ${c.state}`}>{stateLabels[c.state]}</span>
                       </div>
-                      <DemoChargeDialog
-                        charge={c}
-                        url={url}
-                        whatsapp={whatsapp}
-                        autoOpen={freshToken === c.token}
-                        onTransition={handleTransition}
-                        onCloseFresh={() => setFreshToken(null)}
-                      />
+                      <div className="demo-row-controls">
+                        <DemoChargeDialog
+                          charge={c}
+                          url={url}
+                          whatsapp={whatsapp}
+                          autoOpen={freshToken === c.token}
+                          onTransition={handleTransition}
+                          onCloseFresh={() => setFreshToken(null)}
+                        />
+                        {(c.state === "pending" || c.state === "waiting") && (
+                          <button
+                            type="button"
+                            className="demo-quick-pay"
+                            onClick={() => handleTransition(c.token, "paid")}
+                          >
+                            Simular pago ✓
+                          </button>
+                        )}
+                      </div>
                       {!["paid", "cancelled", "expired"].includes(c.state) && (
                         <Share
                           url={url}

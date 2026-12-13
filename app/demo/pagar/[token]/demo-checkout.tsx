@@ -75,6 +75,12 @@ export default function DemoCheckout({ token }: { token: string }) {
   return (
     <main className="center payment">
       <section className="sheet checkout">
+        <div className="checkout-brand">
+          <img src="/icon.png" width="24" height="22" alt="" />
+          <span>
+            AL<strong>Instante</strong>
+          </span>
+        </div>
         <div className="payment-summary">
           <div className="payment-method">Solicitud CoDi · Demostración (sin Pey)</div>
           <p className="merchant-name">{charge.merchantName}</p>

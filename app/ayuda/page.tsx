@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Reveal } from "../ui/reveal";
 import { SiteFooter } from "../site-footer";
+import { codiBanks } from "./codi-banks";
 
 export const metadata = { title: "Ayuda y requisitos" };
 
@@ -18,7 +19,7 @@ const questions = [
   {
     question: "¿Qué necesito para empezar a cobrar?",
     answer:
-      "Registra tu comercio en menos de un minuto y vincula una cuenta receptora activa en Pey. Ya con la cuenta vinculada, podrás mandar solicitudes CoDi reales desde los enlaces que generes.",
+      "Necesitas una cuenta de comercio en ALInstante y una cuenta receptora activa en Pey. El registro de nuevos comercios estará disponible próximamente. Si eres parte del jurado, inicia sesión con las credenciales que recibiste.",
   },
   {
     question: "¿Qué hago si mi cliente no recibe la solicitud?",
@@ -47,7 +48,8 @@ export default function Help() {
             <h1 id="faq-title">
               Antes de tu <em>primer cobro.</em>
             </h1>
-            <p>Lo que tú y tu cliente necesitan para cobrar y pagar sin fricción.</p>
+            <p>Lo que tú y tu cliente necesitan para cobrar y pagar con CoDi.</p>
+            <a className="bank-guide-link" href="#activar-codi">Ver cómo activar CoDi en mi banco ↓</a>
           </div>
           <div className="faq-list">
             {questions.map(({ question, answer }) => (
@@ -63,13 +65,45 @@ export default function Help() {
         </div>
       </section>
 
+      <section id="activar-codi" className="wrap bank-guides" aria-labelledby="bank-guides-title">
+        <div className="section-intro">
+          <h2 id="bank-guides-title">Activa CoDi en tu banco</h2>
+          <p>Elige tu banco para ver cómo registrar en su app el celular y la cuenta que usarás con CoDi.</p>
+        </div>
+        <div className="faq-list bank-guide-list">
+          {codiBanks.map(({ id, name, guide, steps, hostedByBanxico }) => (
+            <details key={id} name="codi-bank-guides">
+              <summary>
+                <img src={`/bancos/${id}.jpg`} alt="" width={84} height={32} loading="lazy" />
+                <span className="bank-guide-name">{name}</span>
+                <span className="faq-icon" aria-hidden="true" />
+              </summary>
+              <div className="bank-guide-steps">
+                <ol>
+                  {steps.map((step) => <li key={step}>{step}</li>)}
+                </ol>
+                <a className="bank-guide-link" href={guide}>
+                  {hostedByBanxico ? `Ver guía de ${name} en Banco de México` : `Ver guía oficial de ${name}`} ↗
+                </a>
+              </div>
+            </details>
+          ))}
+        </div>
+        <p className="bank-guide-directory">
+          ¿No encuentras tu banco?{" "}
+          <a className="bank-guide-link" href="https://www.codi.org.mx/secundarias/instituciones.html">
+            Consulta las instituciones participantes en Banco de México ↗
+          </a>
+        </p>
+      </section>
+
       <section className="wrap requirements-wrap" aria-label="Requisitos rápidos">
         <Reveal variant="rise" className="requirements-grid">
           <article className="req-card">
             <span className="req-tag">Para tu negocio</span>
             <h2>Listo en minutos</h2>
             <ul>
-              <li>Cuenta registrada en ALInstante (sin códigos de confirmación)</li>
+              <li>Cuenta de comercio en ALInstante</li>
               <li>Cuenta bancaria receptora vinculada y activa en Pey</li>
               <li>WhatsApp en tu celular o computadora para enviar enlaces</li>
             </ul>

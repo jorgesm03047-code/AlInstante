@@ -2339,3 +2339,54 @@ summary { cursor: pointer; color: var(--blue-hover); font-weight: 650; padding-b
   display: grid;
   gap: 6px;
 }
+
+.bank-guides {
+  padding-block: clamp(32px, 5vw, 64px);
+  scroll-margin-top: 100px;
+}
+.bank-guide-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 10px 16px;
+  margin-top: 24px;
+}
+.bank-guide-list details {
+  background: #fff;
+  border: 1px solid #dce2e9;
+  border-radius: 14px;
+}
+.help-page .bank-guide-list summary {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) 18px;
+  gap: 12px;
+  padding: 13px 16px;
+  cursor: pointer;
+}
+.bank-guide-list summary img {
+  width: 84px;
+  height: 32px;
+  object-fit: contain;
+}
+.bank-guide-name { font-weight: 700; }
+.bank-guide-steps { padding: 0 16px 16px; }
+.bank-guide-steps ol {
+  padding-inline-start: 24px;
+  margin-block: 4px 14px;
+  line-height: 1.55;
+}
+.bank-guide-steps li + li { margin-top: 6px; }
+.bank-guide-link {
+  color: #154aab;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.section-intro > .bank-guide-link {
+  display: inline-block;
+  margin-top: 12px;
+}
+.bank-guide-directory { margin-top: 20px; }
+@media (max-width: 680px) {
+  .bank-guide-list { grid-template-columns: 1fr; }
+}

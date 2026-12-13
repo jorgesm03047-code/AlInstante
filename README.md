@@ -116,19 +116,3 @@
 <div align="center">
   <sub>Diciembre 2026</sub>
 </div>
-
-
-### Confirmación del correo
-
-En Supabase Auth, habilita el registro por correo y **Confirm email**. Agrega
-`APP_ORIGIN/auth/confirmar` a las URLs de redirección permitidas. La confirmación
-por código PKCE se completa en el mismo navegador donde se inició el registro.
-Usa el enlace de confirmación predeterminado de Supabase (`{{ .ConfirmationURL }}`)
-para que la redirección entregue el código PKCE.
-
-Para solicitar un pago real, abre el enlace desde el origen configurado en
-`APP_ORIGIN`. Usa la URL HTTPS del Worker en producción o la IP local en el
-entorno de desarrollo cuando pruebes desde otro dispositivo.
-
-Aplica `supabase/migrations/004_restrict_payment_data.sql` en Supabase para retirar
-los permisos directos de las tablas de cobros a los roles del navegador.

@@ -18,7 +18,8 @@ export async function GET(_req: Request, context: Context) {
     concept: c.concept,
     paid: Boolean(c.paid_at),
   });
-  image.headers.set("Cache-Control", "public, max-age=60, s-maxage=60");
+  image.headers.set("Cache-Control", "private, no-store");
+  image.headers.set("X-Robots-Tag", "noindex, nofollow");
   return image;
 }
 

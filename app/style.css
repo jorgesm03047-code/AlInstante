@@ -774,7 +774,7 @@ summary { cursor: pointer; color: var(--blue-hover); font-weight: 650; padding-b
   .payment-motion .motion-route > span { animation: route-travel 6s linear infinite; }
   .payment-motion .motion-route-last > span { animation-delay: 1.6s; }
   .payment-motion .motion-check { animation: check-turn 6s var(--ease) infinite; }
-  .payment-motion[data-paused="true"] *, .payment-motion[data-visible="false"] * { animation-play-state: paused; }
+  .payment-motion[data-paused="true"] *, .payment-motion[data-in-view="false"] * { animation-play-state: paused; }
 }
 @keyframes order-travel {
   0%, 100% { transform: translateX(-13px) rotate(-1deg); }
@@ -1314,7 +1314,7 @@ summary { cursor: pointer; color: var(--blue-hover); font-weight: 650; padding-b
 /* Smooth page & subpage entrance animations */
 @media (prefers-reduced-motion: no-preference) {
   .page-stage {
-    animation: page-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: page-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
 
   .kpi-card {
@@ -2118,4 +2118,39 @@ summary { cursor: pointer; color: var(--blue-hover); font-weight: 650; padding-b
   background: #17613e;
   border-color: #17613e;
   color: #ffffff;
+}
+
+
+@media (max-width: 839px), (pointer: coarse) {
+  .page-stage { animation: none; }
+  .charge-dialog { overscroll-behavior-y: contain; }
+  .charge-dialog[open] .printed-ticket { animation-duration: .75s; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 600px) {
+  .technology-marks { width: max(100cqw, 365px); }
+  .technology-track { animation-duration: 14s; }
+  .photo-frame { animation: none; }
+  .payment-motion .motion-order { animation-name: mobile-order-travel; }
+  .payment-motion .motion-send { animation-name: mobile-send-travel; }
+  .payment-motion .motion-paid { animation-name: mobile-paid-travel; }
+}
+
+@keyframes mobile-order-travel {
+  0%, 100% { transform: translateY(6px); }
+  12%, 80% { transform: none; }
+}
+
+@keyframes mobile-send-travel {
+  0%, 15%, 100% { transform: translateY(-12px); opacity: .78; }
+  31%, 84% { transform: none; opacity: 1; }
+}
+
+@keyframes mobile-paid-travel {
+  0%, 40%, 100% { transform: translateY(10px); opacity: .75; }
+  56%, 88% { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-top button { display: none; }
 }

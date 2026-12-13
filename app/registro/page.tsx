@@ -20,21 +20,25 @@ export default async function Register({ searchParams }: { searchParams: Promise
       </Link>
       <div className="auth-frame">
         <section className="sheet auth-sheet">
-          <div className="auth-eyebrow">Alta inmediata</div>
+          <div className="auth-eyebrow">Registro</div>
           <h1>Registra tu comercio</h1>
           <p className="auth-lead">
             {user
               ? "Agrega el nombre que verá tu cliente al abrir el enlace."
-              : "Crea tu cuenta y entra directo a tu panel de cobros, sin códigos ni esperas."}
+              : "Crea tu cuenta y confirma tu correo para activar tu panel de cobros."}
           </p>
-          {(estado === "error" || estado === "terminos") && (
+          {(estado === "error" || estado === "terminos" || estado === "configuracion") && (
             <p role="alert" className="notice danger">
               {estado === "terminos"
                 ? "Debes aceptar los Términos y Condiciones y el Aviso de Privacidad para continuar."
-                : "No pudimos terminar el registro. Revisa tus datos o verifica si ese correo ya existe."}
+                : estado === "configuracion"
+                  ? "La confirmación de correo no está disponible. Contacta a soporte antes de continuar."
+                  : "No pudimos terminar el registro. Revisa tus datos o intenta más tarde."}
             </p>
           )}
-          {!configured ? (
+          {estado === "correo" && !user ? (
+            <p role="status" className="notice">Revisa tu correo y abre el enlace de confirmación en este mismo navegador.</p>
+          ) : !configured ? (
             <p className="notice">El registro está temporalmente fuera de servicio.</p>
           ) : user ? (
             <form action={registerMerchant} className="auth-form">
@@ -45,6 +49,7 @@ export default async function Register({ searchParams }: { searchParams: Promise
                   required
                   maxLength={80}
                   autoComplete="organization"
+                  defaultValue={typeof user.user_metadata?.merchant_name === "string" ? user.user_metadata.merchant_name.slice(0, 80) : ""}
                   placeholder="Panadería San Juan"
                 />
               </label>
@@ -98,7 +103,7 @@ export default async function Register({ searchParams }: { searchParams: Promise
                   (v1.0).
                 </span>
               </label>
-              <Submit pending="Creando cuenta…">Crear cuenta y entrar</Submit>
+              <Submit pending="Creando cuenta…">Crear cuenta</Submit>
             </form>
           )}
           {!user && (
@@ -115,11 +120,11 @@ export default async function Register({ searchParams }: { searchParams: Promise
         </section>
 
         <aside className="auth-note" aria-label="Cómo empezar">
-          <span className="auth-badge">Acceso inmediato</span>
+          <span className="auth-badge">Tu cuenta</span>
           <strong>Tu primer cobro empieza aquí.</strong>
-          <p>Registra tu comercio en un solo paso y entra directo al panel para cobrar por WhatsApp con CoDi.</p>
+          <p>Confirma tu correo y configura tu comercio para empezar a cobrar por WhatsApp con CoDi.</p>
           <ul className="auth-trust-list">
-            <li>Sin códigos ni confirmaciones por correo</li>
+            <li>Verificación de correo para proteger tu cuenta</li>
             <li>Panel listo para crear y organizar cobros</li>
             <li>Confirmación CoDi firmada con Pey</li>
           </ul>

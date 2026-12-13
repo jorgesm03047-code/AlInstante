@@ -1,7 +1,7 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { auth, db, merchant } from "../lib/server";
+import { auth, db, env, merchant } from "../lib/server";
 import { isToken, parseCents } from "../lib/payment";
 
 const isEmail = (value: string) => value.length > 3 && value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -35,28 +35,22 @@ export async function register(form: FormData) {
     redirect("/registro?estado=error");
   }
 
-  try {
-    const admin = db();
-    const { data: created, error: createError } = await admin.auth.admin.createUser({
-      email,
-      password,
-      email_confirm: true,
-    });
-    if (createError || !created.user) redirect("/registro?estado=error");
-
-    const { error: merchantError } = await admin.rpc("register_merchant", {
-      p_user_id: created.user.id,
-      p_name: name,
-    });
-    if (merchantError) redirect("/registro?estado=error");
-
-    const { error: signInError } = await (await auth()).auth.signInWithPassword({ email, password });
-    if (signInError) redirect("/login");
-  } catch (err) {
-    if (err instanceof Error && err.message === "NEXT_REDIRECT") throw err;
-    redirect("/registro?estado=error");
+  const callback = new URL("/auth/confirmar", env("APP_ORIGIN"));
+  const client = await auth();
+  const { data, error } = await client.auth.signUp({
+    email,
+    password,
+    options: {
+      emailRedirectTo: callback.href,
+      data: { merchant_name: name },
+    },
+  });
+  if (error) redirect("/registro?estado=error");
+  if (data.session) {
+    await client.auth.signOut({ scope: "local" });
+    redirect("/registro?estado=configuracion");
   }
-  redirect("/panel");
+  redirect("/registro?estado=correo");
 }
 
 export async function registerMerchant(form: FormData) {

@@ -1,4 +1,5 @@
-export const isToken = (value: string) =>
+export const isToken = (value: unknown): value is string =>
+  typeof value === "string" && value.length === 36 &&
   /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(value);
 
 export function parseCents(value: string) {

@@ -12,17 +12,30 @@ export default function Checkout({token,initial}:{token:string;initial:State}) {
   useEffect(()=>{
     if(payment.state==="paid" || payment.state==="cancelled" || busy) return;
     const observer = new AbortController();
-    const timer = setInterval(async () => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let inFlight = false;
+    async function refresh() {
+      if (inFlight || observer.signal.aborted || document.hidden) return;
+      inFlight = true;
+      clearTimeout(timer);
       try {
         const response = await fetch(url, { cache: "no-store", signal: observer.signal });
         if (!response.ok) return;
         const next: State = await response.json();
         if (!observer.signal.aborted) setPayment(previous => previous.state === "paid" ? previous : next);
-      } catch { /* A missing response does not change payment status. */ }
-    }, 3500);
+      } catch {
+        // A missing response does not change payment status.
+      } finally {
+        inFlight = false;
+        if (!observer.signal.aborted && !document.hidden) timer = setTimeout(refresh, 3500);
+      }
+    }
+    document.addEventListener("visibilitychange", refresh);
+    timer = setTimeout(refresh, 3500);
     return () => {
       observer.abort();
-      clearInterval(timer);
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", refresh);
     };
   },[url,payment.state,busy]);
   async function pay(){

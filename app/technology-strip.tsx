@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { useMotionVisibility } from "./ui/use-motion-visibility";
 
 const technologies = [
   { name: "Pey", image: "pey.svg", width: 68 },
@@ -12,15 +13,7 @@ export default function TechnologyStrip() {
   const [paused, setPaused] = useState(false);
   const strip = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    const element = strip.current;
-    if (!element || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      element.dataset.inView = String(entry.isIntersecting);
-    });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
+  useMotionVisibility(strip);
 
   return <section className="technology wrap" aria-label="Tecnología detrás del cobro" ref={strip} data-paused={paused}>
     <div className="technology-viewport">

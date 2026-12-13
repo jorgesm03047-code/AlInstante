@@ -3,7 +3,7 @@ import { Submit } from "../submit";
 import { redirect } from "next/navigation";
 import { cancelCharge, createCharge, logout } from "../actions";
 import { db, env, merchant, merchantName, receiverReady, status } from "../../lib/server";
-import { money } from "../../lib/payment";
+import { isToken, money } from "../../lib/payment";
 import { Share, Refresh, ChargeDialog, PaymentHistory } from "./tools";
 
 export const dynamic = "force-dynamic";
@@ -13,14 +13,16 @@ const shortDate = (iso: string) =>
     new Date(iso)
   );
 
-export default async function Panel({ searchParams }: { searchParams: Promise<{ nuevo?: string; error?: string }> }) {
+export default async function Panel({ searchParams }: { searchParams: Promise<{ nuevo?: string | string[]; error?: string | string[] }> }) {
   if (!process.env.SUPABASE_URL) redirect("/login");
   const m = await merchant();
   if (!m) redirect("/login?next=registro");
-  const { nuevo, error } = await searchParams;
+  const params = await searchParams;
+  const nuevo = isToken(params.nuevo) ? params.nuevo : undefined;
+  const error = typeof params.error === "string" ? params.error : undefined;
   const { data, error: readError } = await db()
     .from("charges")
-    .select("id,token,phone,cents,concept,created_at,paid_at,cancelled_at")
+    .select("id,token,phone,cents,concept,created_at,paid_at,cancelled_at,reference")
     .eq("merchant_id", m.merchant_id)
     .order("created_at", { ascending: false })
     .limit(30);
@@ -112,7 +114,7 @@ export default async function Panel({ searchParams }: { searchParams: Promise<{ 
           <p>Prepara el enlace para enviarlo por WhatsApp.</p>
           {error && (
             <p className="notice danger" role="alert">
-              {errorMessages[error] ?? "Ocurrió un error. Intenta de nuevo."}
+              {Object.hasOwn(errorMessages, error) ? errorMessages[error] : "Ocurrió un error. Intenta de nuevo."}
             </p>
           )}
           <form action={createCharge}>
@@ -184,6 +186,7 @@ export default async function Panel({ searchParams }: { searchParams: Promise<{ 
                       url={url}
                       whatsapp={whatsapp}
                       initialState={c.state === "pending" && !ready ? "unconfigured" : c.state}
+                      initialReference={c.reference}
                       cancelAction={cancelCharge}
                     />
                     {!["paid", "cancelled", "expired"].includes(c.state) && (

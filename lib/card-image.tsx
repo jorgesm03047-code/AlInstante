@@ -9,7 +9,7 @@ export type CardInput = {
   demo?: boolean;
 };
 
-export function renderChargeCard({ merchantName, amount, concept, paid = false }: CardInput) {
+export function renderChargeCard({ merchantName, amount, concept, paid = false, demo = false }: CardInput) {
   const safeMerchant = merchantName.slice(0, 48);
   const safeConcept = concept.slice(0, 48);
   const safeAmount = amount.slice(0, 24);
@@ -67,6 +67,12 @@ export function renderChargeCard({ merchantName, amount, concept, paid = false }
               <span style={{ color: "#1954cd" }}>Instante</span>
             </div>
           </div>
+
+          {demo && (
+            <span style={{ marginTop: "20px", fontSize: "26px", fontWeight: 800, color: "#1954cd" }}>
+              DEMOSTRACIÓN · SIN VALIDEZ DE PAGO
+            </span>
+          )}
 
           {/* Merchant name subtle */}
           <span
@@ -137,7 +143,7 @@ export function renderChargeCard({ merchantName, amount, concept, paid = false }
                 fontWeight: 700,
               }}
             >
-              Pago confirmado
+              {demo ? "Pago simulado" : "Pago confirmado"}
             </div>
           )}
         </div>

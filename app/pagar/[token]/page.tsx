@@ -11,10 +11,10 @@ type Props = { params: Promise<{ token: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { token } = await params;
   if (!isToken(token) || !process.env.SUPABASE_URL) {
-    return { title: "Cobro CoDi" };
+    return { title: "Cobro CoDi", robots: { index: false, follow: false } };
   }
   const c = await charge(token).catch(() => null);
-  if (!c) return { title: "Cobro CoDi" };
+  if (!c) return { title: "Cobro CoDi", robots: { index: false, follow: false } };
 
   const merchant = merchantName(c.merchants);
   const formattedAmount = money(c.cents);
@@ -26,6 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title,
+    robots: { index: false, follow: false },
     description,
     openGraph: {
       title,

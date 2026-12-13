@@ -27,8 +27,14 @@ export async function POST(_req: Request, context: Context) {
   const { token } = await context.params;
   if (!isToken(token)) return Response.json({}, { status: 404 });
   let c;
+  let key: string | undefined;
   try {
-    c = await charge(token);
+    const origin = new URL(env("APP_ORIGIN")).origin;
+    if (_req.headers.get("origin") !== origin) {
+      return Response.json({}, { status: 403 });
+    }
+    c = await charge(token, true);
+    if (c && receiverReady(c.merchants) && !c.paid_at && !c.cancelled_at) key = env("PEY_API_KEY");
   } catch {
     return Response.json({}, { status: 503 });
   }
@@ -37,7 +43,9 @@ export async function POST(_req: Request, context: Context) {
   if (c.cancelled_at) return Response.json({ state: "cancelled", reference: null }, { headers: { "Cache-Control": "no-store" } });
   const receiver = Array.isArray(c.merchants) ? c.merchants[0] : c.merchants;
   if (!receiver?.pey_account_id) return Response.json({state:"unconfigured"});
-  const key = env("PEY_API_KEY");
+  if (!key || !("phone" in c) || typeof c.phone !== "string" || !/^\d{10}$/.test(c.phone)) {
+    return Response.json({}, { status: 503 });
+  }
   const client = db();
   // Check for a late confirmation before releasing an expired attempt.
   const { data: prior, error: lookupError } = await client.from("attempts")

@@ -1,7 +1,7 @@
 "use client";
 import { PaymentReceipt } from "../payment-receipt";
 import { useRouter } from "next/navigation";
-import { useEffect,useRef,useState, type ReactNode } from "react";
+import { useEffect,useId,useRef,useState, type ReactNode } from "react";
 
 export function Refresh() {
   const router = useRouter();
@@ -84,14 +84,16 @@ const paymentLabels: Record<string, string> = {
   unconfigured: "Falta vincular la cuenta de Pey",
 };
 
-export function ChargeDialog({ token, concept, amount, url, whatsapp, initialState, autoOpen = true, cancelAction }: {
+export function ChargeDialog({ token, concept, amount, url, whatsapp, initialState, initialReference = null, autoOpen = true, cancelAction }: {
   token: string; concept: string; amount: string; url: string; whatsapp: string; initialState: string; autoOpen?: boolean;
+  initialReference?: string | null;
   cancelAction?: (form: FormData) => Promise<void>;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
   const router = useRouter();
   const [payment, setPayment] = useState(initialState);
-  const [reference, setReference] = useState<string | null>(null);
+  const [reference, setReference] = useState<string | null>(initialReference);
   const [uncertain, setUncertain] = useState(false);
   const [opened, setOpened] = useState(autoOpen);
   const [offline, setOffline] = useState(false);
@@ -128,9 +130,9 @@ export function ChargeDialog({ token, concept, amount, url, whatsapp, initialSta
 
   const canCancel = Boolean(cancelAction) && ["pending", "failed", "expired", "unconfigured"].includes(payment);
 
-  return <>{!autoOpen && <button className="copy-link detail-button" type="button" onClick={() => { setOpened(true); setConfirmCancel(false); dialog.current?.showModal(); }}>Ver detalle</button>}<dialog className="charge-dialog" ref={dialog} aria-labelledby="charge-dialog-title" onClose={() => { setOpened(false); setConfirmCancel(false); if (autoOpen) router.replace("/panel", { scroll: false }); }}>
-    <div className="dialog-heading"><h2 id="charge-dialog-title">Detalle del cobro</h2><button className="dialog-close" type="button" onClick={() => dialog.current?.close()} aria-label="Cerrar ventana">×</button></div>
-    {payment === "paid" ? <PaymentReceipt concept={concept} amount={amount} reference={reference} /> : payment === "cancelled" ? null : <div className="link-ready">
+  return <>{!autoOpen && <button className="copy-link detail-button" type="button" onClick={() => { setOpened(true); setConfirmCancel(false); dialog.current?.showModal(); }}>Ver detalle</button>}<dialog className="charge-dialog" ref={dialog} aria-labelledby={titleId} onClose={() => { setOpened(false); setConfirmCancel(false); if (autoOpen) router.replace("/panel", { scroll: false }); }}>
+    <div className="dialog-heading"><h2 id={titleId}>Detalle del cobro</h2><button className="dialog-close" type="button" onClick={() => dialog.current?.close()} aria-label="Cerrar ventana">×</button></div>
+    {payment === "paid" ? <PaymentReceipt concept={concept} amount={amount} reference={reference ?? initialReference} /> : payment === "cancelled" ? null : <div className="link-ready">
       <span className="ready-symbol" aria-hidden="true"><img className="ready-half ready-half-top" src="/icon.png" width="64" height="58" alt="" /><img className="ready-half ready-half-bottom" src="/icon.png" width="64" height="58" alt="" /></span>
       <strong>Enlace de pago listo</strong>
     </div>}

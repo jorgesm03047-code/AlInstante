@@ -1,20 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { useMotionVisibility } from "./ui/use-motion-visibility";
 
 export function PaymentMotion() {
   const [paused, setPaused] = useState(false);
   const scene = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const element = scene.current;
-    if (!element || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      element.dataset.visible = String(entry.isIntersecting);
-    }, { threshold: 0.1 });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
+  useMotionVisibility(scene);
 
   return <div className="payment-motion" ref={scene} data-paused={paused}>
     <div className="motion-top"><span>Ejemplo de cobro</span><button type="button" aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? "Reanudar" : "Pausar"}</button></div>

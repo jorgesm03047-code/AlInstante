@@ -1,6 +1,8 @@
+import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
+import { isToken } from "./payment";
 
 export function env(key: string) {
   const value = process.env[key];
@@ -38,10 +40,14 @@ export async function merchant() {
   return data;
 }
 
-export async function charge(token: string) {
-  const { data, error } = await db().from("charges")
-    .select("id,token,cents,concept,phone,paid_at,cancelled_at,reference,merchants(name, pey_account_id)")
-    .eq("token", token).maybeSingle();
+const publicChargeFields =
+  "id,cents,concept,paid_at,cancelled_at,reference,merchants(name, pey_account_id)" as const;
+
+export async function charge(token: string, forPayment = false) {
+  if (!isToken(token)) return null;
+  const charges = db().from("charges");
+  const query = forPayment ? charges.select(`${publicChargeFields},phone`) : charges.select(publicChargeFields);
+  const { data, error } = await query.eq("token", token).maybeSingle();
   if (error) throw error;
   return data;
 }

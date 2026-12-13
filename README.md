@@ -27,6 +27,34 @@
 
 ---
 
+## El problema que resolvemos
+
+<p align="justify">
+  Miles de comercios en México cierran ventas y reservaciones por <strong>WhatsApp</strong>, pero al momento de cobrar siguen compartiendo CLABEs por texto y pidiendo <strong>capturas de pantalla</strong> para verificar si el pago llegó. Esto genera fricción, errores manuales, riesgo de comprobantes falsos y cero visibilidad de qué pedidos siguen pendientes.
+</p>
+
+## Qué hace AlInstante
+
+1. **Crea el cobro en segundos:** el comercio ingresa importe en MXN, concepto y celular de 10 dígitos asociado a CoDi®.
+2. **Comparte por WhatsApp con tarjeta visual automática:** cada enlace genera una tarjeta visual con logo, comercio, monto y concepto para vista previa inmediata en WhatsApp.
+3. **El cliente paga desde su banco (sin crear cuenta):** abre el enlace, pulsa *Continuar pago CoDi* y autoriza la notificación en su app bancaria.
+4. **Confirmación firmada al instante:** cuando **Pey** confirma la transacción mediante webhook criptográfico, el ticket animado y el historial se actualizan en tiempo real para comercio y cliente.
+
+---
+
+## Funcionalidades clave
+
+| Área | Qué incluye |
+| :--- | :--- |
+| **Panel de comercio (`/panel`)** | Tarjetas KPI en vivo (*Cobrado*, *Por cobrar*, *Por autorizar*, *Incidencias y cancelados*), buscador por concepto o celular, ordenamiento por fecha/importe y 6 categorías con contador. |
+| **Tarjeta visual para WhatsApp** | Tarjeta automática con logo oficial, marca, monto en MXN y concepto; aparece al pegar el enlace en WhatsApp y se puede compartir como imagen directa. |
+| **Cancelación real e idempotencia** | Cancelación conectada al backend solo para cobros sin solicitud bancaria activa; bloqueo automático de intentos inciertos y reconciliación con Pey para evitar cobros duplicados. |
+| **Modo Demostración (`/demo`)** | Recorrido completo sin registro ni llamadas a Pey, con datos aislados por navegador (`localStorage`) y simulador de app bancaria para probar todos los estados. |
+| **Seguridad HTTP y Datos** | CSP estricto, HSTS, `X-Frame-Options: DENY`, `nosniff`, `Cache-Control: no-store` en rutas sensibles, Row Level Security (RLS) en Postgres y firmas criptográficas Standard Webhooks. |
+| **Cumplimiento en México** | Páginas integrales de [Términos y Condiciones](https://alinstante.jorgesm03047.workers.dev/terminos) y [Aviso de Privacidad](https://alinstante.jorgesm03047.workers.dev/privacidad) con consentimiento expreso (LFPC, NMX-COE-001-SCFI-2018, NOM-151-SCFI-2016, Banxico CoDi®, LRITF y LFPDPPP vigente / SABG). |
+
+---
+
 ## Video de demostración (pago real en menos de 1 minuto)
 
 <p align="justify">
@@ -40,34 +68,6 @@
   <br/>
   <sub>Haz clic en la imagen para ver la demostración en <a href="https://youtu.be/pO5HbnPhfTM">YouTube (0:56 · 1080p)</a> · Copia directa en <a href="media/ALInstante-Demo-Final.mp4"><code>media/ALInstante-Demo-Final.mp4</code></a></sub>
 </div>
-
----
-
-## El problema que resolvemos
-
-<p align="justify">
-  Miles de comercios en México cierran ventas y reservaciones por <strong>WhatsApp</strong>, pero al momento de cobrar siguen compartiendo CLABEs por texto y pidiendo <strong>capturas de pantalla</strong> para verificar si el pago llegó. Esto genera fricción, errores manuales, riesgo de comprobantes falsos y cero visibilidad de qué pedidos siguen pendientes.
-</p>
-
-## Qué hace AlInstante
-
-1. **Crea el cobro en segundos:** el comercio ingresa importe en MXN, concepto y celular de 10 dígitos asociado a CoDi®.
-2. **Comparte por WhatsApp con tarjeta visual automática:** cada enlace genera una tarjeta cuadrada PNG (`900×900`) con logo, comercio, monto y concepto para vista previa inmediata en WhatsApp.
-3. **El cliente paga desde su banco (sin crear cuenta):** abre el enlace, pulsa *Solicitar pago CoDi* y autoriza la notificación en su app bancaria.
-4. **Confirmación firmada al instante:** cuando **Pey** confirma la transacción mediante webhook criptográfico, el ticket animado y el historial se actualizan en tiempo real para comercio y cliente.
-
----
-
-## Funcionalidades clave
-
-| Área | Qué incluye |
-| :--- | :--- |
-| **Panel de comercio (`/panel`)** | Tarjetas KPI en vivo (*Cobrado*, *Por cobrar*, *Por autorizar*, *Incidencias y cancelados*), buscador por concepto o celular, ordenamiento por fecha/importe y 6 categorías con contador. |
-| **Tarjeta PNG para WhatsApp** | Imagen cuadrada `900×900` (~34 KB) con logo oficial, marca, monto en MXN y concepto; aparece automáticamente al pegar el enlace en WhatsApp y se puede compartir como imagen directa. |
-| **Cancelación real e idempotencia** | Cancelación conectada al backend solo para cobros sin solicitud bancaria activa; bloqueo automático de intentos inciertos y reconciliación con Pey para evitar cobros duplicados. |
-| **Modo Demostración (`/demo`)** | Recorrido completo sin registro ni llamadas a Pey, con datos aislados por navegador (`localStorage`) y simulador de app bancaria para probar todos los estados. |
-| **Seguridad HTTP y Datos** | CSP estricto, HSTS, `X-Frame-Options: DENY`, `nosniff`, `Cache-Control: no-store` en rutas sensibles, Row Level Security (RLS) en Postgres y firmas criptográficas Standard Webhooks. |
-| **Cumplimiento en México** | Páginas integrales de [Términos y Condiciones](https://alinstante.jorgesm03047.workers.dev/terminos) y [Aviso de Privacidad](https://alinstante.jorgesm03047.workers.dev/privacidad) con consentimiento expreso (LFPC, NMX-COE-001-SCFI-2018, NOM-151-SCFI-2016, Banxico CoDi®, LRITF y LFPDPPP vigente / SABG). |
 
 ---
 

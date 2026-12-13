@@ -79,14 +79,18 @@ export default async function Pay({ params }: Props) {
           </div>
         </div>
         {testAccount && (
-          <p className="notice">
-            <strong>Modo de prueba CoDi.</strong> {PEY_TEST_LIMIT_MESSAGE} Si autorizas, el centavo se transfiere
-            a Ramón Orraca Lascurain, titular de la cuenta oficial de prueba de Pey.
-            Pey usa esta cuenta para comprobar la integración y no devuelve los pagos que recibe.{" "}
-            <a href="https://docs.pey.mx/docs/tutorials/getting-started/create-an-api-key/" target="_blank" rel="noreferrer">
-              Ver guía de Pey ↗
-            </a>
-          </p>
+          <details className="checkout-test-pill">
+            <summary>
+              <strong>Modo de prueba</strong> · Solo $0.01 MXN (cuenta oficial de Pey)
+            </summary>
+            <p>
+              {PEY_TEST_LIMIT_MESSAGE} El centavo se transfiere a la cuenta de prueba de Pey (Ramón Orraca Lascurain) y
+              no es reembolsable.{" "}
+              <a href="https://docs.pey.mx/docs/tutorials/getting-started/create-an-api-key/" target="_blank" rel="noreferrer">
+                Guía de Pey ↗
+              </a>
+            </p>
+          </details>
         )}
         <Checkout
           token={token}
@@ -100,7 +104,7 @@ export default async function Pay({ params }: Props) {
             hostedCheckout: Boolean(snapshot.hostedLinkId),
           }}
         />
-        <p className="checkout-trust">Transferencia directa cuenta a cuenta vía CoDi® · Conexión cifrada</p>
+        <p className="checkout-trust">CoDi® · Pago directo cuenta a cuenta · Conexión cifrada</p>
       </section>
     </main>
   );

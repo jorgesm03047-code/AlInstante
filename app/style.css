@@ -2171,3 +2171,171 @@ summary { cursor: pointer; color: var(--blue-hover); font-weight: 650; padding-b
   border: 1px solid #d7e2f1;
   background: #ffffff;
 }
+
+/* Simplified, intuitive customer checkout */
+.checkout-flow {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.checkout-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.checkout-steps li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f3f6fb;
+  color: #5b6f88;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.checkout-steps li span {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #dde6f4;
+  color: #29456b;
+  font-size: 0.72rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.checkout-steps li.current {
+  background: #eaf2ff;
+  color: #102a4a;
+}
+
+.checkout-steps li.current span {
+  background: #1954cd;
+  color: #ffffff;
+}
+
+.checkout-steps li.done {
+  background: #e6f6ec;
+  color: #17613e;
+}
+
+.checkout-steps li.done span {
+  background: #17613e;
+  color: #ffffff;
+}
+
+.checkout-short-hint {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #4b607a;
+  text-align: center !important;
+}
+
+.checkout-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.checkout-actions .full {
+  margin-top: 0;
+}
+
+.checkout-consent {
+  margin-block: 2px;
+  padding: 9px 12px;
+}
+
+.checkout-status.waiting {
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid #cfe0fa;
+  background: #f4f8ff;
+  display: grid;
+  gap: 8px;
+}
+
+.checkout-status-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #102a4a;
+  font-size: 0.96rem;
+}
+
+.status-pulse {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #1954cd;
+  box-shadow: 0 0 0 4px #1954cd26;
+  flex-shrink: 0;
+}
+
+.checkout-status.waiting p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #365070;
+}
+
+.checkout-status.waiting small {
+  font-size: 0.78rem;
+  color: #5b6f87;
+}
+
+.checkout-refresh {
+  width: 100%;
+  min-height: 42px;
+  margin-top: 4px;
+  font-size: 0.84rem;
+}
+
+.checkout-test-pill {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #fff7eb;
+  border: 1px solid #f4ddb8;
+  font-size: 0.78rem;
+  color: #7c4a12;
+}
+
+.checkout-test-pill summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.checkout-test-pill p {
+  margin-top: 8px;
+  line-height: 1.45;
+}
+
+.checkout-help {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f7f9fc;
+  border: 1px solid #e3ebf5;
+  font-size: 0.82rem;
+  color: #465b74;
+}
+
+.checkout-help summary {
+  font-weight: 650;
+  color: #163761;
+  cursor: pointer;
+}
+
+.checkout-help ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+}

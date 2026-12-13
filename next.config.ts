@@ -30,6 +30,9 @@ const noStoreHeader = [{ key: "Cache-Control", value: "no-store, max-age=0" }];
 const config: NextConfig = {
   poweredByHeader: false,
   ...(lanHost ? { allowedDevOrigins: [lanHost] } : {}),
+  redirects() {
+    return [{ source: "/demo/:path*", destination: "/login", permanent: false }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

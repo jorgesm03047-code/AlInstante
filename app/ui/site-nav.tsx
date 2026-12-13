@@ -15,9 +15,6 @@ export function SiteNav() {
       <Link className="header-help" href="/ayuda" aria-current={is("/ayuda") ? "page" : undefined}>
         Ayuda
       </Link>
-      <Link className="header-help" href="/demo" aria-current={is("/demo") ? "page" : undefined}>
-        Demo
-      </Link>
       <Link className="header-login" href="/login" aria-current={is("/login") ? "page" : undefined}>
         Iniciar sesión <span aria-hidden="true">↗</span>
       </Link>

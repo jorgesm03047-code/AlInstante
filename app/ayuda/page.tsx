@@ -89,15 +89,15 @@ export default function Help() {
       <section className="wrap home-cta-wrap" aria-labelledby="help-cta-title">
         <Reveal variant="rise" className="home-cta">
           <div className="home-cta-copy">
-            <span className="home-cta-eyebrow">Transparencia y pruebas</span>
+            <span className="home-cta-eyebrow">Acceso al panel</span>
             <h2 id="help-cta-title">
               ¿Listo para verlo <em>en acción?</em>
             </h2>
-            <p>Explora el modo demostración sin registro o consulta nuestro marco legal y de privacidad.</p>
+            <p>Inicia sesión para crear cobros y consultar su estado.</p>
           </div>
           <div className="home-cta-actions">
-            <Link className="button home-cta-primary" href="/demo">
-              Probar modo demo
+            <Link className="button home-cta-primary" href="/login">
+              Entrar al panel
             </Link>
             <Link className="button home-cta-secondary" href="/terminos">
               Términos y privacidad

@@ -10,8 +10,8 @@
     <img src="https://img.shields.io/badge/Sitio_en_vivo-alinstante.workers.dev-1954cd?style=for-the-badge&logo=cloudflareworkers&logoColor=white" alt="Sitio en vivo" />
   </a>
   &nbsp;&nbsp;
-  <a href="https://alinstante.jorgesm03047.workers.dev/demo">
-    <img src="https://img.shields.io/badge/Probar_Demo-Sin_registro-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Probar Demo sin registro" />
+  <a href="https://alinstante.jorgesm03047.workers.dev/login">
+    <img src="https://img.shields.io/badge/Panel-Probar_CoDi_real-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Entrar al panel y probar CoDi real" />
   </a>
   &nbsp;&nbsp;
   <a href="https://youtu.be/pO5HbnPhfTM">
@@ -37,7 +37,7 @@
 
 1. **Crea el cobro en segundos:** el comercio ingresa importe en MXN, concepto y celular de 10 dígitos asociado a CoDi®.
 2. **Comparte por WhatsApp con tarjeta visual automática:** cada enlace genera una tarjeta visual con logo, comercio, monto y concepto para vista previa inmediata en WhatsApp.
-3. **El cliente paga desde su banco (sin crear cuenta):** abre el enlace, pulsa *Continuar pago CoDi* y autoriza la notificación en su app bancaria.
+3. **El cliente paga desde su banco (sin crear cuenta):** abre el enlace, pulsa *Pagar con CoDi* y autoriza la notificación en su app bancaria.
 4. **Confirmación firmada al instante:** cuando **Pey** confirma la transacción mediante webhook criptográfico, el ticket animado y el historial se actualizan en tiempo real para comercio y cliente.
 
 ---
@@ -49,7 +49,7 @@
 | **Panel de comercio (`/panel`)** | Tarjetas KPI en vivo (*Cobrado*, *Por cobrar*, *Por autorizar*, *Incidencias y cancelados*), buscador por concepto o celular, ordenamiento por fecha/importe y 6 categorías con contador. |
 | **Tarjeta visual para WhatsApp** | Tarjeta automática con logo oficial, marca, monto en MXN y concepto; aparece al pegar el enlace en WhatsApp y se puede compartir como imagen directa. |
 | **Cancelación real e idempotencia** | Cancelación conectada al backend solo para cobros sin solicitud bancaria activa; bloqueo automático de intentos inciertos y reconciliación con Pey para evitar cobros duplicados. |
-| **Modo Demostración (`/demo`)** | Recorrido completo sin registro ni llamadas a Pey, con datos aislados por navegador (`localStorage`) y simulador de app bancaria para probar todos los estados. |
+| **Acceso de evaluación** | Panel con credenciales del jurado y cobros CoDi reales limitados a $0.01 MXN en la cuenta oficial de prueba de Pey. |
 | **Seguridad HTTP y Datos** | CSP estricto, HSTS, `X-Frame-Options: DENY`, `nosniff`, `Cache-Control: no-store` en rutas sensibles, Row Level Security (RLS) en Postgres y firmas criptográficas Standard Webhooks. |
 | **Cumplimiento en México** | Páginas integrales de [Términos y Condiciones](https://alinstante.jorgesm03047.workers.dev/terminos) y [Aviso de Privacidad](https://alinstante.jorgesm03047.workers.dev/privacidad) con consentimiento expreso (LFPC, NMX-COE-001-SCFI-2018, NOM-151-SCFI-2016, Banxico CoDi®, LRITF y LFPDPPP vigente / SABG). |
 
@@ -107,7 +107,7 @@
 ## Explorar ahora
 
 - **Portada:** https://alinstante.jorgesm03047.workers.dev
-- **Modo Demostración (sin registro):** https://alinstante.jorgesm03047.workers.dev/demo
+- **Panel para el jurado:** [inicia sesión](https://alinstante.jorgesm03047.workers.dev/login) con las credenciales de evaluación compartidas en el portal.
 - **Cómo funciona:** https://alinstante.jorgesm03047.workers.dev/como-funciona
 - **Ayuda y requisitos:** https://alinstante.jorgesm03047.workers.dev/ayuda
 - **Términos y Condiciones:** https://alinstante.jorgesm03047.workers.dev/terminos

@@ -26,7 +26,7 @@ export default function TerminosPage() {
             <strong>Aviso importante sobre la naturaleza de esta plataforma:</strong> <strong>ALInstante</strong> es un{" "}
             <strong>prototipo funcional y proyecto demostrativo desarrollado para Hackatón México</strong>. Estos
             Términos y Condiciones rigen de forma integral el uso de <strong>ambas instancias</strong> de la aplicación:
-            (i) el <Link href="/demo">Modo Demostración (/demo)</Link>, con datos simulados locales sin movimientos
+            (i) el <strong>Modo Demostración</strong>, cuando esté publicado, con datos simulados locales sin movimientos
             reales, y (ii) la <strong>instancia técnica de pruebas</strong> (<code>/panel</code> y{" "}
             <code>/pagar/[token]</code>), diseñada para validar flujos de cobro CoDi® mediante Pey. La plataforma no
             constituye todavía una operación comercial masiva ni una entidad financiera regulada.
@@ -187,8 +187,8 @@ export default function TerminosPage() {
           <section>
             <h2>7. Condiciones Específicas del Modo Demostración (/demo)</h2>
             <p>
-              El <Link href="/demo">Modo Demostración</Link> está habilitado para que jueces, comercios y visitantes
-              evalúen el flujo completo sin registrarse:
+              Estas condiciones aplican al Modo Demostración cuando esté disponible. En ese modo, el recorrido se puede
+              explorar sin registrarse:
             </p>
             <ul>
               <li>

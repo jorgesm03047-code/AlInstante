@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Preview from "../preview";
 import { HomeStory } from "../home-story";
 import { Reveal } from "../ui/reveal";
 import { SiteFooter } from "../site-footer";
@@ -55,9 +54,8 @@ export default function HowItWorks() {
             <h1>
               Del chat <em>a tu cuenta.</em>
             </h1>
-            <p>Prueba un cobro de ejemplo, desde el enlace de WhatsApp hasta la confirmación CoDi.</p>
+            <p>Conoce el recorrido de un cobro, desde el enlace de WhatsApp hasta la confirmación CoDi.</p>
           </Reveal>
-          <Preview />
         </div>
       </section>
 
@@ -99,15 +97,14 @@ export default function HowItWorks() {
       <section className="wrap home-cta-wrap" aria-labelledby="guide-cta-title">
         <Reveal variant="rise" className="home-cta">
           <div className="home-cta-copy">
-            <span className="home-cta-eyebrow">Pruébalo ahora</span>
             <h2 id="guide-cta-title">
-              Vive el flujo completo <em>sin registrarte.</em>
+              Crea y comparte <em>tu primer cobro.</em>
             </h2>
-            <p>Crea cobros simulados, comparte tarjetas y prueba el comprobante en tiempo real.</p>
+            <p>Entra a tu panel para crear un enlace y consultar cuándo se confirma el pago.</p>
           </div>
           <div className="home-cta-actions">
-            <Link className="button home-cta-primary" href="/demo">
-              Probar demo sin registro
+            <Link className="button home-cta-primary" href="/login">
+              Entrar al panel
             </Link>
             <Link className="button home-cta-secondary" href="/registro">
               Crear mi cuenta

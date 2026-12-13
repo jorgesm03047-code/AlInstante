@@ -63,9 +63,6 @@ export default async function Panel({ searchParams }: { searchParams: Promise<{ 
           <h1>Mis cobros</h1>
         </div>
         <div className="title-actions">
-          <Link className="session-link" href="/demo">
-            Modo demo
-          </Link>
           <form action={logout}>
             <button className="session-link">Cerrar sesión</button>
           </form>

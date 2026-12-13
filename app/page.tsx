@@ -22,8 +22,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
             <Link className="button home-primary" href="/registro">
               Abrir mi cuenta
             </Link>
-            <Link className="home-secondary" href="/demo">
-              Probar demo <span aria-hidden="true">→</span>
+            <Link className="home-secondary" href="/como-funciona">
+              Cómo funciona <span aria-hidden="true">→</span>
             </Link>
           </div>
         </Reveal>
@@ -113,7 +113,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
           <article>
             <h2>Cómo funciona</h2>
             <p>Recorre un cobro desde que lo envías hasta que aparece como pagado.</p>
-            <Link href="/como-funciona#demo">
+            <Link href="/como-funciona#recorrido">
               Ver ejemplo <span aria-hidden="true">→</span>
             </Link>
           </article>
@@ -136,11 +136,11 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
             <h2 id="cta-title">
               Empieza a cobrar <em>al instante.</em>
             </h2>
-            <p>Prueba el panel completo sin registrarte o crea tu cuenta en menos de un minuto.</p>
+            <p>Entra a tu panel para crear cobros y compartirlos por WhatsApp.</p>
           </div>
           <div className="home-cta-actions">
-            <Link className="button home-cta-primary" href="/demo">
-              Probar demo sin registro
+            <Link className="button home-cta-primary" href="/login">
+              Entrar al panel
             </Link>
             <Link className="button home-cta-secondary" href="/registro">
               Abrir mi cuenta

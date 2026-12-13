@@ -111,10 +111,6 @@ export default async function Register({ searchParams }: { searchParams: Promise
               <p className="auth-foot">
                 ¿Ya tienes cuenta? <Link href="/login">Inicia sesión</Link>
               </p>
-              <div className="auth-demo-box">
-                <span>¿Prefieres probar primero?</span>
-                <Link href="/demo">Abrir modo demo →</Link>
-              </div>
             </div>
           )}
         </section>

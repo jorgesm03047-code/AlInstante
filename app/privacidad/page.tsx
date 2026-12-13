@@ -26,7 +26,7 @@ export default function PrivacidadPage() {
             <strong>Aviso importante sobre el alcance de este proyecto:</strong> <strong>ALInstante</strong> es un{" "}
             <strong>prototipo funcional y proyecto demostrativo desarrollado para Hackatón México</strong>, sin
             operación comercial constituida todavía. Este Aviso de Privacidad Integral aplica a{" "}
-            <strong>ambas instancias</strong> de la aplicación: (i) el <Link href="/demo">Modo Demostración (/demo)</Link>,
+            <strong>ambas instancias</strong> de la aplicación: (i) el <strong>Modo Demostración</strong> (cuando esté disponible),
             que opera únicamente de forma local en tu navegador sin enviar datos a servidores, y (ii) la{" "}
             <strong>instancia técnica de pruebas</strong> (<code>/panel</code> y <code>/pagar/[token]</code>), conforme
             a la <strong>Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)</strong>{" "}
@@ -191,7 +191,7 @@ export default function PrivacidadPage() {
               </li>
               <li>
                 <strong>Almacenamiento local (<code>localStorage</code>):</strong> usado exclusivamente dentro del{" "}
-                <Link href="/demo">Modo Demostración</Link> para aislar cobros simulados en tu propio dispositivo;
+                Modo Demostración para aislar cobros simulados en tu propio dispositivo;
                 puedes eliminarlo en cualquier momento con el botón <em>Reiniciar demo</em> o desde los ajustes de tu
                 navegador.
               </li>

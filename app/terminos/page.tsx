@@ -144,9 +144,9 @@ export default function TerminosPage() {
                 y autorizar expresamente el pago dentro de la aplicación de su banco.
               </li>
               <li>
-                <strong>Vigencia de la solicitud:</strong> cada intento CoDi® tiene una vigencia de{" "}
-                <strong>6 minutos</strong> (más un margen de <strong>2 minutos</strong> de confirmación bancaria). Si
-                vence sin pagarse, el enlace permite iniciar un nuevo intento previa verificación de estado.
+                <strong>Vigencia de la solicitud:</strong> cada solicitud CoDi® nueva se puede autorizar durante{" "}
+                <strong>1 hora desde el envío</strong>. Tras vencer, la plataforma espera al menos 2 minutos y
+                comprueba su estado antes de permitir otro intento desde el mismo enlace.
               </li>
               <li>
                 <strong>Reglas de cancelación:</strong> el Comercio solo puede cancelar un cobro desde su panel cuando

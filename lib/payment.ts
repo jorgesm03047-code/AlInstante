@@ -15,3 +15,20 @@ export function parseCents(value: string) {
 
 export const money = (cents: number) =>
   new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" }).format(cents / 100);
+
+
+export const CODI_EXPIRATION_SECONDS = 60 * 60;
+export const CODI_CONFIRMATION_GRACE_MS = 2 * 60 * 1000;
+
+const paymentDateFormatter = new Intl.DateTimeFormat("es-MX", {
+  timeZone: "America/Mexico_City",
+  day: "numeric",
+  month: "short",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+
+export function formatPaymentDate(iso: string) {
+  return `${paymentDateFormatter.format(new Date(iso))} (CDMX)`;
+}

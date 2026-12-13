@@ -1,5 +1,5 @@
 import { attemptSnapshot, charge, checkoutState, db, env, isPeyTestAccount, receiverReady } from "../../../../lib/server";
-import { isToken, PEY_TEST_CENTS } from "../../../../lib/payment";
+import { CODI_CONFIRMATION_GRACE_MS, CODI_EXPIRATION_SECONDS, isToken, PEY_TEST_CENTS } from "../../../../lib/payment";
 
 type Context = { params: Promise<{token: string}> };
 
@@ -12,9 +12,9 @@ export async function GET(_req: Request, context: Context) {
     const snapshot = await attemptSnapshot(c.id, c.paid_at, c.cancelled_at);
     return Response.json(
       {
+        ...snapshot,
         state: checkoutState(snapshot.state, c.merchants, c.cents),
         reference: c.reference,
-        ...(snapshot.uncertain ? { uncertain: true } : {}),
       },
       { headers: { "Cache-Control": "no-store" } }
     );
@@ -55,7 +55,7 @@ export async function POST(_req: Request, context: Context) {
     .select("id,pey_id,bank_account_id,expires_at").eq("charge_id",c.id).eq("state","waiting").maybeSingle();
   if (lookupError) return Response.json({}, {status:503});
   let checked: string | null = null;
-  if (prior && Date.parse(prior.expires_at) + 120_000 <= Date.now()) {
+  if (prior && Date.parse(prior.expires_at) + CODI_CONFIRMATION_GRACE_MS <= Date.now()) {
     try {
       if (!prior.pey_id) throw new Error("Sin identificador de Pey");
       const response = await fetch(`https://api.pey.mx/transaction/${encodeURIComponent(prior.pey_id)}`, {
@@ -99,7 +99,7 @@ export async function POST(_req: Request, context: Context) {
       method: "POST",
       headers: {Authorization: `Bearer ${key}`, "Content-Type":"application/json"},
       body: JSON.stringify({ amount: c.cents / 100, phoneNumber: c.phone, concept: c.concept,
-        expiration: 360, bankAccountId: a.bank_account_id, metadata: { attemptId: a.id } }),
+        expiration: CODI_EXPIRATION_SECONDS, bankAccountId: a.bank_account_id, metadata: { attemptId: a.id } }),
       signal: AbortSignal.timeout(10_000),
     });
     if ([400,401,403,429].includes(response.status)) {
@@ -111,7 +111,7 @@ export async function POST(_req: Request, context: Context) {
     const payload = await response.json();
     if (typeof payload.transactionId !== "string" || !payload.transactionId) throw new Error("Sin referencia");
     const { error: saveError } = await client.from("attempts").update({
-      state: "waiting", pey_id: payload.transactionId, expires_at: new Date(Date.now() + 360_000).toISOString()
+      state: "waiting", pey_id: payload.transactionId, expires_at: new Date(Date.now() + CODI_EXPIRATION_SECONDS * 1000).toISOString()
     }).eq("id", a.id).eq("state","sending");
     if (saveError) throw saveError;
   } catch {

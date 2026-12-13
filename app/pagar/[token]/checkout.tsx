@@ -1,9 +1,9 @@
 "use client";
 import Link from "next/link";
-import { PEY_TEST_LIMIT_MESSAGE } from "../../../lib/payment";
+import { formatPaymentDate, PEY_TEST_LIMIT_MESSAGE } from "../../../lib/payment";
 import { PaymentReceipt } from "../../payment-receipt";
 import {useEffect,useState} from "react";
-type State = {state:string;reference?:string|null;uncertain?:boolean};
+type State = {state:string;reference?:string|null;uncertain?:boolean;expiresAt?:string;awaitingConfirmation?:boolean};
 export default function Checkout({token,initial}:{token:string;initial:State}) {
   const [payment,setPayment]=useState(initial);
   const [busy,setBusy]=useState(false);
@@ -58,7 +58,11 @@ export default function Checkout({token,initial}:{token:string;initial:State}) {
   if(payment.state==="paid") return <PaymentReceipt reference={payment.reference} />;
   return <>
     <div role="status" className={payment.state === "pending" ? "" : "notice"}>
-      {payment.state==="waiting" && !payment.uncertain && <p>Revisa la notificación de tu banco. Esta página se actualizará al confirmarse el pago.</p>}
+      {payment.state==="waiting" && !payment.uncertain && (
+        payment.awaitingConfirmation
+          ? <p>La hora límite pasó. Estamos comprobando si el banco confirmó el pago.</p>
+          : <p>Revisa la notificación de tu banco. {payment.expiresAt && <>Vence el <time dateTime={payment.expiresAt}>{formatPaymentDate(payment.expiresAt)}</time>.</>}</p>
+      )}
       {payment.state==="waiting" && payment.uncertain && <p>El envío quedó pendiente de confirmación. Revisa tu app bancaria antes de volver a intentar; para evitar cobros duplicados, este intento permanece bloqueado hasta confirmar su estado.</p>}
       {payment.state==="expired" && !payment.uncertain && <p>La solicitud venció. Puedes volver a intentarlo.</p>}
       {payment.state==="expired" && payment.uncertain && <p>No pudimos verificar con tu banco el intento anterior. Revisa tu app bancaria y vuelve a intentarlo en unos momentos.</p>}
@@ -67,7 +71,7 @@ export default function Checkout({token,initial}:{token:string;initial:State}) {
       {payment.state==="test_limit" && <p>{PEY_TEST_LIMIT_MESSAGE} Pide al comercio un enlace por ese importe.</p>}
       {payment.state==="failed" && <p>No pudimos enviar la solicitud. Revisa que tu número esté asociado a CoDi o pide ayuda al comercio.</p>}
     </div>
-    {payment.state==="pending" && <p>Al tocar Pagar con CoDi, recibirás una notificación en el celular registrado. Abre la app de tu banco para autorizar el pago.</p>}
+    {payment.state==="pending" && <p>Al tocar Pagar con CoDi, recibirás una notificación en el celular registrado. Desde que se envía, tienes una hora para autorizar el pago en la app de tu banco.</p>}
     {!["waiting", "unconfigured", "cancelled", "test_limit"].includes(payment.state) && <>
       <label className="legal-consent">
         <input type="checkbox" checked={accepted} onChange={event => setAccepted(event.target.checked)} />

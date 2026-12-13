@@ -3,15 +3,10 @@ import { Submit } from "../submit";
 import { redirect } from "next/navigation";
 import { cancelCharge, createCharge, logout } from "../actions";
 import { db, env, merchant, merchantName, receiverReady, status, usesPeyTestAccount } from "../../lib/server";
-import { isToken, money, PEY_TEST_AMOUNT, PEY_TEST_LIMIT_MESSAGE } from "../../lib/payment";
+import { formatPaymentDate, isToken, money, PEY_TEST_AMOUNT, PEY_TEST_LIMIT_MESSAGE } from "../../lib/payment";
 import { Share, Refresh, ChargeDialog, PaymentHistory } from "./tools";
 
 export const dynamic = "force-dynamic";
-
-const shortDate = (iso: string) =>
-  new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(
-    new Date(iso)
-  );
 
 export default async function Panel({ searchParams }: { searchParams: Promise<{ nuevo?: string | string[]; error?: string | string[] }> }) {
   if (!process.env.SUPABASE_URL) redirect("/login");
@@ -185,7 +180,7 @@ export default async function Panel({ searchParams }: { searchParams: Promise<{ 
                       {nuevo === c.token && <span className="row-badge">Enlace creado</span>}
                       <strong>{c.concept}</strong>
                       <span className="row-phone">
-                        Celular •••• {c.phone.slice(-4)} · {shortDate(c.created_at)}
+                        Celular •••• {c.phone.slice(-4)} · {formatPaymentDate(c.created_at)}
                       </span>
                     </div>
                     <div className="row-value">

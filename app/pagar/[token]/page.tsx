@@ -88,7 +88,7 @@ export default async function Pay({ params }: Props) {
             </a>
           </p>
         )}
-        <Checkout token={token} initial={{ state, reference: c.reference, uncertain: snapshot.uncertain }} />
+        <Checkout token={token} initial={{ ...snapshot, state, reference: c.reference }} />
         <p className="checkout-trust">Transferencia directa cuenta a cuenta vía CoDi® · Conexión cifrada</p>
       </section>
     </main>

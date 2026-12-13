@@ -1,4 +1,5 @@
 "use client";
+import { formatPaymentDate } from "../../lib/payment";
 import { PaymentReceipt } from "../payment-receipt";
 import { useRouter } from "next/navigation";
 import { useEffect,useId,useRef,useState, type ReactNode } from "react";
@@ -95,6 +96,8 @@ export function ChargeDialog({ token, concept, amount, url, whatsapp, initialSta
   const [payment, setPayment] = useState(initialState);
   const [reference, setReference] = useState<string | null>(initialReference);
   const [uncertain, setUncertain] = useState(false);
+  const [expiresAt, setExpiresAt] = useState<string>();
+  const [awaitingConfirmation, setAwaitingConfirmation] = useState(false);
   const [opened, setOpened] = useState(autoOpen);
   const [offline, setOffline] = useState(false);
   const [confirmCancel, setConfirmCancel] = useState(false);
@@ -117,6 +120,8 @@ export function ChargeDialog({ token, concept, amount, url, whatsapp, initialSta
           setPayment(previous => previous === "paid" ? previous : result.state);
           setReference(result.reference ?? null);
           setUncertain(Boolean(result.uncertain));
+          setExpiresAt(result.expiresAt);
+          setAwaitingConfirmation(Boolean(result.awaitingConfirmation));
           setOffline(false);
         }
       } catch {
@@ -139,6 +144,12 @@ export function ChargeDialog({ token, concept, amount, url, whatsapp, initialSta
     <p className="dialog-concept">{concept}</p>
     <strong className="dialog-amount">{amount} <small>MXN</small></strong>
     <p className={`dialog-status ${payment}`} role="status">{paymentLabels[payment] || "Consultando estado"}</p>
+    {payment === "waiting" && expiresAt && !awaitingConfirmation && (
+      <p className="form-hint">Vence el <time dateTime={expiresAt}>{formatPaymentDate(expiresAt)}</time>.</p>
+    )}
+    {payment === "waiting" && awaitingConfirmation && (
+      <p className="form-hint">La hora límite pasó. Estamos comprobando si el banco confirmó el pago.</p>
+    )}
     {uncertain && payment === "waiting" && <p className="notice danger" role="status">Resultado incierto con Pey. Confirma el estado en Pey antes de liberar o crear otro cobro.</p>}
     {offline && <p className="form-hint" role="status">Sin conexión. Conservamos el último estado conocido.</p>}
     {!["cancelled", "expired", "paid"].includes(payment) && <>

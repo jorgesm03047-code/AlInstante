@@ -2,7 +2,7 @@ import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
-import { isToken, PEY_TEST_CENTS } from "./payment";
+import { CODI_CONFIRMATION_GRACE_MS, isToken, PEY_TEST_CENTS } from "./payment";
 
 export function env(key: string) {
   const value = process.env[key];
@@ -53,28 +53,37 @@ export async function charge(token: string, forPayment = false) {
 }
 
 export async function status(id: string, paidAt: string | null, cancelledAt: string | null = null) {
-  if (paidAt) return "paid";
-  const { data, error } = await db().from("attempts").select("state,expires_at").eq("charge_id", id);
-  if (error) throw error;
-  if (data.some((a) => a.state === "paid")) return "paid";
-  if (cancelledAt) return "cancelled";
-  if (data.some((a) => a.state === "sending")) return "waiting";
-  if (data.some((a) => a.state === "waiting" && Date.parse(a.expires_at) + 120_000 > Date.now()))
-    return "waiting";
-  if (data.some((a) => a.state === "expired" || a.state === "waiting")) return "expired";
-  return data.some((a) => a.state === "failed") ? "failed" : "pending";
+  return (await attemptSnapshot(id, paidAt, cancelledAt)).state;
 }
 
-export async function attemptSnapshot(id: string, paidAt: string | null, cancelledAt: string | null = null) {
+type AttemptSnapshot = {
+  state: string;
+  uncertain: boolean;
+  expiresAt?: string;
+  awaitingConfirmation?: boolean;
+};
+
+export async function attemptSnapshot(id: string, paidAt: string | null, cancelledAt: string | null = null): Promise<AttemptSnapshot> {
   if (paidAt) return { state: "paid", uncertain: false };
   const { data, error } = await db().from("attempts").select("state,expires_at").eq("charge_id", id);
   if (error) throw error;
   if (data.some((a) => a.state === "paid")) return { state: "paid", uncertain: false };
   if (cancelledAt) return { state: "cancelled", uncertain: false };
   if (data.some((a) => a.state === "sending")) return { state: "waiting", uncertain: true };
-  if (data.some((a) => a.state === "waiting" && Date.parse(a.expires_at) + 120_000 > Date.now()))
-    return { state: "waiting", uncertain: false };
-  if (data.some((a) => a.state === "expired" || a.state === "waiting")) return { state: "expired", uncertain: false };
+  const waiting = data.find((a) => a.state === "waiting");
+  if (waiting && typeof waiting.expires_at === "string") {
+    const expiresAt = Date.parse(waiting.expires_at);
+    const now = Date.now();
+    if (expiresAt + CODI_CONFIRMATION_GRACE_MS > now) {
+      return {
+        state: "waiting",
+        uncertain: false,
+        expiresAt: waiting.expires_at,
+        awaitingConfirmation: expiresAt <= now,
+      };
+    }
+  }
+  if (waiting || data.some((a) => a.state === "expired")) return { state: "expired", uncertain: false };
   return { state: data.some((a) => a.state === "failed") ? "failed" : "pending", uncertain: false };
 }
 

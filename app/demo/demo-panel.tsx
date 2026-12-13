@@ -13,7 +13,7 @@ import {
   type DemoCharge,
   type DemoState,
 } from "../../lib/demo";
-import { money } from "../../lib/payment";
+import { formatPaymentDate, money } from "../../lib/payment";
 import { PaymentReceipt } from "../payment-receipt";
 import { PaymentHistory, Share } from "../panel/tools";
 
@@ -206,11 +206,6 @@ function DemoChargeDialog({
     </>
   );
 }
-
-const shortDate = (iso: string) =>
-  new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(
-    new Date(iso)
-  );
 
 const quickPresets = [
   { label: "Cuenta Mesa 7 · $385", amount: "385.00", concept: "Cuenta Mesa 7", phone: "5512345678" },
@@ -452,7 +447,7 @@ export default function DemoPanel() {
                         {freshToken === c.token && <span className="row-badge">Enlace creado</span>}
                         <strong>{c.concept}</strong>
                         <span className="row-phone">
-                          Celular •••• {c.phone.slice(-4)} · {shortDate(c.createdAt)}
+                          Celular •••• {c.phone.slice(-4)} · {formatPaymentDate(c.createdAt)}
                         </span>
                       </div>
                       <div className="row-value">

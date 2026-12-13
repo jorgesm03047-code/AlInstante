@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export default async function Panel({ searchParams }: { searchParams: Promise<{ nuevo?: string | string[]; error?: string | string[] }> }) {
   if (!process.env.SUPABASE_URL) redirect("/login");
   const m = await merchant();
-  if (!m) redirect("/login?next=registro");
+  if (!m) redirect("/login");
   const params = await searchParams;
   const nuevo = isToken(params.nuevo) ? params.nuevo : undefined;
   const error = typeof params.error === "string" ? params.error : undefined;

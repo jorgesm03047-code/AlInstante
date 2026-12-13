@@ -1,7 +1,7 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { auth, db, env, merchant, usesPeyTestAccount } from "../lib/server";
+import { auth, db, merchant, usesPeyTestAccount } from "../lib/server";
 import { isToken, parseCents, PEY_TEST_CENTS } from "../lib/payment";
 
 const isEmail = (value: string) => value.length > 3 && value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -9,8 +9,7 @@ const isEmail = (value: string) => value.length > 3 && value.length <= 254 && /^
 export async function login(form: FormData) {
   const email = String(form.get("email") ?? "").trim().toLowerCase();
   const password = String(form.get("password") ?? "");
-  const onboarding = form.get("next") === "registro";
-  const failPath = onboarding ? "/login?error=1&next=registro" : "/login?error=1";
+  const failPath = "/login?error=1";
 
   if (!isEmail(email) || !password || password.length > 128) redirect(failPath);
 
@@ -23,46 +22,7 @@ export async function login(form: FormData) {
     signInError = true;
   }
   if (signInError) redirect(failPath);
-  redirect(onboarding || !(await merchant()) ? "/registro" : "/panel");
-}
-
-export async function register(form: FormData) {
-  if (form.get("terms") !== "on") redirect("/registro?estado=terminos");
-  const email = String(form.get("email") ?? "").trim().toLowerCase();
-  const password = String(form.get("password") ?? "");
-  const name = String(form.get("name") ?? "").trim();
-  if (!isEmail(email) || password.length < 8 || password.length > 72 || !name || name.length > 80) {
-    redirect("/registro?estado=error");
-  }
-
-  const callback = new URL("/auth/confirmar", env("APP_ORIGIN"));
-  const client = await auth();
-  const { data, error } = await client.auth.signUp({
-    email,
-    password,
-    options: {
-      emailRedirectTo: callback.href,
-      data: { merchant_name: name },
-    },
-  });
-  if (error) redirect("/registro?estado=error");
-  if (data.session) {
-    await client.auth.signOut({ scope: "local" });
-    redirect("/registro?estado=configuracion");
-  }
-  redirect("/registro?estado=correo");
-}
-
-export async function registerMerchant(form: FormData) {
-  const {
-    data: { user },
-  } = await (await auth()).auth.getUser();
-  if (!user) redirect("/login?next=registro");
-  const name = String(form.get("name") ?? "").trim();
-  if (!name || name.length > 80) redirect("/registro?estado=error");
-
-  const { error } = await db().rpc("register_merchant", { p_user_id: user.id, p_name: name });
-  redirect(error ? "/registro?estado=error" : "/panel");
+  redirect((await merchant()) ? "/panel" : "/registro");
 }
 
 export async function logout() {

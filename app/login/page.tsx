@@ -5,9 +5,8 @@ import { PasswordField } from "../ui/password-field";
 
 export const metadata = { title: "Iniciar sesión" };
 
-export default async function Login({ searchParams }: { searchParams: Promise<{ error?: string; next?: string }> }) {
-  const { error, next } = await searchParams;
-  const onboarding = next === "registro";
+export default async function Login({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+  const { error } = await searchParams;
 
   return (
     <main className="center auth">
@@ -19,9 +18,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
           <div className="auth-eyebrow">Acceso para comercios</div>
           <h1>Inicia sesión</h1>
           <p className="auth-lead">
-            {onboarding
-              ? "Entra para terminar el registro de tu comercio."
-              : "Entra al panel para crear cobros, organizarlos y confirmar pagos CoDi."}
+            Entra al panel para crear cobros, organizarlos y confirmar pagos CoDi.
           </p>
           {error && (
             <p className="notice danger" role="alert">
@@ -30,7 +27,6 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
           )}
           {process.env.SUPABASE_URL ? (
             <form action={login} className="auth-form">
-              {onboarding && <input type="hidden" name="next" value="registro" />}
               <label>
                 Correo electrónico
                 <input

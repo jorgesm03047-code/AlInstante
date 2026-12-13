@@ -23,7 +23,7 @@ ALInstante usa la API de Pey para generar la notificación CoDi y procesa su web
 
 ## Componentes de terceros
 
-Next.js, React, TypeScript, Tailwind CSS, Supabase, OpenNext, Cloudflare Workers y Standard Webhooks. La integración usa la API de Pey y CoDi. El repositorio incluye una adaptación de Animated Content de React Bits y las fuentes usadas por el proyecto, con avisos en [licenses/](licenses/). Se muestran marcas de terceros para identificar las tecnologías integradas.
+Next.js, React, TypeScript, Tailwind CSS, Supabase, OpenNext, Cloudflare Workers y Standard Webhooks. La integración usa la API de Pey y CoDi. El repositorio incluye una adaptación de Animated Content de React Bits y las fuentes usadas por el proyecto, con avisos en [licenses/](licenses/). Se muestran marcas de terceros para identificar las tecnologías integradas. Los logotipos bancarios de Ayuda proceden del directorio de CoDi de Banco de México. Consulta el [aviso de procedencia](licenses/logotipos-bancarios.md).
 
 Antes de enviar, el equipo debe confirmar si reutilizó materiales propios anteriores al periodo de construcción y declararlos si aplica.
 

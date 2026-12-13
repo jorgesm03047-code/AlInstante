@@ -13,6 +13,10 @@
   <a href="https://alinstante.jorgesm03047.workers.dev/demo">
     <img src="https://img.shields.io/badge/Probar_Demo-Sin_registro-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Probar Demo sin registro" />
   </a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/jorgesm03047-code/AlInstante/blob/main/media/ALInstante-Demo-Final.mp4">
+    <img src="https://img.shields.io/badge/Video_Demo-Pago_real_<1_min-102a4a?style=for-the-badge&logo=youtube&logoColor=white" alt="Video Demo pago real en menos de 1 minuto" />
+  </a>
 </p>
 
 </div>
@@ -20,6 +24,20 @@
 <p align="justify">
   <strong>AlInstante</strong> permite a restaurantes, tiendas y negocios locales en México enviar cobros por WhatsApp con tarjeta visual automática, cobrar con <strong>CoDi®</strong> y recibir confirmación firmada en tiempo real — sin capturas de pantalla ni registros para el cliente.
 </p>
+
+---
+
+## Video de demostración (pago real en menos de 1 minuto)
+
+<p align="justify">
+  Mira el recorrido real completo en producción — desde crear el cobro y compartir la tarjeta en WhatsApp hasta autorizar la transferencia CoDi® en el banco y recibir el comprobante confirmado con clave de rastreo en <strong>56 segundos</strong>:
+</p>
+
+<div align="center">
+  <a href="https://github.com/jorgesm03047-code/AlInstante/blob/main/media/ALInstante-Demo-Final.mp4">
+    <img src="https://img.shields.io/badge/Ver_Video_Demo_Final_(0:56_·_1080p)-media/ALInstante--Demo--Final.mp4-1954cd?style=for-the-badge" alt="Ver Video Demo Final" />
+  </a>
+</div>
 
 ---
 

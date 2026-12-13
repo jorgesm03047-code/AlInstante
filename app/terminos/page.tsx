@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { PEY_TEST_LIMIT_MESSAGE } from "../../lib/payment";
 import { SiteFooter } from "../site-footer";
 
 export const metadata = {
   title: "Términos y Condiciones",
   description:
-    "Términos y Condiciones integrales de ALInstante, prototipo demostrativo para Hackatón México, alineados con la normativa mexicana aplicable.",
+    "Condiciones de acceso al panel del jurado y de uso de los enlaces de prueba CoDi® de ALInstante.",
 };
 
 export default function TerminosPage() {
@@ -16,20 +17,16 @@ export default function TerminosPage() {
         </Link>
 
         <header className="legal-header">
-          <span className="auth-eyebrow">Prototipo Hackatón México · Normativa MX · Versión 1.0</span>
+          <span className="auth-eyebrow">Hackatón México · Versión 1.1</span>
           <h1>Términos y Condiciones de Uso</h1>
-          <p className="legal-meta">Última actualización: 9 de diciembre de 2026 · Estados Unidos Mexicanos</p>
+          <p className="legal-meta">Última actualización: 13 de diciembre de 2026 · Estados Unidos Mexicanos</p>
         </header>
 
         <article className="sheet legal-body">
           <div className="notice">
-            <strong>Aviso importante sobre la naturaleza de esta plataforma:</strong> <strong>ALInstante</strong> es un{" "}
-            <strong>prototipo funcional y proyecto demostrativo desarrollado para Hackatón México</strong>. Estos
-            Términos y Condiciones rigen de forma integral el uso de <strong>ambas instancias</strong> de la aplicación:
-            (i) el <strong>Modo Demostración</strong>, cuando esté publicado, con datos simulados locales sin movimientos
-            reales, y (ii) la <strong>instancia técnica de pruebas</strong> (<code>/panel</code> y{" "}
-            <code>/pagar/[token]</code>), diseñada para validar flujos de cobro CoDi® mediante Pey. La plataforma no
-            constituye todavía una operación comercial masiva ni una entidad financiera regulada.
+            <strong>ALInstante es un prototipo funcional de Hackatón México.</strong> El registro público de comercios
+            estará disponible próximamente. Durante la evaluación, el jurado puede iniciar sesión con las credenciales
+            que recibió y generar enlaces de prueba. Si el pagador autoriza la solicitud en su banco, el pago es real.
           </div>
 
           <section>
@@ -41,12 +38,12 @@ export default function TerminosPage() {
                 CoDi®.
               </li>
               <li>
-                <strong>Comercio:</strong> la persona física mayor de edad o usuario evaluador que se registra en{" "}
-                <code>/registro</code> o utiliza <code>/demo</code> para generar enlaces de cobro.
+                <strong>Comercio o jurado:</strong> persona con una cuenta habilitada para generar y consultar
+                enlaces de cobro desde el panel.
               </li>
               <li>
-                <strong>Cliente Pagador:</strong> la persona que recibe un enlace de cobro y solicita o autoriza una
-                transferencia CoDi® desde su propia aplicación bancaria, o simula el pago en <code>/demo</code>.
+                <strong>Cliente pagador:</strong> persona que recibe un enlace de cobro. Puede abrirlo sin crear una
+                cuenta en ALInstante y, si decide pagar, autoriza el importe en su aplicación bancaria.
               </li>
               <li>
                 <strong>Solicitud CoDi®:</strong> el mensaje de cobro digital enviado a través de la plataforma de Pey
@@ -67,12 +64,9 @@ export default function TerminosPage() {
               legal para contratar conforme a la legislación de los Estados Unidos Mexicanos.
             </p>
             <p>
-              Al marcar la casilla de aceptación (siempre desmarcada por defecto) en el registro o antes de solicitar un
-              pago CoDi®, el usuario manifiesta su <strong>consentimiento expreso, libre e inequívoco</strong> respecto
-              de estos Términos y del <Link href="/privacidad">Aviso de Privacidad Integral</Link>, en términos de los
-              artículos 80, 89, 89 Bis y 93 del <strong>Código de Comercio</strong> y del artículo 76 Bis de la{" "}
-              <strong>Ley Federal de Protección al Consumidor (LFPC)</strong>. Si no estás de acuerdo con alguna
-              disposición, debes abstenerte de utilizar la Plataforma.
+              El jurado puede consultar estos Términos y el <Link href="/privacidad">Aviso de Privacidad</Link>{" "}
+              desde el inicio de sesión. Antes de solicitar un pago, la página del cobro muestra una casilla para
+              aceptar los Términos y el Aviso de Privacidad. Esta casilla es independiente de la autorización bancaria.
             </p>
           </section>
 
@@ -102,7 +96,7 @@ export default function TerminosPage() {
               </li>
               <li>
                 El Comercio reconoce que para procesar cobros reales es indispensable vincular una cuenta bancaria
-                receptora previamente validada y con estado <code>ACTIVE</code> ante Banxico y Pey.
+                receptora activa y vinculada en Pey.
               </li>
             </ul>
           </section>
@@ -160,8 +154,7 @@ export default function TerminosPage() {
                 intento.
               </li>
               <li>
-                <strong>Irreversibilidad de pagos CoDi®/SPEI®:</strong> una vez autorizado un pago real en la aplicación
-                bancaria del Cliente Pagador, la transferencia es definitiva e irreversible por parte de ALInstante.
+                <strong>Irreversibilidad de pagos CoDi®/SPEI®:</strong> una vez ejecutada la transferencia, ALInstante carece de acceso a los fondos para revertirla o devolverla.
                 Cualquier solicitud de devolución o aclaración deberá tramitarse directamente con el Comercio emisor o,
                 en su caso, con la institución bancaria correspondiente.
               </li>
@@ -169,40 +162,30 @@ export default function TerminosPage() {
           </section>
 
           <section>
-            <h2>6. Conservación de Mensajes de Datos y Valor Probatorio (NOM-151-SCFI-2016)</h2>
+            <h2>6. Confirmación y comprobantes</h2>
             <p>
-              Las aceptaciones electrónicas, la creación de cobros, las referencias bancarias y los eventos de
-              confirmación recibidos mediante webhooks firmados criptográficamente (<em>Standard Webhooks</em>) se
-              registran como <strong>mensajes de datos</strong> conforme al Título Segundo del Libro Segundo del Código
-              de Comercio.
-            </p>
-            <p>
-              La arquitectura preserva la integridad e idempotencia de cada evento de pago. En caso de evolucionar a
-              operación comercial formal, los registros contractuales y transaccionales podrán respaldarse adicionalmente
-              con constancias de conservación y sellos digitales de tiempo emitidos por un Prestador de Servicios de
-              Certificación (PSC) autorizado conforme a la <strong>NOM-151-SCFI-2016</strong>.
+              El panel y el enlace de pago muestran el estado que la plataforma puede confirmar con Pey. El ticket de
+              ALInstante resume la operación. Para una aclaración bancaria, conserva el comprobante de tu banco y, cuando
+              esté disponible, consulta el{" "}
+              <a href="https://www.banxico.org.mx/cep/">Comprobante Electrónico de Pago de Banco de México</a>.
             </p>
           </section>
 
           <section>
-            <h2>7. Condiciones Específicas del Modo Demostración (/demo)</h2>
-            <p>
-              Estas condiciones aplican al Modo Demostración cuando esté disponible. En ese modo, el recorrido se puede
-              explorar sin registrarse:
-            </p>
+            <h2>7. Cobros de prueba del jurado</h2>
             <ul>
               <li>
-                Todos los cobros, referencias (<code>DEMO-CODI-XXXXXX</code>) y comprobantes son{" "}
-                <strong>100% simulados</strong> y se almacenan exclusivamente en el navegador del usuario (
-                <code>localStorage</code>).
+                <strong>{PEY_TEST_LIMIT_MESSAGE}</strong> El panel del jurado utiliza la cuenta de prueba habilitada
+                en Pey. Antes de autorizar, revisa que el importe y el beneficiario coincidan con los datos de la prueba.
               </li>
               <li>
-                Ninguna acción realizada en <code>/demo</code> contacta a Pey, Banxico, instituciones bancarias ni a la
-                base de datos de producción.
+                El centavo se transfiere a la cuenta de prueba de Pey. La prueba no contempla devoluciones porque
+                realiza una transferencia real y ALInstante no recibe ni administra ese dinero.
               </li>
               <li>
-                Los datos simulados pueden borrarse en cualquier momento mediante el botón <em>Reiniciar demo</em> o al
-                limpiar el almacenamiento del navegador.
+                Para enviar una solicitud, usa el celular asociado a CoDi de una persona que haya aceptado participar
+                en la prueba. Si necesitas activar el servicio, consulta{" "}
+                <Link href="/ayuda#activar-codi">la guía de tu banco en Ayuda</Link>.
               </li>
             </ul>
           </section>
@@ -210,7 +193,7 @@ export default function TerminosPage() {
           <section>
             <h2>8. Seguridad Técnica, Disponibilidad y Limitación de Responsabilidad</h2>
             <p>
-              En cumplimiento del artículo 76 Bis fracción II de la LFPC, ALInstante implementa controles técnicos de
+              ALInstante implementa controles técnicos de
               seguridad que incluyen cifrado TLS/HTTPS con HSTS, política estricta de seguridad de contenidos (CSP),
               protección contra incrustación no autorizada (<code>X-Frame-Options: DENY</code>), encabezados{" "}
               <code>no-store</code> en rutas sensibles, aislamiento de registros por comercio mediante Row Level Security
@@ -236,9 +219,9 @@ export default function TerminosPage() {
             </p>
             <p>
               <strong>CoDi®</strong>, <strong>SPEI®</strong>, <strong>Banco de México</strong>, <strong>Pey</strong> y{" "}
-              <strong>WhatsApp</strong> son marcas registradas de sus respectivos titulares y su mención responde
-              exclusivamente a fines descriptivos de compatibilidad tecnológica, sin implicar patrocinio ni afiliación
-              institucional.
+              <strong>WhatsApp</strong>, así como los nombres y logotipos de los bancos que aparecen en Ayuda,
+              corresponden a sus respectivos titulares. Se muestran para identificar los servicios y orientar al usuario
+              hacia las guías de cada institución.
             </p>
           </section>
 
@@ -253,8 +236,7 @@ export default function TerminosPage() {
               </li>
               <li>
                 <strong>Modificaciones:</strong> estos Términos pueden actualizarse en cualquier momento publicando la
-                nueva versión con su fecha de entrada en vigor en esta misma ruta. El uso posterior implica su
-                aceptación.
+                nueva versión y su fecha en esta página.
               </li>
               <li>
                 <strong>Separabilidad (nulidad parcial):</strong> si alguna cláusula resultara inválida o inaplicable
@@ -262,8 +244,8 @@ export default function TerminosPage() {
               </li>
               <li>
                 <strong>Ley aplicable y jurisdicción:</strong> estos Términos se rigen por las leyes federales vigentes
-                en los Estados Unidos Mexicanos, sometiéndose las partes a los tribunales competentes en territorio
-                mexicano y renunciando a cualquier otro fuero que pudiera corresponderles.
+                en los Estados Unidos Mexicanos. El usuario conserva los derechos y vías de reclamación que le reconoce la
+                legislación aplicable.
               </li>
             </ul>
           </section>
@@ -272,8 +254,8 @@ export default function TerminosPage() {
             <Link className="button" href="/privacidad">
               Ver Aviso de Privacidad
             </Link>
-            <Link className="button secondary" href="/registro">
-              Ir al registro
+            <Link className="button secondary" href="/login">
+              Iniciar sesión
             </Link>
           </div>
         </article>

@@ -14,8 +14,8 @@
     <img src="https://img.shields.io/badge/Probar_Demo-Sin_registro-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Probar Demo sin registro" />
   </a>
   &nbsp;&nbsp;
-  <a href="https://github.com/jorgesm03047-code/AlInstante/blob/main/media/ALInstante-Demo-Final.mp4">
-    <img src="https://img.shields.io/badge/Video_Demo-Pago_real_<1_min-102a4a?style=for-the-badge&logo=youtube&logoColor=white" alt="Video Demo pago real en menos de 1 minuto" />
+  <a href="https://youtu.be/pO5HbnPhfTM">
+    <img src="https://img.shields.io/badge/Video_Demo-Pago_real_<1_min-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Video Demo en YouTube: pago real en menos de 1 minuto" />
   </a>
 </p>
 
@@ -34,9 +34,11 @@
 </p>
 
 <div align="center">
-  <a href="https://github.com/jorgesm03047-code/AlInstante/blob/main/media/ALInstante-Demo-Final.mp4">
-    <img src="https://img.shields.io/badge/Ver_Video_Demo_Final_(0:56_·_1080p)-media/ALInstante--Demo--Final.mp4-1954cd?style=for-the-badge" alt="Ver Video Demo Final" />
+  <a href="https://youtu.be/pO5HbnPhfTM">
+    <img src=".github/assets/video-thumbnail.png" alt="Ver demo real de ALInstante en YouTube (0:56 · 1080p)" width="85%" />
   </a>
+  <br/>
+  <sub>Haz clic en la imagen para ver la demostración en <a href="https://youtu.be/pO5HbnPhfTM">YouTube (0:56 · 1080p)</a> · Copia directa en <a href="media/ALInstante-Demo-Final.mp4"><code>media/ALInstante-Demo-Final.mp4</code></a></sub>
 </div>
 
 ---

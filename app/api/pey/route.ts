@@ -1,6 +1,7 @@
 import { Webhook } from "standardwebhooks";
 import { db } from "../../../lib/server";
 import { isToken } from "../../../lib/payment";
+import { confirmHostedEvent } from "../../../lib/pey-hosted";
 
 const maxWebhookBytes = 64 * 1024;
 
@@ -42,14 +43,21 @@ export async function POST(req: Request) {
   let event;
   try {
     event = new Webhook(secret).verify(raw, Object.fromEntries(req.headers)) as {
-      type: string; amount: number; transactionId: string; bankAccountId: string; datePaid: number;
+      type: string; status?: unknown; paymentLinkId?: unknown; amount: number; transactionId: string; bankAccountId: string; datePaid: number;
       numRef?: string; metadata?: {externalMetadata?: {attemptId?: string}; trackingKey?: string};
     };
   } catch {
     return new Response(null, {status:401});
   }
-  if (event?.type !== "codi.pn.payment_received") return new Response(null, {status:204});
   const eventId = req.headers.get("webhook-id");
+  if (event?.type === "payment_link.status_updated" && eventId) {
+    try {
+      return new Response(null, { status: await confirmHostedEvent(event, eventId) });
+    } catch {
+      return new Response(null, { status: 503 });
+    }
+  }
+  if (event?.type !== "codi.pn.payment_received") return new Response(null, {status:204});
   const attempt = event.metadata?.externalMetadata?.attemptId;
   const cents = typeof event.amount === "number" && Number.isFinite(event.amount)
     ? Math.round(event.amount * 100)

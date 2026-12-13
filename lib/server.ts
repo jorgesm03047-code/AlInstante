@@ -61,16 +61,18 @@ type AttemptSnapshot = {
   uncertain: boolean;
   expiresAt?: string;
   awaitingConfirmation?: boolean;
+  hostedLinkId?: string;
 };
 
 export async function attemptSnapshot(id: string, paidAt: string | null, cancelledAt: string | null = null): Promise<AttemptSnapshot> {
   if (paidAt) return { state: "paid", uncertain: false };
-  const { data, error } = await db().from("attempts").select("state,expires_at").eq("charge_id", id);
+  const { data, error } = await db().from("attempts").select("state,expires_at,hosted,hosted_link_id").eq("charge_id", id);
   if (error) throw error;
   if (data.some((a) => a.state === "paid")) return { state: "paid", uncertain: false };
   if (cancelledAt) return { state: "cancelled", uncertain: false };
   if (data.some((a) => a.state === "sending")) return { state: "waiting", uncertain: true };
   const waiting = data.find((a) => a.state === "waiting");
+  if (waiting?.hosted) return { state: "waiting", uncertain: false, hostedLinkId: waiting.hosted_link_id ?? undefined };
   if (waiting && typeof waiting.expires_at === "string") {
     const expiresAt = Date.parse(waiting.expires_at);
     const now = Date.now();
@@ -114,4 +116,11 @@ export function checkoutState(state: string, receiver: unknown, cents: number) {
   if (["pending", "expired", "failed"].includes(state) &&
       usesPeyTestAccount(receiver) && cents !== PEY_TEST_CENTS) return "test_limit";
   return state;
+}
+
+
+export function hostedCheckoutEnabled(value: unknown) {
+  const row = Array.isArray(value) ? value[0] : value;
+  const configuredAccount = process.env.PEY_HOSTED_ACCOUNT_ID;
+  return Boolean(configuredAccount && row?.pey_account_id === configuredAccount);
 }

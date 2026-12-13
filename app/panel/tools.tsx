@@ -97,6 +97,7 @@ export function ChargeDialog({ token, concept, amount, url, whatsapp, initialSta
   const [reference, setReference] = useState<string | null>(initialReference);
   const [uncertain, setUncertain] = useState(false);
   const [expiresAt, setExpiresAt] = useState<string>();
+  const [hostedCheckout, setHostedCheckout] = useState(false);
   const [awaitingConfirmation, setAwaitingConfirmation] = useState(false);
   const [opened, setOpened] = useState(autoOpen);
   const [offline, setOffline] = useState(false);
@@ -121,6 +122,7 @@ export function ChargeDialog({ token, concept, amount, url, whatsapp, initialSta
           setReference(result.reference ?? null);
           setUncertain(Boolean(result.uncertain));
           setExpiresAt(result.expiresAt);
+          setHostedCheckout(Boolean(result.hostedCheckout));
           setAwaitingConfirmation(Boolean(result.awaitingConfirmation));
           setOffline(false);
         }
@@ -144,6 +146,7 @@ export function ChargeDialog({ token, concept, amount, url, whatsapp, initialSta
     <p className="dialog-concept">{concept}</p>
     <strong className="dialog-amount">{amount} <small>MXN</small></strong>
     <p className={`dialog-status ${payment}`} role="status">{paymentLabels[payment] || "Consultando estado"}</p>
+    {payment === "waiting" && hostedCheckout && <p className="form-hint">Checkout CoDi de Pey abierto. El panel se actualiza al recibir la confirmación.</p>}
     {payment === "waiting" && expiresAt && !awaitingConfirmation && (
       <p className="form-hint">
         Vence el <time dateTime={expiresAt}>{formatPaymentDate(expiresAt)}</time>.

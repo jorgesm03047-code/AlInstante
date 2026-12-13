@@ -11,7 +11,7 @@ async function setupDb() {
   await sql.exec(
     "create schema auth; create table auth.users(id uuid primary key); create role anon; create role authenticated; create role service_role;"
   );
-  for (const file of ["001_init.sql", "002_register_merchant.sql", "003_cancel_charge.sql"]) {
+  for (const file of ["001_init.sql", "002_register_merchant.sql", "003_cancel_charge.sql", "004_restrict_payment_data.sql", "005_hosted_payment.sql"]) {
     await sql.exec(await readFile(new URL(`../supabase/migrations/${file}`, import.meta.url), "utf8"));
   }
   return sql;
@@ -239,4 +239,52 @@ test("cabeceras de seguridad HTTP y no-store en rutas sensibles", async () => {
   const panelRule = rules.find((r) => r.source === "/panel");
   assert.equal(panelRule?.headers?.[0]?.key, "Cache-Control");
   assert.match(panelRule?.headers?.[0]?.value ?? "", /no-store/);
+});
+
+test("el QR y la notificación comparten el bloqueo y el QR se confirma una sola vez", async () => {
+  const sql = await setupDb();
+  try {
+    const { rows: [charge] } = await sql.query(`
+      with m as (insert into merchants(name, pey_account_id) values ('Tienda', 'receiver') returning id)
+      insert into charges(merchant_id, cents, phone, concept)
+      select id, 1, '0000000000', 'Prueba' from m returning token, merchant_id
+    `);
+    const push = async () =>
+      (await sql.query("select (claim_payment($1)).id as id", [charge.token])).rows[0].id;
+    const qr = async (checked = null, account = "receiver") =>
+      (await sql.query("select (claim_hosted_payment($1,$2,$3)).id as id", [charge.token, checked, account])).rows[0].id;
+
+    const pushId = await push();
+    assert.equal(await qr(), null);
+    await sql.query("update attempts set state='waiting', expires_at=now()+interval '1 hour' where id=$1", [pushId]);
+    assert.equal(await qr(pushId), null);
+
+    await sql.query("update attempts set expires_at=now()-interval '3 minutes' where id=$1", [pushId]);
+    assert.equal(await qr(), null);
+    await assert.rejects(qr(pushId, "unexpected"), /receiving account changed/);
+    const claims = await Promise.all([qr(pushId), qr(pushId), push()]);
+    const id = claims.find(Boolean);
+    assert.ok(id);
+    assert.equal(claims.filter(Boolean).length, 1);
+
+    await sql.query("update attempts set state='waiting', hosted_link_id='hosted-link' where id=$1", [id]);
+    const claimAfterQr = await sql.query("select (claim_payment($1,$2)).id as id", [charge.token, id]);
+    assert.equal(claimAfterQr.rows[0].id, null);
+    const cancel = await sql.query("select cancel_charge($1,$2) as result", [charge.merchant_id, charge.token]);
+    assert.equal(cancel.rows[0].result, "in_progress");
+    const confirm = async (event, link, amount) =>
+      (await sql.query("select confirm_hosted_payment($1,$2,$3,'txn',$4,'ref',now()) as ok", [
+        event, id, link, amount,
+      ])).rows[0].ok;
+    assert.equal(await confirm("wrong-link", "other", 1), false);
+    assert.equal(await confirm("wrong-amount", "hosted-link", 2), false);
+    assert.equal(await confirm("event", "hosted-link", 1), true);
+    assert.equal(await confirm("event", "hosted-link", 1), true);
+    assert.equal(await push(), null);
+    assert.equal(await qr(), null);
+    assert.equal((await sql.query("select count(*)::int as count from payment_events")).rows[0].count, 1);
+    assert.ok((await sql.query("select paid_at from charges where token=$1", [charge.token])).rows[0].paid_at);
+  } finally {
+    await sql.close();
+  }
 });

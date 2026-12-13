@@ -3,11 +3,24 @@ import Link from "next/link";
 import { formatPaymentDate, PEY_TEST_LIMIT_MESSAGE } from "../../../lib/payment";
 import { PaymentReceipt } from "../../payment-receipt";
 import {useEffect,useState} from "react";
-type State = {state:string;reference?:string|null;uncertain?:boolean;expiresAt?:string;awaitingConfirmation?:boolean};
-export default function Checkout({token,initial}:{token:string;initial:State}) {
+type State = {
+  state: string;
+  reference?: string | null;
+  uncertain?: boolean;
+  expiresAt?: string;
+  awaitingConfirmation?: boolean;
+  hostedCheckout?: boolean;
+};
+
+export default function Checkout({ token, initial, canUseQr }: {
+  token: string;
+  initial: State;
+  canUseQr: boolean;
+}) {
   const [payment,setPayment]=useState(initial);
-  const [busy,setBusy]=useState(false);
+  const [busy, setBusy] = useState<"push" | "qr" | null>(null);
   const [error,setError]=useState(false);
+  const [qrError, setQrError] = useState(false);
   const [accepted,setAccepted]=useState(false);
   const [checking, setChecking] = useState(false);
   const [checkMessage, setCheckMessage] = useState("");
@@ -41,21 +54,23 @@ export default function Checkout({token,initial}:{token:string;initial:State}) {
       document.removeEventListener("visibilitychange", refresh);
     };
   },[url,payment.state,busy]);
-  async function pay(){
-    if(busy || !accepted) return;
-    setBusy(true); setError(false);
+  async function pay(method: "push" | "qr") {
+    if (busy || !accepted) return;
+    setBusy(method);
+    setError(false);
+    setQrError(false);
     try {
-      const r=await fetch(url,{method:"POST"});
-      const data = await r.json().catch(() => null);
-      if(!r.ok) {
-        if (data?.state) setPayment(data);
-        if (data?.state === "test_limit") return;
-        throw new Error();
-      }
-      setPayment(data);
+      const requestUrl = method === "qr" ? `${url}?method=qr` : url;
+      const response = await fetch(requestUrl, { method: "POST" });
+      const data = await response.json().catch(() => null);
+      if (data?.state) setPayment(data);
+      if (!response.ok && data?.state !== "test_limit") throw new Error("No se pudo iniciar el pago");
+    } catch {
+      if (method === "qr") setQrError(true);
+      else setError(true);
+    } finally {
+      setBusy(null);
     }
-    catch{setError(true);}
-    finally{setBusy(false);}
   }
   async function checkStatus() {
     if (checking || busy) return;
@@ -76,9 +91,11 @@ export default function Checkout({token,initial}:{token:string;initial:State}) {
     }
   }
   if(payment.state==="paid") return <PaymentReceipt reference={payment.reference} />;
+  const canStart = !["waiting", "unconfigured", "cancelled", "test_limit"].includes(payment.state);
+  const checkoutPath = `/pagar/${token}/continuar`;
   return <>
     <div role="status" className={payment.state === "pending" ? "" : "notice"}>
-      {payment.state==="waiting" && !payment.uncertain && (
+      {payment.state==="waiting" && !payment.uncertain && !payment.hostedCheckout && (
         payment.awaitingConfirmation
           ? <p>La hora límite pasó. Estamos comprobando si el banco confirmó el pago.</p>
           : <p>La solicitud se envió. El pago se confirma cuando tu banco lo autoriza. {payment.expiresAt && <>Vence el <time dateTime={payment.expiresAt}>{formatPaymentDate(payment.expiresAt)}</time>.</>}</p>
@@ -92,7 +109,15 @@ export default function Checkout({token,initial}:{token:string;initial:State}) {
       {payment.state==="failed" && <p>No pudimos enviar la solicitud. Revisa que tu número esté asociado a CoDi o pide ayuda al comercio.</p>}
     </div>
     {payment.state==="pending" && <p>Al tocar Pagar con CoDi, recibirás una notificación en el celular registrado. Desde que se envía, tienes una hora para autorizar el pago en la app de tu banco.</p>}
-    {!["waiting", "unconfigured", "cancelled", "test_limit"].includes(payment.state) && <>
+    {payment.hostedCheckout && (
+      <section aria-label="Pago con CoDi en Pey" className="notice checkout-qr">
+        <p><strong>Continúa tu pago con CoDi.</strong> Escanea este QR desde otro dispositivo o abre Pey en este celular.</p>
+        <img src={`${url}/qr`} width={240} height={240} alt="Código QR que abre el pago CoDi en Pey" />
+        <p><a href={checkoutPath} className="button">Abrir pago en Pey</a></p>
+        <p>Cuando Pey confirme el pago, el ticket aparecerá aquí.</p>
+      </section>
+    )}
+    {canStart && <>
       <label className="legal-consent">
         <input type="checkbox" checked={accepted} onChange={event => setAccepted(event.target.checked)} />
         <span>
@@ -100,10 +125,11 @@ export default function Checkout({token,initial}:{token:string;initial:State}) {
           <Link href="/privacidad" target="_blank" rel="noreferrer">Aviso de Privacidad</Link> para continuar con este pago CoDi.
         </span>
       </label>
-      <button className="button" onClick={pay} disabled={busy || !accepted}>{busy ? "Enviando solicitud…" : "Pagar con CoDi"}</button>
+      <button className="button" onClick={() => pay("push")} disabled={Boolean(busy) || !accepted}>{busy === "push" ? "Enviando solicitud…" : "Pagar con CoDi"}</button>
     </>}
+    {qrError && <p className="notice" role="status">El QR de pago no está disponible en este momento. Revisa el estado antes de intentar otro pago.</p>}
     {error && <p className="notice danger" role="alert">No pudimos confirmar el envío. Revisa tu app bancaria antes de intentarlo de nuevo.</p>}
-    {["waiting", "pending", "failed", "expired"].includes(payment.state) && (
+    {!payment.hostedCheckout && ["waiting", "pending", "failed", "expired"].includes(payment.state) && (
       <details>
         <summary>No encuentro la solicitud o la rechacé</summary>
         <ol>
@@ -112,8 +138,13 @@ export default function Checkout({token,initial}:{token:string;initial:State}) {
           {payment.state === "waiting" && <li>Si rechazaste la solicitud y aún aparece pendiente, espera a que venza para volver a intentar. Si tu banco ya la muestra pagada, consulta el estado aquí antes de intentar otro pago.</li>}
         </ol>
         {payment.state !== "pending" && (
-          <button className="copy-link" type="button" onClick={checkStatus} disabled={checking || busy}>
+          <button className="copy-link" type="button" onClick={checkStatus} disabled={checking || Boolean(busy)}>
             {checking ? "Consultando…" : "Consultar estado"}
+          </button>
+        )}
+        {canUseQr && canStart && (
+          <button className="button secondary" onClick={() => pay("qr")} type="button" disabled={Boolean(busy) || !accepted}>
+            {busy === "qr" ? "Preparando QR…" : "Pagar con QR"}
           </button>
         )}
         <p className="form-hint" role="status">{checkMessage}</p>

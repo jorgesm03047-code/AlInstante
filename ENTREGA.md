@@ -37,3 +37,18 @@ Antes de enviar, el equipo debe confirmar si reutilizó materiales propios anter
 La grabación final requiere una cuenta receptora activa y una confirmación comprobada de Pey. El recorrido simulado es material de apoyo. Subir el video final como público o accesible por enlace y verificar que abre sin iniciar sesión.
 
 [Reglas oficiales de entrega](https://hackatonmexico.com/reglas#10-entrega)
+
+## Respaldo con QR hacia Pey
+
+El QR del respaldo abre el checkout alojado de Pey. Un QR CoDi directo de Pey
+puede aceptar más de un pago mientras esté vigente. El respaldo de ALInstante
+reserva el mismo cobro para una sola vía, verifica la configuración de pago
+único y CoDi, y marca **Pagado** tras un evento firmado confirmado con la API.
+
+Para activarlo se requiere aplicar `005_hosted_payment.sql` y confirmar con Pey
+que la llave del Worker tiene el checkout habilitado exclusivamente para CoDi,
+que liquida a la cuenta receptora prevista y que lo cierra después del primer pago.
+Después se configura el ID de esa cuenta en `PEY_HOSTED_ACCOUNT_ID`. La API de
+creación del checkout no permite elegir la cuenta de destino ni fijar su vigencia.
+Una vez compartido, ALInstante conserva la reserva mientras Pey no confirme el
+pago. [API de enlaces de Pey](https://docs.pey.mx/docs/api/create-payment-link/)

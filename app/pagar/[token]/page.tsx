@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { attemptSnapshot, charge, checkoutState, env, merchantName, usesPeyTestAccount } from "../../../lib/server";
+import { attemptSnapshot, charge, checkoutState, env, hostedCheckoutEnabled, merchantName, usesPeyTestAccount } from "../../../lib/server";
 import { isToken, money, PEY_TEST_LIMIT_MESSAGE } from "../../../lib/payment";
 import Checkout from "./checkout";
 
@@ -88,7 +88,18 @@ export default async function Pay({ params }: Props) {
             </a>
           </p>
         )}
-        <Checkout token={token} initial={{ ...snapshot, state, reference: c.reference }} />
+        <Checkout
+          token={token}
+          canUseQr={hostedCheckoutEnabled(c.merchants)}
+          initial={{
+            state,
+            reference: c.reference,
+            uncertain: snapshot.uncertain,
+            expiresAt: snapshot.expiresAt,
+            awaitingConfirmation: snapshot.awaitingConfirmation,
+            hostedCheckout: Boolean(snapshot.hostedLinkId),
+          }}
+        />
         <p className="checkout-trust">Transferencia directa cuenta a cuenta vía CoDi® · Conexión cifrada</p>
       </section>
     </main>

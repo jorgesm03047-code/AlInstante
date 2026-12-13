@@ -2154,3 +2154,20 @@ summary { cursor: pointer; color: var(--blue-hover); font-weight: 650; padding-b
 @media (prefers-reduced-motion: reduce) {
   .motion-top button { display: none; }
 }
+
+.checkout-qr {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.checkout-qr img {
+  display: block;
+  width: min(240px, 100%);
+  height: auto;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid #d7e2f1;
+  background: #ffffff;
+}

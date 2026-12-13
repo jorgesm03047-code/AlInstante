@@ -1,5 +1,7 @@
-import { attemptSnapshot, charge, checkoutState, db, env, isPeyTestAccount, receiverReady } from "../../../../lib/server";
+import { attemptSnapshot, charge, checkoutState, db, env, hostedCheckoutEnabled, isPeyTestAccount, receiverReady } from "../../../../lib/server";
 import { CODI_CONFIRMATION_GRACE_MS, CODI_EXPIRATION_SECONDS, isToken, PEY_TEST_CENTS } from "../../../../lib/payment";
+
+import { getHostedCheckout, hostedCheckoutUrl, isSingleCodiCheckout } from "../../../../lib/pey-hosted";
 
 type Context = { params: Promise<{token: string}> };
 
@@ -10,9 +12,11 @@ export async function GET(_req: Request, context: Context) {
     const c = await charge(token);
     if (!c) return Response.json({}, { status: 404 });
     const snapshot = await attemptSnapshot(c.id, c.paid_at, c.cancelled_at);
+    const { hostedLinkId, ...publicSnapshot } = snapshot;
     return Response.json(
       {
-        ...snapshot,
+        ...publicSnapshot,
+        hostedCheckout: Boolean(hostedCheckoutUrl(hostedLinkId)),
         state: checkoutState(snapshot.state, c.merchants, c.cents),
         reference: c.reference,
       },
@@ -49,11 +53,16 @@ export async function POST(_req: Request, context: Context) {
   if (isPeyTestAccount(receiver.pey_account_id) && c.cents !== PEY_TEST_CENTS) {
     return Response.json({ state: "test_limit" }, { status: 422 });
   }
+  const wantsHosted = new URL(_req.url).searchParams.get("method") === "qr";
+  if (wantsHosted && !hostedCheckoutEnabled(c.merchants)) {
+    return Response.json({ code: "qr_unavailable" }, { status: 409 });
+  }
   const client = db();
   // Check for a late confirmation before releasing an expired attempt.
   const { data: prior, error: lookupError } = await client.from("attempts")
-    .select("id,pey_id,bank_account_id,expires_at").eq("charge_id",c.id).eq("state","waiting").maybeSingle();
+    .select("id,pey_id,bank_account_id,expires_at,hosted").eq("charge_id",c.id).eq("state","waiting").maybeSingle();
   if (lookupError) return Response.json({}, {status:503});
+  if (prior?.hosted) return GET(_req, context);
   let checked: string | null = null;
   if (prior && Date.parse(prior.expires_at) + CODI_CONFIRMATION_GRACE_MS <= Date.now()) {
     try {
@@ -84,7 +93,10 @@ export async function POST(_req: Request, context: Context) {
       return Response.json({state:"expired",uncertain:true}, {status:503});
     }
   }
-  const { data: a, error } = await client.rpc("claim_payment", {p_token: token,p_checked:checked});
+  const claim = wantsHosted
+    ? await client.rpc("claim_hosted_payment", { p_token: token, p_checked: checked, p_account: receiver.pey_account_id })
+    : await client.rpc("claim_payment", { p_token: token, p_checked: checked });
+  const { data: a, error } = claim;
   if (error) return Response.json({}, {status: 503});
   if (!a?.id) return GET(_req, context);
   // Check the account reserved by the database even if it changed since the initial read.
@@ -93,6 +105,49 @@ export async function POST(_req: Request, context: Context) {
       .update({ state: "failed" }).eq("id", a.id).eq("state", "sending");
     if (releaseError) return Response.json({}, { status: 503 });
     return Response.json({ state: "test_limit" }, { status: 422 });
+  }
+  if (wantsHosted) {
+    try {
+      const returnUrl = new URL(`/pagar/${token}`, env("APP_ORIGIN")).href;
+      const response = await fetch("https://api.pey.mx/payment-link/create", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          amount: c.cents / 100,
+          successUrl: returnUrl,
+          backUrl: returnUrl,
+          hasTip: false,
+          isMultiplePayments: false,
+          clientReferenceId: a.id,
+        }),
+        signal: AbortSignal.timeout(10_000),
+      });
+      if ([400, 401, 403, 429].includes(response.status)) {
+        const { error: releaseError } = await client.from("attempts")
+          .update({ state: "failed" }).eq("id", a.id).eq("state", "sending");
+        if (releaseError) throw releaseError;
+        return Response.json({ code: "qr_unavailable" }, { status: 503 });
+      }
+      if (!response.ok) throw new Error("Resultado incierto");
+      const result = await response.json();
+      const expectedUrl = hostedCheckoutUrl(result.id);
+      if (!expectedUrl || result.url !== expectedUrl) throw new Error("Respuesta inesperada de Pey");
+      const link = await getHostedCheckout(result.id, key);
+      if (!isSingleCodiCheckout(link) || link.clientReferenceId !== a.id ||
+          link.status !== "PENDING" || typeof link.amount !== "number" || Math.round(link.amount * 100) !== c.cents) {
+        // The checkout URL has not been shared, so the buyer cannot pay it.
+        const { error: releaseError } = await client.from("attempts")
+          .update({ state: "failed" }).eq("id", a.id).eq("state", "sending");
+        if (releaseError) throw releaseError;
+        return Response.json({ code: "qr_unavailable" }, { status: 409 });
+      }
+      const { error: saveError } = await client.from("attempts")
+        .update({ state: "waiting", hosted_link_id: result.id }).eq("id", a.id).eq("state", "sending");
+      if (saveError) throw saveError;
+      return GET(_req, context);
+    } catch {
+      return Response.json({ state: "waiting", uncertain: true });
+    }
   }
   try {
     const response = await fetch("https://api.pey.mx/codi/pn", {

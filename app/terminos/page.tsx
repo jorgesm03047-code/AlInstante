@@ -140,7 +140,7 @@ export default function TerminosPage() {
             <ul>
               <li>
                 <strong>Confirmación bancaria obligatoria:</strong> generar un enlace o pulsar{" "}
-                <em>“Solicitar pago CoDi”</em> no debita fondos automáticamente; el Cliente Pagador siempre debe revisar
+                <em>“Pagar con CoDi”</em> no debita fondos automáticamente; el Cliente Pagador siempre debe revisar
                 y autorizar expresamente el pago dentro de la aplicación de su banco.
               </li>
               <li>

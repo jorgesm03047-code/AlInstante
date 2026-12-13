@@ -67,16 +67,16 @@ export default function Checkout({token,initial}:{token:string;initial:State}) {
       {payment.state==="test_limit" && <p>{PEY_TEST_LIMIT_MESSAGE} Pide al comercio un enlace por ese importe.</p>}
       {payment.state==="failed" && <p>No pudimos enviar la solicitud. Revisa que tu número esté asociado a CoDi o pide ayuda al comercio.</p>}
     </div>
-    {payment.state==="pending" && <p>Enviaremos una solicitud CoDi al celular registrado por el comercio. Autorízala en la app de tu banco.</p>}
+    {payment.state==="pending" && <p>Al tocar Pagar con CoDi, recibirás una notificación en el celular registrado. Abre la app de tu banco para autorizar el pago.</p>}
     {!["waiting", "unconfigured", "cancelled", "test_limit"].includes(payment.state) && <>
       <label className="legal-consent">
         <input type="checkbox" checked={accepted} onChange={event => setAccepted(event.target.checked)} />
         <span>
           Acepto los <Link href="/terminos" target="_blank" rel="noreferrer">Términos y Condiciones</Link> y el{" "}
-          <Link href="/privacidad" target="_blank" rel="noreferrer">Aviso de Privacidad</Link> para solicitar este pago CoDi.
+          <Link href="/privacidad" target="_blank" rel="noreferrer">Aviso de Privacidad</Link> para continuar con este pago CoDi.
         </span>
       </label>
-      <button className="button" onClick={pay} disabled={busy || !accepted}>{busy ? "Enviando solicitud…" : "Solicitar pago CoDi"}</button>
+      <button className="button" onClick={pay} disabled={busy || !accepted}>{busy ? "Enviando solicitud…" : "Pagar con CoDi"}</button>
     </>}
     {error && <p className="notice danger" role="alert">No pudimos confirmar el envío. Revisa tu app bancaria antes de intentarlo de nuevo.</p>}
     {payment.state!=="cancelled" && <details><summary>No encuentro la solicitud</summary><p>Abre la app de tu banco y revisa si tienes una solicitud CoDi pendiente. Si no aparece, confirma con el comercio que usó el celular asociado a tu cuenta CoDi.</p></details>}

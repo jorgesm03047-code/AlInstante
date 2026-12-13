@@ -111,7 +111,7 @@ export default function DemoCheckout({ token }: { token: string }) {
 
             {charge.state !== "waiting" && charge.state !== "cancelled" && (
               <button className="button" type="button" onClick={() => applyState("waiting")}>
-                Solicitar pago CoDi (simulado)
+                Pagar con CoDi (simulado)
               </button>
             )}
 

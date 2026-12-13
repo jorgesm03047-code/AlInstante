@@ -17,7 +17,7 @@ ALInstante usa la API de Pey para generar la notificación CoDi y procesa su web
 1. Abre la [demo pública](https://alinstante.jorgesm03047.workers.dev/demo) desde el navegador de tu celular o computadora.
 2. Crea un cobro de ejemplo con importe, concepto y un número ficticio de diez dígitos. Tras guardarlo aparece un diálogo con el estado y el enlace.
 3. Pulsa **Abrir página de pago** o la acción equivalente en el detalle. Mantén la prueba en el mismo navegador y perfil para compartir el almacenamiento de la demo entre las dos pestañas.
-4. Pulsa **Solicitar pago CoDi (simulado)** y después **Autorizar pago en banco**. Aparece el ticket y el cobro cambia a **Pagado** en el panel de demo.
+4. Pulsa **Pagar con CoDi (simulado)** y después **Autorizar pago en banco**. Aparece el ticket y el cobro cambia a **Pagado** en el panel de demo.
 5. Para explorar el panel con sesión, entra al [inicio de sesión](https://alinstante.jorgesm03047.workers.dev/login) con las credenciales de prueba del campo privado del portal. El comercio de revisión permite un cobro CoDi real de $0.01 MXN por solicitud, dirigido a la cuenta oficial de prueba de Pey. El titular mostrado en el banco es Ramón Orraca Lascurain. Pey indica que los pagos a esa cuenta no se devuelven. Para explorar sin transferir dinero, usa la demo pública.
 
 ## Componentes de terceros

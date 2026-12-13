@@ -71,7 +71,7 @@ export default async function Pay({ params }: Props) {
           </span>
         </div>
         <div className="payment-summary">
-          <div className="payment-method">Solicitud CoDi</div>
+          <div className="payment-method">Pago con CoDi</div>
           <p className="merchant-name">{merchantName(c.merchants)}</p>
           <h1>{c.concept}</h1>
           <div className="amount">
@@ -81,11 +81,11 @@ export default async function Pay({ params }: Props) {
         {testAccount && (
           <details className="checkout-test-pill">
             <summary>
-              <strong>Modo de prueba</strong> · Solo $0.01 MXN (cuenta oficial de Pey)
+              <strong>Modo de prueba</strong> · $0.01 MXN no reembolsable (cuenta de Pey)
             </summary>
             <p>
-              {PEY_TEST_LIMIT_MESSAGE} El centavo se transfiere a la cuenta de prueba de Pey (Ramón Orraca Lascurain) y
-              no es reembolsable.{" "}
+              {PEY_TEST_LIMIT_MESSAGE} Al autorizar, el centavo se transfiere a la cuenta oficial de prueba de Pey
+              (Ramón Orraca Lascurain) y <strong>no se devuelve</strong>.{" "}
               <a href="https://docs.pey.mx/docs/tutorials/getting-started/create-an-api-key/" target="_blank" rel="noreferrer">
                 Guía de Pey ↗
               </a>
@@ -104,7 +104,7 @@ export default async function Pay({ params }: Props) {
             hostedCheckout: Boolean(snapshot.hostedLinkId),
           }}
         />
-        <p className="checkout-trust">CoDi® · Pago directo cuenta a cuenta · Conexión cifrada</p>
+        <p className="checkout-trust">Pago directo vía CoDi® · Una vez autorizado en tu banco, el pago no se devuelve automáticamente</p>
       </section>
     </main>
   );

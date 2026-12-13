@@ -108,7 +108,7 @@ export default function Checkout({
       {(canStart || isWaiting) && (
         <ol className="checkout-steps" aria-label="Pasos del pago">
           <li className={isWaiting ? "done" : "current"}>
-            <span>1</span> Solicita
+            <span>1</span> Inicia tu pago
           </li>
           <li className={isWaiting ? "current" : ""}>
             <span>2</span> Autoriza en tu banco
@@ -223,7 +223,7 @@ export default function Checkout({
             onClick={() => pay("push")}
             disabled={Boolean(busy) || !accepted}
           >
-            {busy === "push" ? "Enviando solicitud…" : "Pagar con CoDi"}
+            {busy === "push" ? "Enviando a tu banco…" : "Pagar con CoDi"}
           </button>
           {canUseQr && (
             <button

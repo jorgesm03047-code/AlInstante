@@ -1,5 +1,5 @@
-import { attemptSnapshot, charge, db, env, receiverReady } from "../../../../lib/server";
-import { isToken } from "../../../../lib/payment";
+import { attemptSnapshot, charge, checkoutState, db, env, isPeyTestAccount, receiverReady } from "../../../../lib/server";
+import { isToken, PEY_TEST_CENTS } from "../../../../lib/payment";
 
 type Context = { params: Promise<{token: string}> };
 
@@ -12,7 +12,7 @@ export async function GET(_req: Request, context: Context) {
     const snapshot = await attemptSnapshot(c.id, c.paid_at, c.cancelled_at);
     return Response.json(
       {
-        state: snapshot.state === "pending" && !receiverReady(c.merchants) ? "unconfigured" : snapshot.state,
+        state: checkoutState(snapshot.state, c.merchants, c.cents),
         reference: c.reference,
         ...(snapshot.uncertain ? { uncertain: true } : {}),
       },
@@ -45,6 +45,9 @@ export async function POST(_req: Request, context: Context) {
   if (!receiver?.pey_account_id) return Response.json({state:"unconfigured"});
   if (!key || !("phone" in c) || typeof c.phone !== "string" || !/^\d{10}$/.test(c.phone)) {
     return Response.json({}, { status: 503 });
+  }
+  if (isPeyTestAccount(receiver.pey_account_id) && c.cents !== PEY_TEST_CENTS) {
+    return Response.json({ state: "test_limit" }, { status: 422 });
   }
   const client = db();
   // Check for a late confirmation before releasing an expired attempt.
@@ -84,6 +87,13 @@ export async function POST(_req: Request, context: Context) {
   const { data: a, error } = await client.rpc("claim_payment", {p_token: token,p_checked:checked});
   if (error) return Response.json({}, {status: 503});
   if (!a?.id) return GET(_req, context);
+  // Check the account reserved by the database even if it changed since the initial read.
+  if (isPeyTestAccount(a.bank_account_id) && c.cents !== PEY_TEST_CENTS) {
+    const { error: releaseError } = await client.from("attempts")
+      .update({ state: "failed" }).eq("id", a.id).eq("state", "sending");
+    if (releaseError) return Response.json({}, { status: 503 });
+    return Response.json({ state: "test_limit" }, { status: 422 });
+  }
   try {
     const response = await fetch("https://api.pey.mx/codi/pn", {
       method: "POST",

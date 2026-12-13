@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { attemptSnapshot, charge, env, merchantName, receiverReady } from "../../../lib/server";
+import { attemptSnapshot, charge, checkoutState, env, merchantName, usesPeyTestAccount } from "../../../lib/server";
 import { isToken, money } from "../../../lib/payment";
 import Checkout from "./checkout";
 
@@ -59,7 +59,8 @@ export default async function Pay({ params }: Props) {
   const c = await charge(token);
   if (!c) notFound();
   const snapshot = await attemptSnapshot(c.id, c.paid_at, c.cancelled_at);
-  const state = snapshot.state === "pending" && !receiverReady(c.merchants) ? "unconfigured" : snapshot.state;
+  const state = checkoutState(snapshot.state, c.merchants, c.cents);
+  const testAccount = usesPeyTestAccount(c.merchants);
   return (
     <main className="center payment">
       <section className="sheet checkout">
@@ -77,6 +78,16 @@ export default async function Pay({ params }: Props) {
             {money(c.cents)} <small>MXN</small>
           </div>
         </div>
+        {testAccount && (
+          <p className="notice">
+            <strong>Pago real de prueba.</strong> En esta prueba, el centavo se transfiere a Ramón Orraca Lascurain,
+            titular de la cuenta de prueba de Pey. Pey indica que los pagos a esta cuenta se usan para probar
+            la integración y no se devuelven.{" "}
+            <a href="https://docs.pey.mx/docs/tutorials/getting-started/create-an-api-key/" target="_blank" rel="noreferrer">
+              Ver guía de Pey ↗
+            </a>
+          </p>
+        )}
         <Checkout token={token} initial={{ state, reference: c.reference, uncertain: snapshot.uncertain }} />
         <p className="checkout-trust">Transferencia directa cuenta a cuenta vía CoDi® · Conexión cifrada</p>
       </section>

@@ -2,7 +2,7 @@ import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
-import { isToken } from "./payment";
+import { isToken, PEY_TEST_CENTS } from "./payment";
 
 export function env(key: string) {
   const value = process.env[key];
@@ -87,4 +87,22 @@ export function merchantName(value: unknown) {
 export function receiverReady(value: unknown) {
   const row = Array.isArray(value) ? value[0] : value;
   return typeof row?.pey_account_id === "string" && row.pey_account_id.length > 0;
+}
+
+
+export function isPeyTestAccount(accountId: unknown) {
+  const configured = process.env.PEY_TEST_ACCOUNT_ID;
+  return Boolean(configured && accountId === configured);
+}
+
+export function usesPeyTestAccount(value: unknown) {
+  const row = Array.isArray(value) ? value[0] : value;
+  return isPeyTestAccount(row?.pey_account_id);
+}
+
+export function checkoutState(state: string, receiver: unknown, cents: number) {
+  if (state === "pending" && !receiverReady(receiver)) return "unconfigured";
+  if (["pending", "expired", "failed"].includes(state) &&
+      usesPeyTestAccount(receiver) && cents !== PEY_TEST_CENTS) return "test_limit";
+  return state;
 }

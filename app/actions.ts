@@ -1,8 +1,8 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { auth, db, env, merchant } from "../lib/server";
-import { isToken, parseCents } from "../lib/payment";
+import { auth, db, env, merchant, usesPeyTestAccount } from "../lib/server";
+import { isToken, parseCents, PEY_TEST_CENTS } from "../lib/payment";
 
 const isEmail = (value: string) => value.length > 3 && value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
@@ -77,6 +77,7 @@ export async function createCharge(form: FormData) {
   const phone = String(form.get("phone") ?? "").replace(/[\s()-]/g, "");
   const concept = String(form.get("concept") ?? "").trim();
   if (!cents || !/^\d{10}$/.test(phone) || !concept || concept.length > 40) redirect("/panel?error=datos");
+  if (usesPeyTestAccount(m.merchants) && cents !== PEY_TEST_CENTS) redirect("/panel?error=limite_prueba");
   const { data, error } = await db()
     .from("charges")
     .insert({ merchant_id: m.merchant_id, cents, phone, concept })

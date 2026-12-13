@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { PEY_TEST_LIMIT_MESSAGE } from "../../../lib/payment";
 import { PaymentReceipt } from "../../payment-receipt";
 import {useEffect,useState} from "react";
 type State = {state:string;reference?:string|null;uncertain?:boolean};
@@ -46,6 +47,7 @@ export default function Checkout({token,initial}:{token:string;initial:State}) {
       const data = await r.json().catch(() => null);
       if(!r.ok) {
         if (data?.state) setPayment(data);
+        if (data?.state === "test_limit") return;
         throw new Error();
       }
       setPayment(data);
@@ -62,10 +64,11 @@ export default function Checkout({token,initial}:{token:string;initial:State}) {
       {payment.state==="expired" && payment.uncertain && <p>No pudimos verificar con tu banco el intento anterior. Revisa tu app bancaria y vuelve a intentarlo en unos momentos.</p>}
       {payment.state==="cancelled" && <p>Este cobro fue cancelado por el comercio. Si todavía necesitas pagar, pídele un nuevo enlace.</p>}
       {payment.state==="unconfigured" && <p>Este comercio todavía está configurando el pago con CoDi. Pídele que te indique cómo pagar.</p>}
+      {payment.state==="test_limit" && <p>{PEY_TEST_LIMIT_MESSAGE} Pide al comercio un enlace por ese importe.</p>}
       {payment.state==="failed" && <p>No pudimos enviar la solicitud. Revisa que tu número esté asociado a CoDi o pide ayuda al comercio.</p>}
     </div>
     {payment.state==="pending" && <p>Enviaremos una solicitud CoDi al celular registrado por el comercio. Autorízala en la app de tu banco.</p>}
-    {payment.state!=="waiting" && payment.state!=="unconfigured" && payment.state!=="cancelled" && <>
+    {!["waiting", "unconfigured", "cancelled", "test_limit"].includes(payment.state) && <>
       <label className="legal-consent">
         <input type="checkbox" checked={accepted} onChange={event => setAccepted(event.target.checked)} />
         <span>

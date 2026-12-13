@@ -2,8 +2,8 @@ import Link from "next/link";
 import { Submit } from "../submit";
 import { redirect } from "next/navigation";
 import { cancelCharge, createCharge, logout } from "../actions";
-import { db, env, merchant, merchantName, receiverReady, status } from "../../lib/server";
-import { isToken, money } from "../../lib/payment";
+import { db, env, merchant, merchantName, receiverReady, status, usesPeyTestAccount } from "../../lib/server";
+import { isToken, money, PEY_TEST_AMOUNT, PEY_TEST_LIMIT_MESSAGE } from "../../lib/payment";
 import { Share, Refresh, ChargeDialog, PaymentHistory } from "./tools";
 
 export const dynamic = "force-dynamic";
@@ -30,6 +30,7 @@ export default async function Panel({ searchParams }: { searchParams: Promise<{ 
   const rows = await Promise.all(data.map(async (c) => ({ ...c, state: await status(c.id, c.paid_at, c.cancelled_at) })));
   const name = merchantName(m.merchants);
   const ready = receiverReady(m.merchants);
+  const testAccount = usesPeyTestAccount(m.merchants);
   const labels: Record<string, string> = {
     paid: "Pagado",
     waiting: "Por autorizar",
@@ -40,6 +41,7 @@ export default async function Panel({ searchParams }: { searchParams: Promise<{ 
   };
   const errorMessages: Record<string, string> = {
     datos: "Revisa el celular, el concepto y el importe.",
+    limite_prueba: PEY_TEST_LIMIT_MESSAGE,
     guardar: "No se guardó el cobro. Intenta de nuevo.",
     en_curso: "No se puede cancelar un cobro con una solicitud CoDi en curso.",
     cancelar: "No se pudo cancelar el cobro. Intenta de nuevo.",
@@ -112,6 +114,7 @@ export default async function Panel({ searchParams }: { searchParams: Promise<{ 
         <section className="sheet charge-form">
           <h2>Nuevo cobro</h2>
           <p>Prepara el enlace para enviarlo por WhatsApp.</p>
+          {testAccount && <p className="notice">{PEY_TEST_LIMIT_MESSAGE} El titular de la cuenta de prueba recibe el centavo y Pey indica que no se devuelve.</p>}
           {error && (
             <p className="notice danger" role="alert">
               {Object.hasOwn(errorMessages, error) ? errorMessages[error] : "Ocurrió un error. Intenta de nuevo."}
@@ -122,7 +125,14 @@ export default async function Panel({ searchParams }: { searchParams: Promise<{ 
               Importe en pesos
               <span className="money-field">
                 <span aria-hidden="true">$</span>
-                <input name="amount" inputMode="decimal" placeholder="0.00" required />{" "}
+                <input
+                  name="amount"
+                  inputMode="decimal"
+                  placeholder="0.00"
+                  defaultValue={testAccount ? PEY_TEST_AMOUNT : undefined}
+                  readOnly={testAccount}
+                  required
+                />{" "}
                 <span aria-hidden="true">MXN</span>
               </span>
             </label>

@@ -1,6 +1,6 @@
 export const PEY_TEST_CENTS = 1;
 export const PEY_TEST_AMOUNT = "0.01";
-export const PEY_TEST_LIMIT_MESSAGE = "La cuenta de prueba de Pey solo admite cobros de $0.01 MXN.";
+export const PEY_TEST_LIMIT_MESSAGE = "Cada cobro de prueba está limitado a $0.01 MXN.";
 
 export const isToken = (value: unknown): value is string =>
   typeof value === "string" && value.length === 36 &&

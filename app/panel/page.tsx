@@ -114,7 +114,12 @@ export default async function Panel({ searchParams }: { searchParams: Promise<{ 
         <section className="sheet charge-form">
           <h2>Nuevo cobro</h2>
           <p>Prepara el enlace para enviarlo por WhatsApp.</p>
-          {testAccount && <p className="notice">{PEY_TEST_LIMIT_MESSAGE} El titular de la cuenta de prueba recibe el centavo y Pey indica que no se devuelve.</p>}
+          {testAccount && (
+            <p className="notice">
+              <strong>Modo de prueba CoDi.</strong> {PEY_TEST_LIMIT_MESSAGE} El centavo se transfiere
+              a la cuenta oficial de prueba de Pey y no se devuelve.
+            </p>
+          )}
           {error && (
             <p className="notice danger" role="alert">
               {Object.hasOwn(errorMessages, error) ? errorMessages[error] : "Ocurrió un error. Intenta de nuevo."}

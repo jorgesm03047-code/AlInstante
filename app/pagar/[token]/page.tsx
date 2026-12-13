@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { attemptSnapshot, charge, checkoutState, env, merchantName, usesPeyTestAccount } from "../../../lib/server";
-import { isToken, money } from "../../../lib/payment";
+import { isToken, money, PEY_TEST_LIMIT_MESSAGE } from "../../../lib/payment";
 import Checkout from "./checkout";
 
 export const dynamic = "force-dynamic";
@@ -80,9 +80,9 @@ export default async function Pay({ params }: Props) {
         </div>
         {testAccount && (
           <p className="notice">
-            <strong>Pago real de prueba.</strong> En esta prueba, el centavo se transfiere a Ramón Orraca Lascurain,
-            titular de la cuenta de prueba de Pey. Pey indica que los pagos a esta cuenta se usan para probar
-            la integración y no se devuelven.{" "}
+            <strong>Modo de prueba CoDi.</strong> {PEY_TEST_LIMIT_MESSAGE} Si autorizas, el centavo se transfiere
+            a Ramón Orraca Lascurain, titular de la cuenta oficial de prueba de Pey.
+            Pey usa esta cuenta para comprobar la integración y no devuelve los pagos que recibe.{" "}
             <a href="https://docs.pey.mx/docs/tutorials/getting-started/create-an-api-key/" target="_blank" rel="noreferrer">
               Ver guía de Pey ↗
             </a>

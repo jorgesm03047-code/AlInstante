@@ -128,7 +128,8 @@
 
 - **Jorge David Santos Márquez**  
   Estudiante de Ingeniería en Ciencias de la Computación  
-  Facultad de Ciencias de la Computación · Benemérita Universidad Autónoma de Puebla (BUAP)
+  Facultad de Ciencias de la Computación · Benemérita Universidad Autónoma de Puebla (BUAP)  
+  Contacto: [sm202533214@alm.buap.mx](mailto:sm202533214@alm.buap.mx)
 
 - **[Blanca Jazmin Del Carmen Pérez](https://github.com/JazminP399)**  
   Estudiante de Ingeniería en Tecnologías de la Información  

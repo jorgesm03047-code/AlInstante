@@ -27,6 +27,17 @@ const questions = [
       "Pídele que revise el apartado de mensajes o solicitudes CoDi pendientes dentro de la app de su banco. También confirma que el número de 10 dígitos coincide con el que tiene asociado a CoDi.",
   },
   {
+    question: "¿Dónde consulto el comprobante electrónico de pago (CEP)?",
+    answer: (
+      <>
+        Si ya autorizaste el pago, usa los datos de tu comprobante bancario para buscar la operación.{" "}
+        <a className="bank-guide-link" href="https://www.banxico.org.mx/cep/">
+          Consultar el CEP en Banco de México ↗
+        </a>
+      </>
+    ),
+  },
+  {
     question: "¿Puedo cancelar un cobro si me equivoqué?",
     answer:
       "Sí. Desde Ver detalle en tu panel puedes cancelar cualquier cobro que todavía no haya sido pagado ni tenga una solicitud bancaria en curso. Al cancelarse, el enlace deja de aceptar pagos de inmediato.",

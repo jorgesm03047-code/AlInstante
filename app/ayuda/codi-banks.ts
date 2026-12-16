@@ -1,5 +1,3 @@
-// Los logotipos provienen del directorio de instituciones participantes de CoDi.
-// https://www.codi.org.mx/secundarias/instituciones.html
 export const codiBanks = [
   {
     id: "afirme",

@@ -121,7 +121,6 @@ ALInstante es un proyecto independiente desarrollado para Hackatón México. Usa
 
 <p align="justify">
   Las licencias de tipografías y componentes de terceros se encuentran en <a href="licenses/"><code>licenses/</code></a>. Las marcas <strong>Pey</strong>, <strong>CoDi®</strong>, <strong>SPEI®</strong>, <strong>Banco de México</strong> y <strong>WhatsApp</strong> pertenecen a sus respectivos titulares y se muestran únicamente con fines informativos sobre interoperabilidad tecnológica.
-  Consulta también el <a href="licenses/logotipos-bancarios.md">aviso de procedencia de los logotipos bancarios</a> de la sección de Ayuda.
 </p>
 
 ---

@@ -227,7 +227,7 @@ export default function TerminosPage() {
             </p>
             <p>
               <strong>CoDi®</strong>, <strong>SPEI®</strong>, <strong>Banco de México</strong>, <strong>Pey</strong> y{" "}
-              <strong>WhatsApp</strong>, así como los nombres y logotipos de los bancos que aparecen en Ayuda,
+              <strong>WhatsApp</strong>, así como los nombres de los bancos que aparecen en Ayuda,
               corresponden a sus respectivos titulares. Se muestran para identificar los servicios y orientar al usuario
               hacia las guías de cada institución. ALInstante es un proyecto independiente desarrollado para Hackatón
               México. Su participación y la integración técnica no implican alianza ni respaldo institucional.

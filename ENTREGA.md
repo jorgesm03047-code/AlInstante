@@ -18,12 +18,12 @@ ALInstante usa la API de Pey para generar la notificación CoDi y procesa su web
 1. Abre el [inicio de sesión de ALInstante](https://alinstante.jorgesm03047.workers.dev/login) con las credenciales de evaluación del campo privado de la entrega. Verás el comercio **ALInstante · Jurado**.
 2. Crea un cobro. El importe está fijo en **$0.01 MXN**. Escribe un concepto y un número de celular propio con CoDi habilitado en tu app bancaria.
 3. En el detalle, pulsa **Enviar por WhatsApp** o abre el enlace desde el celular del pagador. El comprador puede abrirlo sin registrarse.
-4. Pulsa **Pagar con CoDi**, abre la notificación en la app bancaria y confirma el importe y el destinatario antes de autorizar. Es un pago real de un centavo a la cuenta de prueba habilitada en pey. Confirma los datos mostrados antes de pagar. La prueba no contempla devoluciones.
+4. Pulsa **Pagar con CoDi**, abre la notificación en la app bancaria y confirma el importe y el destinatario antes de autorizar. Es un pago real de un centavo a la cuenta de prueba habilitada en pey. Confirma que el banco muestre el beneficiario que indica la pantalla de pago antes de autorizar. La prueba no contempla devoluciones.
 5. Deja abierto el detalle en el panel del comercio y vuelve al enlace del comprador para comprobar que aparecen el estado **Pagado** y el ticket. El [video de entrega](https://youtu.be/pO5HbnPhfTM) muestra un cobro ya completado.
 
 ## Componentes de terceros
 
-Next.js, React, TypeScript, Tailwind CSS, Supabase, OpenNext, Cloudflare Workers y Standard Webhooks. La integración usa la API de Pey y CoDi. El repositorio incluye una adaptación de Animated Content de React Bits y las fuentes usadas por el proyecto, con avisos en [licenses/](licenses/). Se muestran marcas de terceros para identificar las tecnologías integradas. Los logotipos bancarios de Ayuda proceden del directorio de CoDi de Banco de México. Consulta el [aviso de procedencia](licenses/logotipos-bancarios.md).
+Next.js, React, TypeScript, Tailwind CSS, Supabase, OpenNext, Cloudflare Workers y Standard Webhooks. La integración usa la API de Pey y CoDi. El repositorio incluye una adaptación de Animated Content de React Bits y las fuentes usadas por el proyecto, con avisos en [licenses/](licenses/). Se muestran marcas de terceros para identificar las tecnologías integradas. La sección de Ayuda identifica a las instituciones por nombre y enlaza a sus guías de activación.
 
 Si el equipo reutilizó materiales propios previos al 14 de noviembre de 2026, debe identificar en el portal qué reutilizó y qué construyó durante el evento. Usa datos propios o ficticios en las pruebas y mantén las credenciales de evaluación en el portal.
 

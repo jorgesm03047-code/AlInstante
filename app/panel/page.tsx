@@ -109,7 +109,7 @@ export default async function Panel({ searchParams }: { searchParams: Promise<{ 
           {testAccount && (
             <p className="notice">
               <strong>Modo de prueba CoDi.</strong> {PEY_TEST_LIMIT_MESSAGE} El centavo se transfiere
-              a la cuenta oficial de prueba de Pey y no se devuelve.
+              a la cuenta de prueba documentada por pey y no se devuelve. Usa tu propio celular asociado a CoDi.
             </p>
           )}
           {error && (

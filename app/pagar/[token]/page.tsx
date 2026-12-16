@@ -81,11 +81,11 @@ export default async function Pay({ params }: Props) {
         {testAccount && (
           <details className="checkout-test-pill">
             <summary>
-              <strong>Modo de prueba</strong> · $0.01 MXN no reembolsable (cuenta de Pey)
+              <strong>Prueba real de $0.01 MXN</strong> · Beneficiario: Ramón Orraca Lascurain · Sin devolución
             </summary>
             <p>
-              {PEY_TEST_LIMIT_MESSAGE} Al autorizar, el centavo se transfiere a la cuenta oficial de prueba de Pey
-              (Ramón Orraca Lascurain) y <strong>no se devuelve</strong>.{" "}
+              {PEY_TEST_LIMIT_MESSAGE} El centavo se transfiere a la cuenta de prueba que documenta pey.
+              Antes de autorizar en tu banco, verifica el importe y el beneficiario.{" "}
               <a href="https://docs.pey.mx/docs/tutorials/getting-started/create-an-api-key/" target="_blank" rel="noreferrer">
                 Guía de Pey ↗
               </a>

@@ -16,7 +16,7 @@ export default function PrivacidadPage() {
         </Link>
 
         <header className="legal-header">
-          <span className="auth-eyebrow">Prototipo Hackatón México · LFPDPPP vigente · Versión 1.1</span>
+          <span className="auth-eyebrow">Prototipo Hackatón México · LFPDPPP vigente · Versión 1.2</span>
           <h1>Aviso de Privacidad Integral</h1>
           <p className="legal-meta">Última actualización: 15 de diciembre de 2026 · Estados Unidos Mexicanos</p>
         </header>
@@ -101,8 +101,10 @@ export default function PrivacidadPage() {
             </p>
             <ul>
               <li>
-                <strong>Pey y red bancaria CoDi® (Banco de México):</strong> importe, concepto, celular de 10 dígitos e
-                identificador de cuenta receptora, exclusivamente cuando el Cliente Pagador solicita un cobro real.
+                <strong>pey (Koshi) y red bancaria CoDi®:</strong> cuando el pagador solicita un cobro real, ALInstante
+                remite a Koshi el importe, el concepto, el celular y el identificador de la cuenta receptora.
+                ALInstante es responsable del tratamiento. Koshi actúa como encargado para generar, enviar y dar
+                seguimiento a la solicitud de cobro en la red CoDi®.
               </li>
               <li>
                 <strong>Supabase:</strong> servicio de autenticación y base de datos Postgres con cifrado y aislamiento

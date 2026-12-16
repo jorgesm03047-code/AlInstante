@@ -2342,15 +2342,10 @@ summary { cursor: pointer; color: var(--blue-hover); font-weight: 650; padding-b
 }
 .help-page .bank-guide-list summary {
   display: grid;
-  grid-template-columns: 84px minmax(0, 1fr) 18px;
+  grid-template-columns: minmax(0, 1fr) 18px;
   gap: 12px;
   padding: 13px 16px;
   cursor: pointer;
-}
-.bank-guide-list summary img {
-  width: 84px;
-  height: 32px;
-  object-fit: contain;
 }
 .bank-guide-name { font-weight: 700; }
 .bank-guide-steps { padding: 0 16px 16px; }

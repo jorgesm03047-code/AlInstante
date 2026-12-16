@@ -85,7 +85,6 @@ export default function Help() {
           {codiBanks.map(({ id, name, guide, steps, hostedByBanxico }) => (
             <details key={id} name="codi-bank-guides">
               <summary>
-                <img src={`/bancos/${id}.jpg`} alt="" width={84} height={32} loading="lazy" />
                 <span className="bank-guide-name">{name}</span>
                 <span className="faq-icon" aria-hidden="true" />
               </summary>

@@ -127,6 +127,8 @@ ALInstante es un proyecto independiente desarrollado para Hackatón México. Usa
 
 ## Colaboradores
 
+La afiliación a la BUAP forma parte de la presentación de los integrantes. ALInstante se desarrolló como proyecto independiente del equipo.
+
 - **Jorge David Santos Márquez**  
   Estudiante de Ingeniería en Ciencias de la Computación  
   Facultad de Ciencias de la Computación · Benemérita Universidad Autónoma de Puebla (BUAP)  

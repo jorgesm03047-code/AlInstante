@@ -23,7 +23,7 @@ ALInstante usa la API de Pey para generar la notificación CoDi y procesa su web
 
 ## Componentes de terceros
 
-Next.js, React, TypeScript, Tailwind CSS, Supabase, OpenNext, Cloudflare Workers y Standard Webhooks. La integración usa la API de Pey y CoDi. El repositorio incluye una adaptación de Animated Content de React Bits y las fuentes usadas por el proyecto, con avisos en [licenses/](licenses/). Se muestran marcas de terceros para identificar las tecnologías integradas. La sección de Ayuda identifica a las instituciones por nombre y enlaza a sus guías de activación.
+Next.js, React, TypeScript, Tailwind CSS, Supabase, OpenNext, Cloudflare Workers, Standard Webhooks y el paquete `qrcode`. La integración usa la API de Pey y CoDi. El repositorio incluye una adaptación de Animated Content de React Bits y las fuentes usadas por el proyecto, con avisos en [licenses/](licenses/). Se muestran marcas de terceros para identificar las tecnologías integradas. La sección de Ayuda identifica a las instituciones por nombre y enlaza a sus guías de activación.
 
 Si el equipo reutilizó materiales propios previos al 14 de noviembre de 2026, debe identificar en el portal qué reutilizó y qué construyó durante el evento. Usa datos propios o ficticios en las pruebas y mantén las credenciales de evaluación en el portal.
 

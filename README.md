@@ -66,7 +66,7 @@
     <img src=".github/assets/video-thumbnail.png" alt="Ver demo real de ALInstante en YouTube (0:56 · 1080p)" width="85%" />
   </a>
   <br/>
-  <sub>Haz clic en la imagen para ver la demostración en <a href="https://youtu.be/pO5HbnPhfTM">YouTube (0:56 · 1080p)</a> · Copia directa en <a href="media/ALInstante-Demo-Final.mp4"><code>media/ALInstante-Demo-Final.mp4</code></a></sub>
+  <sub>Haz clic en la imagen para ver la demostración en <a href="https://youtu.be/pO5HbnPhfTM">YouTube (0:56 · 1080p)</a></sub>
 </div>
 
 ---

@@ -9,22 +9,22 @@
 
 ## Descripción para la postulación
 
-ALInstante ayuda a pequeños comercios a cobrar pedidos que ya coordinan por WhatsApp. El vendedor registra el importe y el concepto, genera un enlace y lo comparte en el chat. El comprador abre el enlace sin cuenta, revisa el cobro y solicita una notificación CoDi para autorizar el pago en la aplicación de su banco.
+ALInstante es un proyecto independiente desarrollado para Hackatón México. Ayuda a pequeños comercios a cobrar pedidos que ya coordinan por WhatsApp. El vendedor registra el importe y el concepto, genera un enlace y lo comparte en el chat. El comprador abre el enlace sin cuenta, revisa el cobro y solicita una notificación CoDi para autorizar el pago en la aplicación de su banco.
 
 ALInstante usa la API de Pey para generar la notificación CoDi y procesa su webhook firmado para reflejar el resultado en el enlace y en el panel del comercio. Así el negocio puede comprobar el pago en el pedido correspondiente sin depender de una captura enviada por el cliente. El video muestra un cobro real de $0.01 MXN en producción.
 
 ## Instrucciones para el jurado
 
 1. Abre el [inicio de sesión de ALInstante](https://alinstante.jorgesm03047.workers.dev/login) con las credenciales de evaluación del campo privado de la entrega. Verás el comercio **ALInstante · Jurado**.
-2. Crea un cobro. El importe está fijo en **$0.01 MXN**. Escribe un concepto y un número de celular propio o autorizado que tenga CoDi habilitado en su app bancaria.
+2. Crea un cobro. El importe está fijo en **$0.01 MXN**. Escribe un concepto y un número de celular propio con CoDi habilitado en tu app bancaria.
 3. En el detalle, pulsa **Enviar por WhatsApp** o abre el enlace desde el celular del pagador. El comprador puede abrirlo sin registrarse.
-4. Pulsa **Pagar con CoDi**, abre la notificación en la app bancaria y confirma el importe y el destinatario antes de autorizar. Es un pago real de un centavo a la cuenta oficial de prueba de Pey, cuyo titular es Ramón Orraca Lascurain. Pey indica que estos pagos no se devuelven.
+4. Pulsa **Pagar con CoDi**, abre la notificación en la app bancaria y confirma el importe y el destinatario antes de autorizar. Es un pago real de un centavo a la cuenta de prueba habilitada en pey. Confirma los datos mostrados antes de pagar. La prueba no contempla devoluciones.
 5. Deja abierto el detalle en el panel del comercio y vuelve al enlace del comprador para comprobar que aparecen el estado **Pagado** y el ticket. El [video de entrega](https://youtu.be/pO5HbnPhfTM) muestra un cobro ya completado.
 
 ## Componentes de terceros
 
 Next.js, React, TypeScript, Tailwind CSS, Supabase, OpenNext, Cloudflare Workers y Standard Webhooks. La integración usa la API de Pey y CoDi. El repositorio incluye una adaptación de Animated Content de React Bits y las fuentes usadas por el proyecto, con avisos en [licenses/](licenses/). Se muestran marcas de terceros para identificar las tecnologías integradas. Los logotipos bancarios de Ayuda proceden del directorio de CoDi de Banco de México. Consulta el [aviso de procedencia](licenses/logotipos-bancarios.md).
 
-Antes de enviar, el equipo debe confirmar si reutilizó materiales propios anteriores al periodo de construcción y declararlos si aplica.
+Si el equipo reutilizó materiales propios previos al 14 de noviembre de 2026, debe identificar en el portal qué reutilizó y qué construyó durante el evento. Usa datos propios o ficticios en las pruebas y mantén las credenciales de evaluación en el portal.
 
 [Reglas oficiales de entrega](https://hackatonmexico.com/reglas#10-entrega)

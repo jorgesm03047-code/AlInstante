@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import TechnologyStrip from "./technology-strip";
 import { SiteFooter } from "./site-footer";
 import { Reveal } from "./ui/reveal";
 import { PaymentMotion } from "./payment-motion";
@@ -32,7 +31,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
         </Reveal>
       </section>
 
-      <TechnologyStrip />
+      <section className="wrap integration-note" aria-label="Integración de pagos">
+        <p>
+          <strong>ALInstante es un proyecto independiente desarrollado para Hackatón México.</strong>{" "}
+          Usa la API de pey para enviar solicitudes de pago con CoDi.
+        </p>
+      </section>
 
       <section className="wrap home-ease" aria-label="Cómo te facilita el cobro">
         <Reveal variant="text">
@@ -70,8 +74,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
             <span>Capturas de pantalla por revisar</span>
           </div>
           <div className="metric-item">
-            <strong>1 clic</strong>
-            <span>Sin cuenta ni app extra para tu cliente</span>
+            <strong>Sin registro</strong>
+            <span>Tu cliente autoriza en su app bancaria</span>
           </div>
         </Reveal>
       </section>

@@ -47,11 +47,11 @@
 | Área | Qué incluye |
 | :--- | :--- |
 | **Panel de comercio (`/panel`)** | Tarjetas KPI en vivo (*Cobrado*, *Por cobrar*, *Por autorizar*, *Incidencias y cancelados*), buscador por concepto o celular, ordenamiento por fecha/importe y 6 categorías con contador. |
-| **Tarjeta visual para WhatsApp** | Tarjeta automática con logo oficial, marca, monto en MXN y concepto; aparece al pegar el enlace en WhatsApp y se puede compartir como imagen directa. |
+| **Tarjeta visual para WhatsApp** | Tarjeta automática con el logotipo de ALInstante, monto en MXN y concepto; aparece al pegar el enlace en WhatsApp y se puede compartir como imagen directa. |
 | **Cancelación real e idempotencia** | Cancelación conectada al backend solo para cobros sin solicitud bancaria activa; bloqueo automático de intentos inciertos y reconciliación con Pey para evitar cobros duplicados. |
-| **Acceso de evaluación** | Panel con credenciales del jurado y cobros CoDi reales limitados a $0.01 MXN en la cuenta oficial de prueba de Pey. |
+| **Acceso de evaluación** | Panel con credenciales del jurado y cobros CoDi reales limitados a $0.01 MXN en la cuenta de prueba habilitada en pey. |
 | **Seguridad HTTP y Datos** | CSP estricto, HSTS, `X-Frame-Options: DENY`, `nosniff`, `Cache-Control: no-store` en rutas sensibles, Row Level Security (RLS) en Postgres y firmas criptográficas Standard Webhooks. |
-| **Cumplimiento en México** | Páginas integrales de [Términos y Condiciones](https://alinstante.jorgesm03047.workers.dev/terminos) y [Aviso de Privacidad](https://alinstante.jorgesm03047.workers.dev/privacidad) con consentimiento expreso (LFPC, NMX-COE-001-SCFI-2018, NOM-151-SCFI-2016, Banxico CoDi®, LRITF y LFPDPPP vigente / SABG). |
+| **Información para usuarios** | [Términos y Condiciones](https://alinstante.jorgesm03047.workers.dev/terminos) y [Aviso de Privacidad](https://alinstante.jorgesm03047.workers.dev/privacidad) para el acceso del jurado y los cobros de prueba. |
 
 ---
 
@@ -116,6 +116,8 @@
 ---
 
 ## Créditos y licencias
+
+ALInstante es un proyecto independiente desarrollado para Hackatón México. Usa la API de pey para enviar solicitudes de pago con CoDi.
 
 <p align="justify">
   Las licencias de tipografías y componentes de terceros se encuentran en <a href="licenses/"><code>licenses/</code></a>. Las marcas <strong>Pey</strong>, <strong>CoDi®</strong>, <strong>SPEI®</strong>, <strong>Banco de México</strong> y <strong>WhatsApp</strong> pertenecen a sus respectivos titulares y se muestran únicamente con fines informativos sobre interoperabilidad tecnológica.

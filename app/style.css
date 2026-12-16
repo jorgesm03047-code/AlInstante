@@ -144,28 +144,16 @@ body:has(.landing) .site-header { background: #fdfbf6; border-color: #e9e4dc; fo
 .bank-money { display: block; margin-top: 5px; font-size: .84rem; font-weight: 750; }
 .state.paid { color: #116044; }
 .demo-detail { font-size: .86rem; min-height: 2.8em; }
-.technology { position: relative; margin-block: 0 clamp(30px, 5vw, 68px); }
-.technology-viewport { container-type: inline-size; overflow: hidden; border-radius: 13px; background: rgb(216 219 222 / 42%); }
-.technology-track { display: flex; width: max-content; }
-.technology-marks {
-  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, .9fr) minmax(0, 1.2fr);
-  flex: none; width: 100cqw; align-items: center; gap: 7px; margin: 0;
-  padding: 14px clamp(10px, 3vw, 30px); list-style: none;
+.integration-note { margin-block: 0 clamp(30px, 5vw, 68px); }
+.integration-note p {
+  margin: 0;
+  padding: 14px clamp(16px, 3vw, 30px);
+  border-radius: 13px;
+  background: #edf3fa;
+  color: #263e56;
+  font-size: .92rem;
+  line-height: 1.55;
 }
-.technology-marks li { min-width: 0; display: grid; justify-items: center; }
-.technology-marks img { height: 29px; max-width: 100%; object-fit: contain; filter: brightness(0); }
-.technology-marks img[src$="codi.png"] { filter: invert(1) grayscale(1); mix-blend-mode: multiply; }
-.technology-toggle { position: absolute; inset: 0; width: 100%; border-radius: 13px; cursor: pointer; }
-.technology[data-paused="true"] .technology-track,
-.technology[data-in-view="false"] .technology-track { animation-play-state: paused; }
-@media (prefers-reduced-motion: no-preference) {
-  .technology-track { animation: logo-loop 19s linear infinite; }
-  .technology-marks { width: max(100cqw, 465px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .technology-toggle, .technology-marks[aria-hidden="true"] { display: none; }
-}
-@keyframes logo-loop { to { transform: translateX(-50%); } }
 
 .guide { background: #e4edf6; }
 .guide-inner, .use-cases, .faq-inner { padding-block: clamp(42px, 7vw, 85px); }
@@ -294,8 +282,6 @@ summary { cursor: pointer; color: var(--blue-hover); font-weight: 650; padding-b
 }
 @media (max-width: 365px) {
   .hero-copy .actions { align-items: flex-start; }
-  .technology-marks { padding-inline: 6px; }
-  .technology-marks img { height: 20px; }
   .site-footer { flex-wrap: wrap; justify-content: start; padding-block: 18px; min-height: 0; }
 }
 
@@ -2128,8 +2114,6 @@ summary { cursor: pointer; color: var(--blue-hover); font-weight: 650; padding-b
 }
 
 @media (prefers-reduced-motion: no-preference) and (max-width: 600px) {
-  .technology-marks { width: max(100cqw, 365px); }
-  .technology-track { animation-duration: 14s; }
   .photo-frame { animation: none; }
   .payment-motion .motion-order { animation-name: mobile-order-travel; }
   .payment-motion .motion-send { animation-name: mobile-send-travel; }

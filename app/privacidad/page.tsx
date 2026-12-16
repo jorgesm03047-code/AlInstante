@@ -16,19 +16,17 @@ export default function PrivacidadPage() {
         </Link>
 
         <header className="legal-header">
-          <span className="auth-eyebrow">Prototipo Hackatón México · LFPDPPP vigente · Versión 1.0</span>
+          <span className="auth-eyebrow">Prototipo Hackatón México · LFPDPPP vigente · Versión 1.1</span>
           <h1>Aviso de Privacidad Integral</h1>
-          <p className="legal-meta">Última actualización: 9 de diciembre de 2026 · Estados Unidos Mexicanos</p>
+          <p className="legal-meta">Última actualización: 15 de diciembre de 2026 · Estados Unidos Mexicanos</p>
         </header>
 
         <article className="sheet legal-body">
           <div className="notice">
             <strong>Aviso importante sobre el alcance de este proyecto:</strong> <strong>ALInstante</strong> es un{" "}
             <strong>prototipo funcional y proyecto demostrativo desarrollado para Hackatón México</strong>, sin
-            operación comercial constituida todavía. Este Aviso de Privacidad Integral aplica a{" "}
-            <strong>ambas instancias</strong> de la aplicación: (i) el <strong>Modo Demostración</strong> (cuando esté disponible),
-            que opera únicamente de forma local en tu navegador sin enviar datos a servidores, y (ii) la{" "}
-            <strong>instancia técnica de pruebas</strong> (<code>/panel</code> y <code>/pagar/[token]</code>), conforme
+            operación comercial constituida todavía. Este Aviso aplica al sitio, al acceso del jurado y al flujo de
+            cobros de prueba, conforme
             a la <strong>Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)</strong>{" "}
             vigente en México.
           </div>
@@ -64,11 +62,6 @@ export default function PrivacidadPage() {
               <li>
                 <strong>Datos técnicos de operación:</strong> identificadores de sesión autenticada, tokens de cobro,
                 marcas de tiempo y eventos firmados de webhook necesarios para evitar cobros duplicados.
-              </li>
-              <li>
-                <strong>Modo Demostración (/demo):</strong> cualquier dato ingresado en <code>/demo</code> permanece
-                localmente en el navegador del usuario y <strong>no se transmite ni almacena</strong> en los servidores
-                de ALInstante ni en servicios externos.
               </li>
               <li>
                 <strong>Datos que NO recabamos:</strong> ALInstante <strong>no solicita, recaba ni almacena datos personales sensibles</strong>{" "}
@@ -172,8 +165,8 @@ export default function PrivacidadPage() {
               implicará la imposibilidad de seguir utilizando el panel autenticado.
             </p>
             <p>
-              <strong>Procedimiento y plazos legales:</strong> envía tu solicitud a través de los medios de contacto
-              indicados en <Link href="/ayuda">Ayuda</Link>, señalando: (1) tu nombre y medio para recibir respuesta,
+              <strong>Procedimiento y plazos legales:</strong> escribe al correo de contacto del equipo{" "}
+              <a href="mailto:sm202533214@alm.buap.mx">sm202533214@alm.buap.mx</a> e indica (1) tu nombre y medio para recibir respuesta,
               (2) el correo electrónico o número celular vinculado a los registros, y (3) la descripción clara del
               derecho ARCO o revocación que solicitas. Conforme a la LFPDPPP, emitiremos respuesta en un plazo máximo de{" "}
               <strong>20 días hábiles</strong> contados desde la recepción (prorrogable una sola vez por causa
@@ -188,12 +181,6 @@ export default function PrivacidadPage() {
               <li>
                 <strong>Cookies técnicas esenciales:</strong> empleadas únicamente para gestionar la sesión autenticada
                 del Comercio (cookies seguras de Supabase Auth).
-              </li>
-              <li>
-                <strong>Almacenamiento local (<code>localStorage</code>):</strong> usado exclusivamente dentro del{" "}
-                Modo Demostración para aislar cobros simulados en tu propio dispositivo;
-                puedes eliminarlo en cualquier momento con el botón <em>Reiniciar demo</em> o desde los ajustes de tu
-                navegador.
               </li>
               <li>
                 <strong>Sin rastreadores publicitarios:</strong> ALInstante no utiliza cookies de publicidad, píxeles de
@@ -230,8 +217,8 @@ export default function PrivacidadPage() {
             <Link className="button" href="/terminos">
               Ver Términos y Condiciones
             </Link>
-            <Link className="button secondary" href="/registro">
-              Ir al registro
+            <Link className="button secondary" href="/login">
+              Iniciar sesión
             </Link>
           </div>
         </article>

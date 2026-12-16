@@ -17,9 +17,9 @@ export default function TerminosPage() {
         </Link>
 
         <header className="legal-header">
-          <span className="auth-eyebrow">Hackatón México · Versión 1.1</span>
+          <span className="auth-eyebrow">Hackatón México · Versión 1.2</span>
           <h1>Términos y Condiciones de Uso</h1>
-          <p className="legal-meta">Última actualización: 13 de diciembre de 2026 · Estados Unidos Mexicanos</p>
+          <p className="legal-meta">Última actualización: 15 de diciembre de 2026 · Estados Unidos Mexicanos</p>
         </header>
 
         <article className="sheet legal-body">
@@ -73,8 +73,7 @@ export default function TerminosPage() {
           <section>
             <h2>3. Deslinde Financiero, CoDi® / SPEI® y LRITF (Ley Fintech)</h2>
             <p>
-              <strong>ALInstante opera exclusivamente como software e interfaz tecnológica de intermediación.</strong>{" "}
-              Para evitar cualquier ambigüedad regulatoria en México:
+              <strong>ALInstante opera exclusivamente como software para generar y dar seguimiento a solicitudes de cobro.</strong>{" "}
             </p>
             <ul>
               <li>
@@ -118,6 +117,16 @@ export default function TerminosPage() {
                 existencia, calidad, licitud y entrega de los bienes o servicios, exactitud del importe y del número
                 celular capturado, emisión de comprobantes fiscales digitales por internet (CFDI) ante el SAT, garantías,
                 cambios, reembolsos y atención de reclamaciones de sus clientes.
+              </li>
+              <li>
+                Koshi, operadora de pey, no participa en la relación entre el comercio o el equipo y el pagador.
+                La entrega, las devoluciones y las aclaraciones sobre la compra corresponden al comercio o al equipo.
+                Para aclaraciones sobre la transferencia, el pagador puede acudir a su banco.
+              </li>
+              <li>
+                El uso del API está sujeto a la{" "}
+                <a href="https://pey.mx/legal/terminos-api">Política de Uso Aceptable de pey</a>.
+                Durante la evaluación, genera solicitudes únicamente con un celular propio y con un concepto de prueba.
               </li>
               <li>
                 <strong>Conductas estrictamente prohibidas:</strong> queda prohibido utilizar ALInstante para operaciones
@@ -183,8 +192,7 @@ export default function TerminosPage() {
                 realiza una transferencia real y ALInstante no recibe ni administra ese dinero.
               </li>
               <li>
-                Para enviar una solicitud, usa el celular asociado a CoDi de una persona que haya aceptado participar
-                en la prueba. Si necesitas activar el servicio, consulta{" "}
+                Para enviar una solicitud, usa un celular propio asociado a CoDi. Si necesitas activar el servicio, consulta{" "}
                 <Link href="/ayuda#activar-codi">la guía de tu banco en Ayuda</Link>.
               </li>
             </ul>
@@ -221,7 +229,8 @@ export default function TerminosPage() {
               <strong>CoDi®</strong>, <strong>SPEI®</strong>, <strong>Banco de México</strong>, <strong>Pey</strong> y{" "}
               <strong>WhatsApp</strong>, así como los nombres y logotipos de los bancos que aparecen en Ayuda,
               corresponden a sus respectivos titulares. Se muestran para identificar los servicios y orientar al usuario
-              hacia las guías de cada institución.
+              hacia las guías de cada institución. ALInstante es un proyecto independiente desarrollado para Hackatón
+              México. Su participación y la integración técnica no implican alianza ni respaldo institucional.
             </p>
           </section>
 
